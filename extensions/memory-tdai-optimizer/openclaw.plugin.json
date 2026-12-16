@@ -1,13 +1,13 @@
 {
   "id": "memory-tdai-optimizer",
   "name": "TDAI Optimizer",
-  "description": "TDAI 内置优化: TF-IDF 语义搜索 + Prompt 缓存 (纯 TypeScript)",
+  "description": "只读候选检索。复用查询向量，在授权范围内检索 QA、L1 与 L0，交给 memory-tdai 统一注入。",
   "type": "module",
   "keywords": [
     "memory",
     "tdai",
-    "optimizer",
-    "tfidf"
+    "retrieval",
+    "fts5"
   ],
   "configSchema": {
     "type": "object",
@@ -18,7 +18,8 @@
       },
       "tfidfEnabled": {
         "type": "boolean",
-        "default": true
+        "default": true,
+        "description": "兼容旧配置名，控制 FTS5 全文检索。"
       },
       "cacheEnabled": {
         "type": "boolean",
@@ -28,12 +29,11 @@
         "type": "number",
         "default": 120000,
         "minimum": 1000,
-        "description": "B3-1 召回预计算缓存 TTL(ms)。2026-10-27 修正: 真实链路 before_dispatch→before_prompt_build 间隔实测 9.8~11.9s, 原 10s 必然过期; 现默认 120s, 命中即消费。"
+        "description": "仅查询向量缓存，毫秒。结果和会话正文不复用。"
       }
     }
   },
   "hooks": [
-    "before_dispatch",
-    "before_prompt_build"
+    "before_dispatch"
   ]
 }

@@ -140,7 +140,7 @@ export const EXTRACT_MEMORIES_SYSTEM_PROMPT = `你是专业的"情境切分与�
         "status": "discussing|consensus|stable",
         "evidence_qa_ids": ["qa_id_1", "qa_id_2"],
         // 结论覆盖时必填
-        "supersedes_topic_version": null | "<被覆盖的版本号>",
+        "supersedes_topic_version": null | <被明确替代的当前版本号，正整数，仅在原结论被明确推翻时填写>,
         "superseded_reason": null | "覆盖原因"
       }
     ]
@@ -181,11 +181,11 @@ export function formatExtractionPrompt(params: {
   backgroundMessages?: ConversationMessage[];
   previousSceneName?: string;
   recentQAIds?: string[];
-  candidateTopics?: Array<{ topic_id: number; topic_name: string; status: string }>;
+  candidateTopics?: Array<{ topic_id: number; topic_name: string; status: string; current_version?: number }>;
 }): string {
-  const { 
-    newMessages, 
-    backgroundMessages = [], 
+  const {
+    newMessages,
+    backgroundMessages = [],
     previousSceneName = "无",
     recentQAIds = [],
     candidateTopics = []
@@ -193,10 +193,10 @@ export function formatExtractionPrompt(params: {
 
   // 获取最新消息的时间作为参考时间
   const latestMessage = newMessages[newMessages.length - 1];
-  const referenceTime = latestMessage 
+  const referenceTime = latestMessage
     ? new Date(latestMessage.timestamp)
     : new Date();
-  
+
   // 格式化参考时间
   const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
   const referenceTimeStr = `${referenceTime.toISOString()} (${weekdays[referenceTime.getDay()]})`;
@@ -215,7 +215,7 @@ export function formatExtractionPrompt(params: {
   // 格式化候选议题列表
   const topicsText = candidateTopics.length > 0
     ? candidateTopics
-        .map((t) => `[#${t.topic_id}] [${t.status}] ${t.topic_name}`)
+        .map((t) => `[#${t.topic_id} v${t.current_version ?? 1}] [${t.status}] ${t.topic_name}`)
         .join("\n")
     : "无（将创建新议题）";
 

@@ -160,7 +160,7 @@ export async function extractL1Memories(params: {
   const MODEL_CONTEXT_WINDOW = 128000; // GLM-5 context window
   const MAX_INPUT_TOKENS = MODEL_CONTEXT_WINDOW * 0.5; // 64k tokens
   const AVG_CHARS_PER_TOKEN = 2.5; // 保守估算
-  
+
   // 估算当前输入的token数
   const estimateTokens = (msgs: ConversationMessage[]): number => {
     let totalChars = 0;
@@ -178,16 +178,16 @@ export async function extractL1Memories(params: {
     }
     return Math.ceil(totalChars / AVG_CHARS_PER_TOKEN);
   };
-  
+
   let estimatedTokens = estimateTokens([...backgroundMessages, ...newMessages]);
-  
+
   // 如果超过边界值，启用精简机制
   let finalNewMessages = newMessages;
   let finalBgMessages = backgroundMessages;
-  
+
   if (estimatedTokens > MAX_INPUT_TOKENS) {
     logger?.warn?.(`${TAG} Input exceeds token boundary: ${estimatedTokens} > ${MAX_INPUT_TOKENS}, enabling compression`);
-    
+
     // 精简策略1：优先保留最新消息，逐步裁剪背景
     let compressedBg = [...backgroundMessages];
     while (estimatedTokens > MAX_INPUT_TOKENS && compressedBg.length > 0) {
@@ -195,7 +195,7 @@ export async function extractL1Memories(params: {
       estimatedTokens = estimateTokens([...compressedBg, ...newMessages]);
     }
     finalBgMessages = compressedBg;
-    
+
     // 精简策略2：如果仍超限，对新消息做内容截断
     if (estimatedTokens > MAX_INPUT_TOKENS) {
       const TRUNCATE_MSG_THRESHOLD = 500; // 每条消息最多500字符
@@ -208,7 +208,7 @@ export async function extractL1Memories(params: {
       });
       estimatedTokens = estimateTokens([...finalBgMessages, ...finalNewMessages]);
     }
-    
+
     logger?.info?.(`${TAG} Compressed input: ${finalBgMessages.length} bg + ${finalNewMessages.length} new ≈ ${estimatedTokens} tokens`);
   }
 
@@ -254,10 +254,10 @@ export async function extractL1Memories(params: {
         metadata: mem.metadata ?? {},
         scene_name: scene.scene_name,
         // v4 新增字段
-        topic_id: mem.topic_id,
+        topic_id: options.candidateTopics?.find(t => t.topic_id === Number(mem.topic_id))?.topic_id ?? "new",
         topic_name: mem.topic_name,
         status: mem.status,
-        evidence_qa_ids: mem.evidence_qa_ids,
+        evidence_qa_ids: mem.evidence_qa_ids?.filter(id => options.recentQAIds?.includes(id)),
         supersedes_topic_version: mem.supersedes_topic_version,
         superseded_reason: mem.superseded_reason,
       });
@@ -296,6 +296,7 @@ export async function extractL1Memories(params: {
   if (enableDedup) {
     try {
       const decisions = await batchDedup({
+        sessionKey,
         memories: memoriesWithIds,
         config,
         logger,
@@ -430,7 +431,10 @@ function parseExtractionResult(raw: string, logger?: Logger): SceneSegment[] {
                 topic_name: typeof m.topic_name === "string" ? m.topic_name : undefined,
                 status: (m.status === "discussing" || m.status === "consensus" || m.status === "stable") ? m.status : undefined,
                 evidence_qa_ids: Array.isArray(m.evidence_qa_ids) ? m.evidence_qa_ids.map(String) : [],
-                supersedes_topic_version: typeof m.supersedes_topic_version === "number" ? m.supersedes_topic_version : null,
+                supersedes_topic_version: (typeof m.supersedes_topic_version === "number" || typeof m.supersedes_topic_version === "string")
+                  && /^[1-9]\d*$/.test(String(m.supersedes_topic_version))
+                  && Number.isSafeInteger(Number(m.supersedes_topic_version))
+                  ? Number(m.supersedes_topic_version) : null,
                 superseded_reason: typeof m.superseded_reason === "string" ? m.superseded_reason : null,
               }))
           : [],

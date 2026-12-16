@@ -1,6 +1,6 @@
 /**
  * Topic Manager: 议题管理模块
- * 
+ *
  * 负责：
  * - 创建新议题
  * - 获取候选议题列表
@@ -25,6 +25,7 @@ export interface Topic {
 }
 
 export interface TopicCandidate {
+  current_version: number;
   topic_id: number;
   topic_name: string;
   status: string;
@@ -50,17 +51,19 @@ const TAG = "[memory-tdai][topic-manager]";
 export function getCandidateTopics(
   db: Database.Database,
   limit = 20,
-  logger?: Logger
+  logger?: Logger,
+  sessionKey?: string
 ): TopicCandidate[] {
   try {
     const stmt = db.prepare(`
-      SELECT topic_id, topic_name, status
-      FROM topics
-      WHERE archived = 0
+      SELECT topic_id, topic_name, status, current_version
+      FROM topics t
+      WHERE archived = 0 AND (? IS NULL OR EXISTS
+        (SELECT 1 FROM l1_records r WHERE r.topic_id=t.topic_id AND r.session_key=?))
       ORDER BY updated_at DESC
       LIMIT ?
     `);
-    const rows = stmt.all(limit) as TopicCandidate[];
+    const rows = stmt.all(sessionKey ?? null,sessionKey ?? null,limit) as TopicCandidate[];
     logger?.debug?.(`${TAG} Got ${rows.length} candidate topics`);
     return rows;
   } catch (err) {
@@ -80,7 +83,7 @@ export function createTopic(
   logger?: Logger
 ): number {
   const now = new Date().toISOString();
-  
+
   try {
     const stmt = db.prepare(`
       INSERT INTO topics (topic_name, status, current_version, created_at, updated_at, archived)
@@ -88,7 +91,7 @@ export function createTopic(
     `);
     const result = stmt.run(topicName, status, now, now);
     const topicId = result.lastInsertRowid as number;
-    
+
     logger?.info(`${TAG} Created new topic #${topicId}: "${topicName}" (${status})`);
     return topicId;
   } catch (err) {
@@ -105,26 +108,33 @@ export function updateTopicStatus(
   topicId: number,
   newStatus: "discussing" | "consensus" | "stable",
   incrementVersion = false,
-  logger?: Logger
+  logger?: Logger,
+  expectedVersion?: number
 ): void {
   const now = new Date().toISOString();
-  
+
   try {
     let stmt;
     if (incrementVersion) {
       stmt = db.prepare(`
-        UPDATE topics 
+        UPDATE topics
         SET status = ?, current_version = current_version + 1, updated_at = ?
-        WHERE topic_id = ?
+        WHERE topic_id = ? AND (? IS NULL OR current_version = ?)
       `);
     } else {
       stmt = db.prepare(`
-        UPDATE topics 
+        UPDATE topics
         SET status = ?, updated_at = ?
         WHERE topic_id = ?
       `);
     }
-    stmt.run(newStatus, now, topicId);
+    const change = incrementVersion
+      ? stmt.run(newStatus, now, topicId, expectedVersion ?? null, expectedVersion ?? null)
+      : stmt.run(newStatus, now, topicId);
+    if (!change.changes) {
+      logger?.warn?.("[tdai-v5] topic update skipped: stale or missing version");
+      return;
+    }
     logger?.debug?.(`${TAG} Updated topic #${topicId} to status=${newStatus}${incrementVersion ? " (version incremented)" : ""}`);
   } catch (err) {
     logger?.warn?.(`${TAG} Failed to update topic #${topicId}: ${err instanceof Error ? err.message : String(err)}`);
@@ -140,18 +150,18 @@ export function archiveStaleTopics(
   logger?: Logger
 ): number {
   const cutoffDate = new Date(Date.now() - staleDays * 24 * 60 * 60 * 1000).toISOString();
-  
+
   try {
     const stmt = db.prepare(`
-      UPDATE topics 
-      SET archived = 1 
-      WHERE status = 'stable' 
-        AND archived = 0 
+      UPDATE topics
+      SET archived = 1
+      WHERE status = 'stable'
+        AND archived = 0
         AND updated_at < ?
     `);
     const result = stmt.run(cutoffDate);
     const count = result.changes;
-    
+
     if (count > 0) {
       logger?.info(`${TAG} Archived ${count} stale topic(s) (no update for ${staleDays} days)`);
     }
@@ -223,15 +233,15 @@ export function processExtractionTopics(
     } else {
       // 继承现有议题
       resolvedTopicId = typeof mem.topic_id === "number" ? mem.topic_id : parseInt(String(mem.topic_id), 10);
-      
+
       // 检查是否需要递增版本（结论覆盖）
       if (mem.supersedes_topic_version !== null && mem.supersedes_topic_version !== undefined) {
         shouldIncrement = true;
       }
-      
+
       // 更新议题状态
       if (!isNaN(resolvedTopicId)) {
-        updateTopicStatus(db, resolvedTopicId, status, shouldIncrement, logger);
+        updateTopicStatus(db, resolvedTopicId, status, shouldIncrement, logger, mem.supersedes_topic_version ?? undefined);
       }
     }
 

@@ -75,7 +75,7 @@ export interface MemoryRecord {
   sessionKey: string;
   /** Source session ID (single conversation instance identifier) */
   sessionId: string;
-  
+
   // v4 新增字段：议题追踪
   /** 议题 ID（persona 类型为 null，episodic/instruction 必填） */
   topic_id?: number | null;
@@ -92,7 +92,7 @@ export interface MemoryRecord {
 /**
  * A memory as extracted by LLM (before dedup / persistence).
  * Matches the output format of Kenty's extraction prompt.
- * 
+ *
  * v4 新增字段：议题追踪
  */
 export interface ExtractedMemory {
@@ -103,7 +103,7 @@ export interface ExtractedMemory {
   metadata: EpisodicMetadata | Record<string, never>;
   /** Scene name this memory was extracted in */
   scene_name: string;
-  
+
   // v4 新增字段
   /** 议题 ID（"new" 表示新议题，数字表示继承） */
   topic_id?: string | number | null;
@@ -234,8 +234,8 @@ export async function writeMemory(params: {
     sessionKey,
     sessionId: sessionId || "",
     // v4 新增字段
-    topic_id: memory.topic_id !== undefined && memory.topic_id !== null && memory.topic_id !== "new" 
-      ? Number(memory.topic_id) || null 
+    topic_id: memory.topic_id !== undefined && memory.topic_id !== null && memory.topic_id !== "new"
+      ? Number(memory.topic_id) || null
       : null,
     version: 1,
     status: memory.status || "stable",
@@ -249,27 +249,8 @@ export async function writeMemory(params: {
   const shardDate = formatLocalDate(new Date());
   const filePath = path.join(recordsDir, `${shardDate}.jsonl`);
 
-  if ((decision.action === "update" || decision.action === "merge") && decision.target_ids.length > 0) {
-    // Remove target records from VectorStore (real-time deletion for retrieval accuracy).
-    // JSONL is append-only — old records remain in files and are cleaned up periodically
-    // by memory-cleaner (which reconciles against VectorStore as source of truth).
-    if (vectorStore) {
-      try {
-        vectorStore.deleteBatch(decision.target_ids);
-        logger?.debug?.(`${TAG} VectorStore: deleted ${decision.target_ids.length} target record(s) for ${decision.action}`);
-      } catch (err) {
-        logger?.warn?.(
-          `${TAG} VectorStore delete failed for ${decision.action}: ${err instanceof Error ? err.message : String(err)}`,
-        );
-      }
-    }
-    await fs.appendFile(filePath, JSON.stringify(record) + "\n", "utf-8");
-    logger?.debug?.(`${TAG} ${decision.action} memory: removed [${decision.target_ids.join(",")}] from VectorStore → ${record.id}: ${finalContent.slice(0, 80)}...`);
-  } else {
-    // store: append a new line
-    await fs.appendFile(filePath, JSON.stringify(record) + "\n", "utf-8");
-    logger?.debug?.(`${TAG} Stored memory ${record.id}: ${finalContent.slice(0, 80)}...`);
-  }
+  // Durable append precedes the atomic materialized-view update.
+  await fs.appendFile(filePath, JSON.stringify(record) + "\n", "utf-8");
 
   // === Vector Store dual-write ===
   if (vectorStore) {
@@ -298,7 +279,11 @@ export async function writeMemory(params: {
         }
       }
 
-      const upsertOk = vectorStore.upsert(record, embedding);
+      const upsertOk = vectorStore.upsert(record, embedding, {
+        targets: ["update","merge"].includes(decision.action) ? decision.target_ids : [],
+        topicName: memory.topic_name,
+        expected: memory.supersedes_topic_version ?? null,
+      });
       logger?.debug?.(`${TAG} [vec-dual-write] upsert result=${upsertOk} id=${record.id}`);
     } catch (err) {
       // Vector write failure should NOT block the main JSONL write

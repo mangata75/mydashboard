@@ -20,7 +20,9 @@
  * - Thread-safe via WAL mode.
  */
 
+import { installDerived, retireTargets } from "./derived-memory.js";
 import { createRequire } from "node:module";
+import { processExtractionTopics, getTopicVersion } from "../record/topic-manager.js";
 import type { MemoryRecord } from "../record/l1-writer.js";
 import type { EmbeddingProviderInfo } from "./embedding.js";
 
@@ -628,6 +630,11 @@ export class VectorStore {
     // v4 列（topic_id/version/status/evidence_ids/superseded_reason）必须包含在建表语句里，
     // 否则全新空库建表后无这些列，下方 prepare 引用会抛 "no column named topic_id"。
     this.db.exec(`
+      CREATE TABLE IF NOT EXISTS topics (
+        topic_id INTEGER PRIMARY KEY AUTOINCREMENT, topic_name TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'discussing', current_version INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL, updated_at TEXT NOT NULL, archived INTEGER NOT NULL DEFAULT 0
+      );
       CREATE TABLE IF NOT EXISTS l1_records (
         record_id TEXT PRIMARY KEY,
         content TEXT NOT NULL,
@@ -662,6 +669,7 @@ export class VectorStore {
       // Columns already exist — expected on fresh/current DBs
     }
 
+    installDerived(this.db);
     // Indexes for common queries
     this.db.exec("CREATE INDEX IF NOT EXISTS idx_l1_type ON l1_records(type)");
     this.db.exec("CREATE INDEX IF NOT EXISTS idx_l1_session_key ON l1_records(session_key)");
@@ -722,7 +730,7 @@ export class VectorStore {
       SELECT content, type, priority, scene_name, session_key, session_id,
              timestamp_str, timestamp_start, timestamp_end, metadata_json,
              topic_id, version, status, evidence_ids
-      FROM l1_records WHERE record_id = ?
+      FROM tdai_current_v52 WHERE record_id = ?
     `);
 
     if (this.dimensions > 0) {
@@ -1066,7 +1074,7 @@ export class VectorStore {
                metadata_json,
                bm25(l1_fts) AS rank
         FROM l1_fts
-        WHERE l1_fts MATCH ?
+        WHERE l1_fts MATCH ? AND record_id IN (SELECT record_id FROM tdai_current_v52)
         ORDER BY rank ASC
         LIMIT ?
       `);
@@ -1121,36 +1129,36 @@ export class VectorStore {
       created_time, updated_time, metadata_json`;
 
     this.stmtQueryBySessionId = this.db.prepare(`
-      SELECT ${l1QueryCols} FROM l1_records
+      SELECT ${l1QueryCols} FROM tdai_current_v52
       WHERE session_id = ?
       ORDER BY updated_time ASC
     `);
 
     this.stmtQueryBySessionIdSince = this.db.prepare(`
-      SELECT ${l1QueryCols} FROM l1_records
+      SELECT ${l1QueryCols} FROM tdai_current_v52
       WHERE session_id = ? AND updated_time > ?
       ORDER BY updated_time ASC
     `);
 
     this.stmtQueryBySessionKey = this.db.prepare(`
-      SELECT ${l1QueryCols} FROM l1_records
+      SELECT ${l1QueryCols} FROM tdai_current_v52
       WHERE session_key = ?
       ORDER BY updated_time ASC
     `);
 
     this.stmtQueryBySessionKeySince = this.db.prepare(`
-      SELECT ${l1QueryCols} FROM l1_records
+      SELECT ${l1QueryCols} FROM tdai_current_v52
       WHERE session_key = ? AND updated_time > ?
       ORDER BY updated_time ASC
     `);
 
     this.stmtQueryAll = this.db.prepare(`
-      SELECT ${l1QueryCols} FROM l1_records
+      SELECT ${l1QueryCols} FROM tdai_current_v52
       ORDER BY updated_time ASC
     `);
 
     this.stmtQueryAllSince = this.db.prepare(`
-      SELECT ${l1QueryCols} FROM l1_records
+      SELECT ${l1QueryCols} FROM tdai_current_v52
       WHERE updated_time > ?
       ORDER BY updated_time ASC
     `);
@@ -1255,7 +1263,8 @@ export class VectorStore {
    * failure never propagates to the caller / main OpenClaw flow.
    * Returns `true` on success, `false` on failure (logged as warning).
    */
-  upsert(record: MemoryRecord, embedding: Float32Array | undefined): boolean {
+  upsert(record: MemoryRecord, embedding: Float32Array | undefined,
+    change?: { targets: string[]; topicName?: string; expected: number | null }): boolean {
     if (this.degraded) {
       this.logger?.warn(`${TAG} [L1-upsert] SKIPPED (degraded mode) id=${record.id}`);
       return false;
@@ -1286,6 +1295,35 @@ export class VectorStore {
 
       this.db.exec("BEGIN");
       try {
+        if (this.db.prepare("SELECT 1 FROM tdai_retired_v52 WHERE record_id=?").get(recordId)) {
+          throw new Error("Retired L1 cannot be revived by an index rebuild");
+        }
+        // Live extraction only. Offline reindexing must never bump a topic.
+        if (change && record.type !== "persona") {
+          const prior = this.db.prepare("SELECT topic_id,version,session_key FROM l1_records WHERE record_id=?").get(recordId) as any;
+          if (prior) {
+            if (prior.session_key !== record.sessionKey) throw new Error("L1 scope mismatch");
+            record.topic_id = prior.topic_id;
+            record.version = prior.version;
+          } else {
+            const owned = record.topic_id && this.db.prepare(
+              "SELECT 1 FROM l1_records WHERE topic_id=? AND session_key=? LIMIT 1"
+            ).get(record.topic_id, record.sessionKey);
+            if (owned && change.expected != null && getTopicVersion(this.db as any,record.topic_id!) !== change.expected) {
+              throw new Error("Stale topic version: retain JSONL for review");
+            }
+            const [topic] = processExtractionTopics(this.db as any, [{
+              record_id:record.id, content:record.content, type:record.type, status:record.status,
+              topic_id:owned ? record.topic_id : null, topic_name:change.topicName,
+              supersedes_topic_version:owned ? change.expected : null,
+            }]);
+            record.topic_id = topic.resolved_topic_id;
+            if (record.topic_id) record.version = getTopicVersion(this.db as any,record.topic_id);
+            if (owned && change.expected != null && record.version !== change.expected + 1) {
+              throw new Error("Topic revision failed");
+            }
+          }
+        }
         // Upsert metadata (INSERT OR UPDATE) - v4: 新增 topic_id, version, status, evidence_ids, superseded_reason
         this.stmtUpsertMeta.run(
           recordId,
@@ -1338,6 +1376,7 @@ export class VectorStore {
               JSON.stringify(record.metadata),
             );
           } catch (ftsErr) {
+            if (change?.targets.length) throw ftsErr;
             // FTS write failure is non-fatal — log and continue
             this.logger?.warn(
               `${TAG} [L1-upsert] FTS write failed (non-fatal) id=${recordId}: ${ftsErr instanceof Error ? ftsErr.message : String(ftsErr)}`,
@@ -1345,6 +1384,19 @@ export class VectorStore {
           }
         }
 
+        // The replacement and all affected indexes commit or roll back together.
+        if (change && (!skipVec || change.expected != null || record.type === "persona")) {
+          retireTargets(this.db,record,change.targets,change.expected);
+        }
+        if (change?.targets.length && !skipVec) {
+          const owner = this.db.prepare("SELECT session_key FROM l1_records WHERE record_id=?");
+          for (const id of new Set(change.targets)) {
+            if (id === recordId || !record.sessionKey || (owner.get(id) as any)?.session_key !== record.sessionKey) continue;
+            this.stmtDeleteMeta.run(id);
+            this.stmtDeleteVec!.run(id);
+            if (this.ftsAvailable) this.stmtL1FtsDelete.run(id);
+          }
+        }
         this.db.exec("COMMIT");
       } catch (err) {
         try {
@@ -1767,6 +1819,7 @@ export class VectorStore {
               record.timestamp,
             );
           } catch (ftsErr) {
+            if (change?.targets.length) throw ftsErr;
             // FTS write failure is non-fatal — log and continue
             this.logger?.warn(
               `${TAG} [L0-upsert] FTS write failed (non-fatal) id=${record.id}: ${ftsErr instanceof Error ? ftsErr.message : String(ftsErr)}`,
@@ -1829,7 +1882,7 @@ export class VectorStore {
 
     const now = new Date().toISOString();
     const skipVec = !embedding || embedding.every(v => v === 0) || !this.vecTablesReady;
-    
+
     if (!this.vecTablesReady) {
       this.logger?.warn(`${TAG} [QA-upsert] ❌ FAILED: vecTablesReady=false, id=${qaId}`);
     }
@@ -1918,9 +1971,28 @@ export class VectorStore {
   }
 
   /**
-   * v4: 获取最新的 N 条 QA 对（不按相关性，按时间倒序）
-   * 用于固定注入上下文
+   * Exact text fallback for historical QA that never received an embedding.
    */
+  searchUnindexedQa(query: string, allowed: string[], limit: number) {
+    const needle = query.trim().slice(0,200);
+    if (needle.length < 2 || !allowed.length || !this.vecTablesReady) return [];
+    return this.db.prepare(`SELECT qa_id AS id,session_key,question,answer,coalesce(combined_text,question||char(10)||answer) AS content,
+      1 AS score,created_at FROM qa_pairs
+      WHERE status='active' AND q_timestamp>0 AND session_key IN (${allowed.map(()=>"?").join(",")})
+        AND qa_id NOT IN (SELECT id FROM qa_vec_rowids)
+        AND instr(lower(coalesce(combined_text,question||char(10)||answer)),lower(?))>0
+      ORDER BY a_timestamp DESC LIMIT ?`).all(...allowed,needle,limit) as Array<{
+        id:string;session_key:string;question:string;answer:string;content:string;score:number;created_at:string;
+      }>;
+  }
+
+  isVisibleFact(id: string, allowed: string[]): boolean {
+    if (allowed.length === 0) return false;
+    const row = this.db.prepare("SELECT session_key FROM tdai_current_v52 WHERE record_id=?")
+      .get(id) as {session_key?:string} | undefined;
+    return !!row?.session_key && allowed.includes(row.session_key);
+  }
+
   getLatestQA(limit = 2): Array<{
     session_key: string;
     question: string;

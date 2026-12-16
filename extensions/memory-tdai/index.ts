@@ -8,10 +8,12 @@
  * - L2: Scene block management (LLM scene extraction)
  * - L3: Persona generation (LLM persona synthesis)
  *
- * All processing is local, zero external API dependencies.
+ * Capture and prompt assembly live here. Embedding and extraction use configured providers.
  */
 
 import fs from "node:fs";
+import { isPollutedReply } from "./src/utils/sanitize.js";
+import { scopeFor } from "./src/recall-policy.js";
 import path from "node:path";
 import type { OpenClawPluginApi } from "openclaw/plugin-sdk/core";
 
@@ -55,7 +57,7 @@ import type { EmbeddingService } from "./src/store/embedding.js";
 import { executeMemorySearch, formatSearchResponse } from "./src/tools/memory-search.js";
 import { executeConversationSearch, formatConversationSearchResponse } from "./src/tools/conversation-search.js";
 import { LocalMemoryCleaner } from "./src/utils/memory-cleaner.js";
-import { getCandidateTopics, processExtractionTopics, archiveStaleTopics, getTopicVersion } from "./src/record/topic-manager.js";
+import { getCandidateTopics, archiveStaleTopics } from "./src/record/topic-manager.js";
 
 const TAG = "[memory-tdai]";
 
@@ -103,6 +105,10 @@ let pluginStartTimestamp = 0;
  * - messageCount: session message count at before_prompt_build time,
  *   used as fallback slice offset if timestamp cursor is unreliable
  */
+function promptKey(session: string, ctx: {sessionKey?: string}) {
+  const run = (ctx as {runId?: string}).runId;
+  return run ? JSON.stringify([session,run]) : session;
+}
 const pendingOriginalPrompts = new Map<string, { text: string; ts: number; messageCount: number }>();
 const PROMPT_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const PROMPT_CACHE_MAX_SIZE = 10_000; // Hard limit to prevent unbounded growth in high-concurrency scenarios
@@ -129,7 +135,7 @@ function sweepStalePromptCache(): void {
 }
 
 export default function register(api: OpenClawPluginApi) {
-  
+
   pluginStartTimestamp = Date.now();
   api.logger.info(
     `${TAG} Registering plugin ... ` +
@@ -277,7 +283,7 @@ export default function register(api: OpenClawPluginApi) {
 
   // tdai_memory_search — Agent-callable L1 memory search tool
   api.registerTool(
-    {
+    (toolCtx) => ({
       name: "tdai_memory_search",
       label: "Memory Search",
       description:
@@ -314,7 +320,7 @@ export default function register(api: OpenClawPluginApi) {
 
         api.logger.debug?.(
           `${TAG} [tool] tdai_memory_search called: ` +
-          `query="${query.length > 80 ? query.slice(0, 80) + "…" : query}", ` +
+          `chars=${query.length}, ` +
           `limit=${limit}, type=${typeFilter ?? "(all)"}, scene=${sceneFilter ?? "(all)"}`,
         );
 
@@ -330,6 +336,9 @@ export default function register(api: OpenClawPluginApi) {
           });
 
           const elapsedMs = Date.now() - startMs;
+          const scope = scopeFor(toolCtx.sessionKey);
+          result.results = result.results.filter(row => sharedVectorStore?.isVisibleFact(row.id, scope.allowed));
+          result.total = result.results.length;
           const responseText = formatSearchResponse(result);
           api.logger.debug?.(
             `${TAG} [tool] tdai_memory_search completed (${elapsedMs}ms): ` +
@@ -350,13 +359,13 @@ export default function register(api: OpenClawPluginApi) {
           };
         }
       },
-    },
+    }),
     { name: "tdai_memory_search" },
   );
 
   // tdai_conversation_search — Agent-callable L0 conversation search tool
   api.registerTool(
-    {
+    (toolCtx) => ({
       name: "tdai_conversation_search",
       label: "Conversation Search",
       description:
@@ -386,15 +395,22 @@ export default function register(api: OpenClawPluginApi) {
         const startMs = Date.now();
         const query = String(params.query ?? "");
         const limit = Math.min(Math.max(Number(params.limit) || 5, 1), 20);
-        const sessionKeyFilter = typeof params.session_key === "string" ? params.session_key : undefined;
+        const requested = typeof params.session_key === "string" ? params.session_key : undefined;
+        const allowed = scopeFor(toolCtx.sessionKey).allowed;
+        if (!allowed.length || (requested && !allowed.includes(requested))) {
+          return { content: [{type:"text" as const, text:"No matching conversations."}], details: {count:0} };
+        }
+        const sessionKeyFilter = requested ?? (allowed.length === 1 ? allowed[0] : undefined);
 
         api.logger.debug?.(
           `${TAG} [tool] tdai_conversation_search called: ` +
-          `query="${query.length > 80 ? query.slice(0, 80) + "…" : query}", ` +
+          `chars=${query.length}, ` +
           `limit=${limit}, session_key=${sessionKeyFilter ?? "(all)"}`,
         );
 
         try {
+          const exact = (sharedVectorStore?.searchUnindexedQa(query,sessionKeyFilter ? [sessionKeyFilter] : allowed,limit) ?? [])
+            .filter(row => !isPollutedReply(row.question) && !isPollutedReply(row.answer));
           const result = await executeConversationSearch({
             query,
             limit,
@@ -405,6 +421,10 @@ export default function register(api: OpenClawPluginApi) {
           });
 
           const elapsedMs = Date.now() - startMs;
+          const scope = scopeFor(toolCtx.sessionKey);
+          result.results = [...exact,...result.results].filter(row => !!row.session_key && scope.allowed.includes(row.session_key)).slice(0,limit);
+          if (exact.length) { result.message = undefined; result.strategy = "exact+embedding"; }
+          result.total = result.results.length;
           const responseText = formatConversationSearchResponse(result);
           api.logger.debug?.(
             `${TAG} [tool] tdai_conversation_search completed (${elapsedMs}ms): ` +
@@ -424,7 +444,7 @@ export default function register(api: OpenClawPluginApi) {
           };
         }
       },
-    },
+    }),
     { name: "tdai_conversation_search" },
   );
 
@@ -459,7 +479,7 @@ export default function register(api: OpenClawPluginApi) {
       const messages = Array.isArray(event.messages) ? event.messages : undefined;
       if (sessionKey && rawPrompt) {
         const messageCount = messages?.length ?? 0;
-        pendingOriginalPrompts.set(sessionKey, { text: rawPrompt, ts: Date.now(), messageCount });
+        pendingOriginalPrompts.set(promptKey(sessionKey,ctx), { text: rawPrompt, ts: Date.now(), messageCount });
         api.logger.debug?.(`${TAG} [before_prompt_build] Cached original prompt (${rawPrompt.length} chars, msgCount=${messageCount})`);
       }
       sweepStalePromptCache();
@@ -860,11 +880,11 @@ export default function register(api: OpenClawPluginApi) {
           let recentQAIds: string[] = [];
           try {
             if (vectorStore?.db) {
-              candidateTopics = getCandidateTopics(vectorStore.db, 20, api.logger);
+              candidateTopics = getCandidateTopics(vectorStore.db, 20, api.logger, sessionKey);
               // 获取最新 2 条 QA ID（用于 evidence_qa_ids 关联）
               const qaRows = vectorStore.db.prepare(
-                "SELECT qa_id FROM qa_pairs ORDER BY a_timestamp DESC LIMIT 2"
-              ).all() as Array<{ qa_id: string }>;
+                "SELECT qa_id FROM qa_pairs WHERE session_key=? AND status='active' AND a_timestamp>0 ORDER BY a_timestamp DESC LIMIT 2"
+              ).all(sessionKey) as Array<{ qa_id: string }>;
               recentQAIds = qaRows.map((r: { qa_id: string }) => r.qa_id);
               api.logger.debug?.(`${TAG} [pipeline-l1] v4: ${candidateTopics.length} candidate topics, ${recentQAIds.length} recent QA IDs`);
             }
@@ -897,44 +917,6 @@ export default function register(api: OpenClawPluginApi) {
               },
               logger: api.logger,
             });
-
-            // v4: 处理议题创建/更新
-            if (l1Result.records.length > 0 && vectorStore?.db) {
-              try {
-                const topicResults = processExtractionTopics(
-                  vectorStore.db,
-                  l1Result.records.map((r) => ({
-                    record_id: r.id,
-                    content: r.content,
-                    type: r.type,
-                    topic_id: r.topic_id,
-                    topic_name: undefined, // 提取时已处理
-                    status: r.status,
-                    supersedes_topic_version: null,
-                    superseded_reason: r.superseded_reason,
-                  })),
-                  api.logger
-                );
-
-                // 更新 L1 记录的 topic_id、version、status、superseded_reason
-                for (const tr of topicResults) {
-                  if (tr.resolved_topic_id !== null) {
-                    // 覆盖逻辑：先递增议题版本，再用新版本号写入记录
-                    if (tr.should_increment_version) {
-                      updateTopicStatus(vectorStore.db, tr.resolved_topic_id, tr.status, true, api.logger);
-                    }
-                    const version = getTopicVersion(vectorStore.db, tr.resolved_topic_id);
-                    // 查找被覆盖记录的 superseded_reason
-                    const supersededReason = l1Result.records.find(r => r.id === tr.record_id)?.superseded_reason ?? null;
-                    vectorStore.db.prepare(
-                      "UPDATE l1_records SET topic_id = ?, version = ?, status = ?, superseded_reason = ? WHERE record_id = ?"
-                    ).run(tr.resolved_topic_id, version, tr.status, supersededReason, tr.record_id);
-                  }
-                }
-              } catch (topicErr) {
-                api.logger.debug?.(`${TAG} [pipeline-l1] v4: Topic processing failed: ${topicErr instanceof Error ? topicErr.message : String(topicErr)}`);
-              }
-            }
 
             totalExtracted += l1Result.extractedCount;
             totalStored += l1Result.storedCount;
@@ -1103,7 +1085,7 @@ export default function register(api: OpenClawPluginApi) {
 
       // Retrieve cached original prompt (don't delete — retry may trigger multiple agent_end;
       // stale entries are swept by TTL in before_prompt_build)
-      const cachedPrompt = sessionKey ? pendingOriginalPrompts.get(sessionKey) : undefined;
+      const cachedPrompt = sessionKey ? pendingOriginalPrompts.get(promptKey(sessionKey,ctx)) : undefined;
       const originalUserText = cachedPrompt?.text;
       const originalUserMessageCount = cachedPrompt?.messageCount;
 
@@ -1244,7 +1226,7 @@ async function runLocalL2Extraction(
     // Fallback: read JSONL files with client-side time filtering
     api.logger.debug?.(`${TAG} [L2-local] VectorStore unavailable, falling back to JSONL read`);
     const { readAllMemoryRecords } = await import("./src/record/l1-reader.js");
-    let allRecords = await readAllMemoryRecords(pluginDataDir, api.logger);
+    let allRecords = (await readAllMemoryRecords(pluginDataDir, api.logger)).filter(r => r.sessionKey === sessionKey);
 
     // Apply updatedAfter filter on JSONL records (same semantics as SQLite path)
     if (updatedAfter) {

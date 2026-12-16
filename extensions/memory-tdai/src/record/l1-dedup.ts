@@ -55,6 +55,7 @@ const TAG = "[memory-tdai][l1-dedup]";
  * @returns Array of dedup decisions, one per new memory
  */
 export async function batchDedup(params: {
+  sessionKey?: string;
   memories: Array<ExtractedMemory & { record_id: string }>;
   config: unknown;
   logger?: Logger;
@@ -125,6 +126,10 @@ export async function batchDedup(params: {
     return storeAll();
   }
 
+  // Only same-session targets may be merged or replaced.
+  for (const m of matches) {
+    m.candidates = m.candidates.filter(r => !!params.sessionKey && r.sessionKey === params.sessionKey);
+  }
   // Check if any memory has candidates
   const hasAnyCandidates = matches.some((m) => m.candidates.length > 0);
 
@@ -134,7 +139,15 @@ export async function batchDedup(params: {
   }
 
   // Phase 2: Batch LLM judgment
-  return runLlmJudgment(matches, memories, config, logger, model);
+  const decisions = await runLlmJudgment(matches, memories, config, logger, model);
+  for (const d of decisions) {
+    const match = matches.find(m => m.newMemory.record_id === d.record_id);
+    d.target_ids = d.target_ids.filter(id => match?.candidates.some(c => c.id === id));
+    if (!match?.candidates.length || (["merge","update"].includes(d.action) && !d.target_ids.length)) {
+      d.action = "store";
+    }
+  }
+  return decisions;
 }
 
 /**
