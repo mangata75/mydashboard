@@ -1,0 +1,68 @@
+import { ReactNode } from 'react'
+import { MessageSquare, Plus, Settings, LayoutGrid } from 'lucide-react'
+import WorkbuddySidebar from './WorkbuddySidebar'
+
+interface WorkspaceLayoutProps {
+  children?: ReactNode
+  onSessionSelect?: (sessionKey: string) => void
+  selectedWorkspaceId?: string | null
+}
+
+export default function WorkspaceLayout({ children, onSessionSelect, selectedWorkspaceId }: WorkspaceLayoutProps) {
+  return (
+    <div className="h-screen flex bg-white text-[#111111] antialiased">
+      {/* 最左侧窄导航条（DeepSeek Business 风格） */}
+      <nav className="w-12 flex-shrink-0 border-r border-[#e5e5e5] bg-[#f9f9f9] flex flex-col items-center py-3 gap-2">
+        {/* Logo */}
+        <div className="w-8 h-8 rounded-lg bg-[#111111] text-white flex items-center justify-center font-bold text-[10px] tracking-tight select-none cursor-pointer hover:bg-[#333333] transition-colors" title="OpenClaw Dashboard">
+          OC
+        </div>
+
+        <div className="w-6 h-px bg-[#e5e5e5] my-1" />
+
+        {/* 新会话 */}
+        <button
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[#666666] hover:bg-[#eeeeee] hover:text-[#111111] transition-colors"
+          title="新会话"
+          onClick={() => window.location.reload()}
+        >
+          <Plus className="w-4 h-4" />
+        </button>
+
+        {/* 对话 */}
+        <button
+          className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#eeeeee] text-[#111111] transition-colors"
+          title="对话"
+        >
+          <MessageSquare className="w-4 h-4" />
+        </button>
+
+        {/* 工作区 */}
+        <button
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[#666666] hover:bg-[#eeeeee] hover:text-[#111111] transition-colors"
+          title="工作区"
+        >
+          <LayoutGrid className="w-4 h-4" />
+        </button>
+
+        <div className="flex-1" />
+
+        {/* 设置 */}
+        <button
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[#666666] hover:bg-[#eeeeee] hover:text-[#111111] transition-colors"
+          title="设置"
+        >
+          <Settings className="w-4 h-4" />
+        </button>
+      </nav>
+
+      {/* 工作区/会话列表 */}
+      <WorkbuddySidebar onSessionSelect={onSessionSelect} selectedWorkspaceId={selectedWorkspaceId} />
+
+      {/* 主内容区 */}
+      <main className="flex-1 min-w-0 bg-white overflow-hidden">
+        {children}
+      </main>
+    </div>
+  )
+}

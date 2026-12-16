@@ -1,0 +1,35 @@
+{
+  "starColorScheme": {
+    "palette": [
+      { "hex": "#FFFFFF", "type": "pure_white", "weight": 0.4 },
+      { "hex": "#FFE9C4", "type": "warm_glow", "weight": 0.25 },
+      { "hex": "#D4FBFF", "type": "ice_blue", "weight": 0.2 },
+      { "hex": "#FFD700", "type": "golden_star", "weight": 0.1 },
+      { "hex": "#FFB6C1", "type": "soft_rose", "weight": 0.05 }
+    ],
+    "opacityRange": { "min": 0.3, "max": 1.0, "twinkleVariation": 0.4 }
+  },
+  "particleParams": {
+    "sizeDistribution": { "min": 0.8, "max": 2.5, "unit": "px", "distribution": "gaussian" },
+    "twinkleCycle": { "minDuration": 2.5, "maxDuration": 6.0, "unit": "seconds", "easing": "sine" },
+    "movement": { "driftSpeed": 0.03, "driftAmplitude": 0.5, "unit": "px_per_frame" }
+  },
+  "constellationRules": {
+    "connectionThreshold": { "maxDistance": 130, "unit": "px", "maxConnections": 3 },
+    "lineStyle": { "width": 0.8, "widthVariation": 0.4, "unit": "px" },
+    "glowEffect": { "intensity": 0.25, "blurRadius": 4, "color": "rgba(255, 255, 255, 0.15)" }
+  },
+  "meteorParams": {
+    "spawnProbability": { "chance": 0.006, "maxPerSecond": 2, "cooldown": 3.0 },
+    "trajectory": {
+      "velocity": { "min": 10, "max": 16, "unit": "px_per_frame" },
+      "trailLength": { "min": 90, "max": 140, "unit": "px" },
+      "angleRange": { "min": -35, "max": 35, "unit": "degrees", "reference": "horizontal" }
+    }
+  },
+  "milkyWayBand": {
+    "gradient": { "inner": "#2d1b4e", "middle": "#5d4e75", "outer": "#e6e6fa" },
+    "orientation": { "angle": 32, "width": 180, "unit": "px" },
+    "opacity": { "base": 0.12, "centerIntensity": 0.25 }
+  }
+}

@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库（带 pgvector）
+  postgres:
+    image: ankane/pgvector:latest
+    container_name: harness-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"  # 映射到 5433 避免与主机 Postgres 冲突
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: harness_dashboard
+      POSTGRES_USER: dashboard
+      POSTGRES_PASSWORD: dashboard_pass
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dashboard -d harness_dashboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Redis 缓存/队列
+  redis:
+    image: redis:7-alpine
+    container_name: harness-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"  # 映射到 6380 避免与主机 Redis 冲突
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # API 服务
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: harness-api
+    restart: unless-stopped
+    ports:
+      - "51015:51015"
+    environment:
+      - NODE_ENV=production
+      - PORT=51015
+      - HOST=0.0.0.0
+      - DATABASE_URL=postgres://dashboard:dashboard_pass@postgres:5432/harness_dashboard
+      - REDIS_URL=redis://redis:6379
+      - GATEWAY_URL=ws://host.docker.internal:12825
+      - GATEWAY_TOKEN=${GATEWAY_TOKEN:-1c3d49c2c676d8fbc81c7a82c8f7f441129c4e92c55ff032}
+      - ACCESS_SALT=harness-dashboard-2026
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Worker 进程（BullMQ）
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: harness-worker
+    restart: unless-stopped
+    command: npm run worker
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgres://dashboard:dashboard_pass@postgres:5432/harness_dashboard
+      - REDIS_URL=redis://redis:6379
+      - GATEWAY_URL=ws://host.docker.internal:12825
+      - GATEWAY_TOKEN=${GATEWAY_TOKEN:-1c3d49c2c676d8fbc81c7a82c8f7f441129c4e92c55ff032}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  postgres_data:
+  redis_data:

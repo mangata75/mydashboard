@@ -1,0 +1,114 @@
+/**
+ * WelcomeScreen — dsh 风格极简首页
+ *
+ * 中央大输入、大量留白、小字号、弱边框
+ */
+
+import { useState } from 'react'
+import { Sparkles, Send, Plus, ChevronDown, MessageSquare } from 'lucide-react'
+import { useSceneStore } from '@/stores/sceneStore'
+import { useChatStore } from '@/stores/chatStore'
+import { useWorkspaceStore } from '@/stores/workspaceStore'
+
+export default function WelcomeScreen() {
+  const [input, setInput] = useState('')
+  const [showTools, setShowTools] = useState(false)
+  const setScene = useSceneStore((s) => s.setScene)
+  const { switchSession, sendMessage, sending } = useChatStore()
+  const { selectedWorkspaceId, workspaces } = useWorkspaceStore()
+
+  const handleSend = async () => {
+    const text = input.trim()
+    if (!text || sending) return
+    switchSession(null)
+    await sendMessage(text)
+    setInput('')
+    setScene('chat')
+  }
+
+  const selectedName = workspaces.find((w) => w.id === selectedWorkspaceId)?.name || '未选择'
+
+  return (
+    <div className="h-full flex flex-col items-center justify-center bg-white px-6">
+      <div className="w-full max-w-[720px] flex flex-col items-center">
+        {/* 标题区 */}
+        <div className="flex items-center gap-2 mb-3">
+          <Sparkles className="w-5 h-5 text-[#111111]" />
+          <h1 className="text-lg font-semibold tracking-tight text-[#18181b]">探索未至之境</h1>
+          <span className="px-1.5 py-px rounded text-[10px] font-medium text-[#111111] bg-[#f9f9f9] border border-[#f4f4f4]">Beta</span>
+        </div>
+
+        <p className="text-xs text-[#a1a1aa] mb-6">选择一个工作区，开始你的任务</p>
+
+        {/* 选择行 */}
+        <div className="flex items-center gap-2 mb-3">
+          <button
+            onClick={() => setScene('chat')}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#f0f0f0] bg-white text-[11px] text-[#52525b] hover:border-[#e5e7eb] hover:text-[#18181b] transition-colors"
+          >
+            <MessageSquare className="w-3 h-3" />
+            <span className="truncate max-w-[120px]">{selectedName}</span>
+            <span className="text-[9px] text-[#a1a1aa]">({workspaces.length})</span>
+          </button>
+
+          <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#f0f0f0] bg-white text-[11px] text-[#52525b] hover:border-[#e5e7eb] hover:text-[#18181b] transition-colors">
+            <span>标准模式</span>
+            <ChevronDown className="w-3 h-3" />
+          </button>
+        </div>
+
+        {/* 输入卡片 */}
+        <div className="w-full bg-white rounded-2xl border border-[#f0f0f0] shadow-sm shadow-black/[0.02] focus-within:border-indigo-300 focus-within:shadow-md focus-within:shadow-indigo-500/5 transition-all">
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault()
+                handleSend()
+              }
+            }}
+            placeholder="输入你想做的事，或直接选择一个工作区开始..."
+            className="w-full px-4 pt-3 pb-2 bg-transparent text-[13px] text-[#18181b] placeholder-[#c8c9cc] focus:outline-none resize-none"
+            style={{ minHeight: '80px', maxHeight: '220px' }}
+            rows={2}
+          />
+
+          <div className="flex items-center justify-between px-3 pb-3">
+            <div className="relative">
+              <button
+                onClick={() => setShowTools(!showTools)}
+                className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#f0f0f0] text-[#a1a1aa] hover:border-[#e5e7eb] hover:text-[#52525b] transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+
+              {showTools && (
+                <div className="absolute left-0 bottom-full mb-1.5 w-32 bg-white rounded-xl border border-[#f0f0f0] shadow-lg shadow-black/[0.04] py-1 z-20">
+                  <button
+                    onClick={() => { setShowTools(false); setScene('new-task') }}
+                    className="w-full flex items-center gap-2 px-3 py-1.5 text-[11px] text-[#52525b] hover:bg-[#f7f7f7] transition-colors text-left"
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    <span>技能领域</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <button
+              onClick={handleSend}
+              disabled={!input.trim() || sending}
+              className="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center hover:bg-[#333333] disabled:opacity-40 disabled:hover:bg-[#111111] transition-colors"
+            >
+              <Send className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* 底部提示 */}
+        <p className="mt-3 text-[10px] text-[#c8c9cc]">按 Enter 发送，Shift + Enter 换行</p>
+      </div>
+    </div>
+  )
+}

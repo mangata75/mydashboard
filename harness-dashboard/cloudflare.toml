@@ -1,0 +1,18 @@
+# Cloudflare Pages 配置
+# https://developers.cloudflare.com/pages/platform/build-configuration
+
+# 构建命令
+command = "npm run build"
+
+# 输出目录
+publish = "dist"
+
+# Node.js 版本
+[build.environment]
+NODE_VERSION = "20"
+
+# 重定向规则（SPA 路由支持）
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200

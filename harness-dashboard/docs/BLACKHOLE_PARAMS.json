@@ -1,0 +1,186 @@
+{
+  "blackHole": {
+    "eventHorizon": {
+      "radius": 6.0,
+      "glowColor": "#ff0066",
+      "glowIntensity": 3.0,
+      "rotationSpeed": 0.001
+    },
+    "accretionDisk": {
+      "layers": 3,
+      "tiltAngle": 0.4,
+      "layerConfig": [
+        {
+          "particleCount": 400,
+          "innerRadius": 12,
+          "outerRadius": 22,
+          "color": "#ff6600",
+          "temperature": 8000,
+          "rotationSpeed": 0.003
+        },
+        {
+          "particleCount": 350,
+          "innerRadius": 23,
+          "outerRadius": 35,
+          "color": "#9900ff",
+          "temperature": 6000,
+          "rotationSpeed": 0.002
+        },
+        {
+          "particleCount": 300,
+          "innerRadius": 36,
+          "outerRadius": 50,
+          "color": "#00ffff",
+          "temperature": 4000,
+          "rotationSpeed": 0.001
+        }
+      ],
+      "fallSpeed": 0.08,
+      "particleSize": 0.15,
+      "blending": "AdditiveBlending",
+      "transparent": true,
+      "opacity": 0.8
+    },
+    "gravitationalLensing": {
+      "distortionStrength": 0.7,
+      "radius": 15
+    }
+  },
+  "saturnPlanet": {
+    "geometry": {
+      "radius": 10,
+      "segments": 64,
+      "textureColor": "#e8d5b7",
+      "surfaceRoughness": 0.8
+    },
+    "atmosphere": {
+      "color": "#87ceeb",
+      "intensity": 0.6,
+      "scale": 1.2
+    },
+    "rings": {
+      "innerRadius": 14,
+      "outerRadius": 28,
+      "opacity": 0.75,
+      "color": "#d4c4a8",
+      "particleCount": 200,
+      "flowSpeed": 0.005,
+      "tilt": 0.5,
+      "textureRepeat": 4
+    },
+    "position": [80, 0, -60]
+  },
+  "starfield": {
+    "distribution": {
+      "count": 800,
+      "radius": 800,
+      "distributionType": "spherical"
+    },
+    "appearance": {
+      "sizeRange": [0.2, 1.2],
+      "colors": ["#ffffff", "#fff4e6", "#e6f4ff", "#ffe9f0"],
+      "colorWeights": [0.5, 0.2, 0.2, 0.1],
+      "opacity": 0.9
+    },
+    "animation": {
+      "twinkleMin": 1.5,
+      "twinkleMax": 4.0,
+      "twinkleIntensity": 0.3,
+      "rotationSpeed": 0.0001
+    }
+  },
+  "particleStream": {
+    "trajectory": {
+      "count": 100,
+      "origin": "saturnRings",
+      "destination": "blackHole",
+      "controlPoints": [
+        [60, 5, -40],
+        [30, 15, -20],
+        [10, 8, -5]
+      ]
+    },
+    "properties": {
+      "speed": 1.2,
+      "size": 0.3,
+      "lifeSpan": 8,
+      "spawnRate": 0.02,
+      "colorGradient": {
+        "start": "#00ffff",
+        "mid": "#ff6600",
+        "end": "#ff0066"
+      },
+      "trailLength": 5
+    }
+  },
+  "camera": {
+    "initialPosition": {
+      "x": 0,
+      "y": 40,
+      "z": 120
+    },
+    "target": [0, 0, 0],
+    "orbit": {
+      "radius": 120,
+      "speed": 0.0003,
+      "autoRotate": true,
+      "enableDamping": true,
+      "dampingFactor": 0.05
+    },
+    "projection": {
+      "fov": 55,
+      "aspect": 1.77,
+      "near": 0.1,
+      "far": 3000
+    },
+    "fog": {
+      "color": "#0b0d17",
+      "near": 100,
+      "far": 600
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#1a1a2e",
+      "intensity": 0.4
+    },
+    "pointLights": [
+      {
+        "id": "blackHoleCore",
+        "position": [0, 0, 0],
+        "color": "#ff0066",
+        "intensity": 3.5,
+        "distance": 200,
+        "decay": 2,
+        "castShadow": false
+      },
+      {
+        "id": "planetarySun",
+        "position": [120, 50, -100],
+        "color": "#fff8dc",
+        "intensity": 2.0,
+        "distance": 300,
+        "decay": 1.5,
+        "castShadow": true
+      }
+    ]
+  },
+  "colorScheme": {
+    "background": "#0b0d17",
+    "primary": "#ff0066",
+    "secondary": "#00ffff",
+    "tertiary": "#ff6600",
+    "accent": "#9900ff",
+    "ui": {
+      "cardBackground": "rgba(22, 33, 62, 0.85)",
+      "cardBorder": "#0f3460",
+      "textPrimary": "#e94560",
+      "textSecondary": "#eaeaea",
+      "highlight": "#533483"
+    },
+    "gradient": {
+      "space": ["#000000", "#0b0d17", "#1a1a2e"],
+      "accretion": ["#00ffff", "#9900ff", "#ff0066"]
+    }
+  }
+}

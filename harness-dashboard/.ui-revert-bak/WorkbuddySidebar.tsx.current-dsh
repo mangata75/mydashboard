@@ -1,0 +1,90 @@
+import { useEffect, useCallback } from 'react'
+import { Plus, MessageSquare, LayoutGrid, Server } from 'lucide-react'
+import { useWorkspaceStore, type Workspace } from '../../stores/workspaceStore'
+
+interface WorkbuddySidebarProps {
+  onSessionSelect?: (sessionKey: string) => void
+  selectedWorkspaceId?: string | null
+}
+
+export default function WorkbuddySidebar({ onSessionSelect, selectedWorkspaceId }: WorkbuddySidebarProps) {
+  const { workspaces, selectedWorkspaceId: storeSelectedId, loading, error, fetchWorkspaces, createWorkspace, selectWorkspace } = useWorkspaceStore()
+  const effectiveSelectedId = selectedWorkspaceId ?? storeSelectedId
+
+  useEffect(() => {
+    fetchWorkspaces()
+  }, [fetchWorkspaces])
+
+  const handleCreate = useCallback(async () => {
+    const name = window.prompt('工作区名称')
+    if (!name) return
+    const ws = await createWorkspace(name)
+    if (ws && onSessionSelect) {
+      onSessionSelect(ws.sessionKey)
+    }
+  }, [createWorkspace, onSessionSelect])
+
+  const handleSelect = useCallback((ws: Workspace) => {
+    selectWorkspace(ws.id)
+    if (onSessionSelect) {
+      onSessionSelect(ws.sessionKey)
+    }
+  }, [selectWorkspace, onSessionSelect])
+
+  return (
+    <aside className="w-60 flex-shrink-0 border-r border-[#e5e5e5] bg-[#f9f9f9] flex flex-col h-full">
+      {/* 顶部 header */}
+      <div className="h-14 flex items-center justify-between px-3 border-b border-[#e5e5e5]">
+        <div className="flex items-center gap-2">
+          <LayoutGrid className="w-4 h-4 text-[#666666]" />
+          <span className="text-sm font-medium text-[#111111]">工作区</span>
+        </div>
+        <button
+          onClick={handleCreate}
+          disabled={loading}
+          className="w-7 h-7 rounded-md flex items-center justify-center text-[#666666] hover:bg-[#eeeeee] hover:text-[#111111] disabled:opacity-40 transition-colors"
+          title="新建工作区"
+        >
+          <Plus className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* 工作区列表 */}
+      <div className="flex-1 overflow-y-auto py-2 px-2">
+        {loading && workspaces.length === 0 && (
+          <div className="px-3 py-4 text-xs text-[#999999] text-center">加载中...</div>
+        )}
+        {error && (
+          <div className="px-3 py-3 text-xs text-red-600 text-center">{error}</div>
+        )}
+        {workspaces.length === 0 && !loading && (
+          <div className="px-3 py-6 text-xs text-[#999999] text-center">
+            暂无工作区
+          </div>
+        )}
+        {workspaces.map(ws => (
+          <button
+            key={ws.id}
+            onClick={() => handleSelect(ws)}
+            className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left transition-colors mb-0.5 ${
+              effectiveSelectedId === ws.id
+                ? 'bg-[#eeeeee] text-[#111111]'
+                : 'text-[#666666] hover:bg-[#f0f0f0] hover:text-[#111111]'
+            }`}
+          >
+            <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />
+            <span className="text-sm truncate flex-1">{ws.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* 底部状态 */}
+      <div className="px-3 py-3 border-t border-[#e5e5e5]">
+        <div className="flex items-center gap-2 text-xs text-[#666666]">
+          <Server className="w-3.5 h-3.5 text-green-600" />
+          <span>在线</span>
+        </div>
+      </div>
+    </aside>
+  )
+}

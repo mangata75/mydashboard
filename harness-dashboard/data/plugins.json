@@ -1,0 +1,11 @@
+[
+  {
+    "id": "dsh-pet",
+    "name": "桌宠 dsh-pet",
+    "description": "蓝色大肥鱼桌面宠物：浮在界面右下角，会呼吸、打盹、被拖拽甩飞；接入后不影响任何操作。",
+    "enabled": false,
+    "installed": false,
+    "installPath": "/root/apps/dsh-pet",
+    "port": 3100
+  }
+]

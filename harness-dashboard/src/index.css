@@ -1,0 +1,367 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC",
+      system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: light;
+    color: #111111;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* ===== WorkBuddy 对齐 token 层（2026-10-27）=====
+       来源：REA 反编译产物 renderer/assets/tokens-Df-i-zsO.css
+       只抽取聊天页实际使用的 ~30 个，后续换主题只改变量 */
+    --chat-content-max-width: 832px;
+
+    --chat-text-primary: #18181b;
+    --chat-text-secondary: #3f3f46;
+    --chat-text-tertiary: #71717a;
+    --chat-text-quaternary: #a1a1aa;
+
+    --chat-bg-primary: #ffffff;
+    --chat-bg-secondary: #fafafa;
+    --chat-bubble-user-bg: #f4f4f5;
+    --chat-border-primary: #e5e7eb;
+    --chat-border-secondary: #f0f0f0;
+    --chat-accent: #4f46e5;
+    --chat-accent-soft: #eef2ff;
+
+    --chat-font-size-body: 14px;
+    --chat-font-size-label: 13px;
+    --chat-font-size-caption: 11px;
+    --chat-line-height-body: 1.6;
+
+    --chat-radius-sm: 6px;
+    --chat-radius-md: 8px;
+    --chat-radius-lg: 12px;
+
+    --chat-space-1: 4px;
+    --chat-space-2: 8px;
+    --chat-space-3: 12px;
+    --chat-space-4: 16px;
+    --chat-space-5: 20px;
+    --chat-space-6: 24px;
+
+    --chat-message-gap: 24px;
+    --chat-avatar-size: 32px;
+    --chat-input-min-height: 48px;
+    --chat-input-max-height: 200px;
+    --chat-motion-fast: 150ms;
+    --chat-motion-base: 200ms;
+
+    /* ===== 工作区语义 token（2026-10-28 A3 统一）=====
+       目的：把 workspace/ui 组件里 ~350 处硬编码 hex 收拢到一层。
+       规则：能指向 --chat-* 的一律 alias（同源），其余按用途命名。
+       换主题只改这一层，不改组件。 */
+    --ui-text-strong: #111111;
+    --ui-text-primary: var(--chat-text-primary);      /* #18181b */
+    --ui-text-secondary: var(--chat-text-secondary);  /* #3f3f46 */
+    --ui-text-body: #52525b;
+    --ui-text-tertiary: var(--chat-text-tertiary);    /* #71717a */
+    --ui-text-muted: #9ca3af;
+    --ui-text-quaternary: var(--chat-text-quaternary);/* #a1a1aa */
+
+    --ui-bg-base: var(--chat-bg-primary);             /* #ffffff */
+    --ui-bg-subtle: var(--chat-bg-secondary);         /* #fafafa */
+    --ui-bg-muted: #f7f7f7;
+    --ui-bg-elevated: var(--chat-bubble-user-bg);     /* #f4f4f5 */
+    --ui-bg-hover: #f3f4f6;
+    --ui-accent-soft-2: #f0f4ff;
+
+    --ui-border: var(--chat-border-secondary);        /* #f0f0f0 */
+    --ui-border-subtle-2: #e8e8ea;
+    --ui-border-strong: var(--chat-border-primary);   /* #e5e7eb */
+    --ui-border-heavy: #d4d4d8;
+    --ui-border-heavy-2: #d1d5db;
+    --ui-border-max: #c8c9cc;
+
+    --ui-accent: var(--chat-accent);                  /* #4f46e5 */
+    --ui-canvas: #f5f5f5;        /* 应用画布底色（大面）*/
+    --ui-bg-selected: #f9f9f9;   /* 列表选中行 */
+    --ui-border-mid: #e4e4e7;    /* 输入框/次级分隔 */
+    --ui-toggle-off: #e4e4e7;    /* 开关关闭态 */
+
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .bg-grid-slate-100 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%2394a3b8' fill-opacity='0.1'%3E%3Cpath d='M0 0h1v1H0V0zm2 0h1v1H2V0zm2 0h1v1H4V0z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  .dark .bg-grid-slate-900 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23475569' fill-opacity='0.1'%3E%3Cpath d='M0 0h1v1H0V0zm2 0h1v1H2V0zm2 0h1v1H4V0z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* 全局细灰滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+
+/* G6: markdown 渲染样式（浅色主题） */
+.markdown-body {
+  font-size: var(--chat-font-size-body, 14px);
+  line-height: var(--chat-line-height-body, 1.6);
+  word-break: break-word;
+}
+
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body p {
+  margin: 0.4em 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-weight: 600;
+  margin: 0.8em 0 0.4em;
+  line-height: 1.4;
+}
+
+.markdown-body h1 { font-size: 16px; }
+.markdown-body h2 { font-size: 16px; }
+.markdown-body h3 { font-size: 14px; }
+.markdown-body h4 { font-size: 14px; }
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.4em 0;
+  padding-left: 1.5em;
+}
+
+.markdown-body ul { list-style: disc; }
+.markdown-body ol { list-style: decimal; }
+
+.markdown-body li {
+  margin: 0.2em 0;
+}
+
+.markdown-body blockquote {
+  margin: 0.5em 0;
+  padding: 0.2em 0.8em;
+  border-left: 3px solid var(--ui-border-heavy);
+  color: var(--ui-text-tertiary);
+  background: var(--ui-bg-subtle);
+  border-radius: 0 var(--chat-radius-sm) var(--chat-radius-sm) 0;
+}
+
+.markdown-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ui-text-primary);
+}
+
+.markdown-body pre {
+  margin: 0.6em 0;
+  padding: 0.8em 1em;
+  background: var(--ui-bg-muted);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--chat-radius-md);
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ui-text-body);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.markdown-body table {
+  margin: 0.6em 0;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--ui-border);
+  padding: 0.4em 0.7em;
+  text-align: left;
+}
+
+.markdown-body th {
+  background: var(--ui-bg-subtle);
+  font-weight: 600;
+}
+
+.markdown-body tr:nth-child(even) td {
+  background: var(--ui-bg-subtle);
+}
+
+.markdown-body a {
+  color: var(--ui-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--ui-border-heavy);
+}
+
+.markdown-body a:hover {
+  color: #1d4ed8;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 0.8em 0;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* 用户气泡内的 markdown 覆盖（靛蓝实底，白字） */
+.bg-[#111111] .markdown-body,
+.bg-[#111111] .markdown-body code {
+  color: #f3f4f6;
+}
+
+.bg-[#111111] .markdown-body code {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #e0e7ff;
+}
+
+.bg-[#111111] .markdown-body pre {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.bg-[#111111] .markdown-body pre code {
+  background: transparent;
+  color: #e5e7eb;
+}
+
+.bg-[#111111] .markdown-body blockquote {
+  border-left-color: #c7d2fe;
+  color: #e0e7ff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bg-[#111111] .markdown-body th,
+.bg-[#111111] .markdown-body td {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.bg-[#111111] .markdown-body th {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bg-[#111111] .markdown-body tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bg-[#111111] .markdown-body a {
+  color: #c7d2fe;
+}
+
+.bg-[#111111] .markdown-body hr {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 旧深色气泡类名兼容（如仍引用 bg-gray-700） */
+.bg-gray-700 .markdown-body,
+.bg-gray-700 .markdown-body code {
+  color: #f3f4f6;
+}
+
+.bg-gray-700 .markdown-body code {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.bg-gray-700 .markdown-body pre {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.bg-gray-700 .markdown-body pre code {
+  background: transparent;
+}
+
+.bg-gray-700 .markdown-body blockquote {
+  border-left-color: #9ca3af;
+  color: #d1d5db;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bg-gray-700 .markdown-body th,
+.bg-gray-700 .markdown-body td {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.bg-gray-700 .markdown-body th {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bg-gray-700 .markdown-body tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bg-gray-700 .markdown-body a {
+  color: #93c5fd;
+}
+
+.bg-gray-700 .markdown-body hr {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}

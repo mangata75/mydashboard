@@ -1,0 +1,213 @@
+{
+  "nebula": {
+    "layers": [
+      {
+        "id": "purple_layer",
+        "color": "#6B4EE6",
+        "rotationSpeed": 0.5,
+        "blurAmount": 80,
+        "blobs": {
+          "count": 30,
+          "sizeRange": [100, 300],
+          "opacityRange": [0.15, 0.35]
+        }
+      },
+      {
+        "id": "blue_layer",
+        "color": "#2563EB",
+        "rotationSpeed": -0.3,
+        "blurAmount": 100,
+        "blobs": {
+          "count": 40,
+          "sizeRange": [80, 250],
+          "opacityRange": [0.1, 0.25]
+        }
+      },
+      {
+        "id": "magenta_layer",
+        "color": "#DB2777",
+        "rotationSpeed": 0.2,
+        "blurAmount": 120,
+        "blobs": {
+          "count": 25,
+          "sizeRange": [120, 350],
+          "opacityRange": [0.12, 0.3]
+        }
+      }
+    ]
+  },
+  "starSystem": {
+    "mainStars": {
+      "count": 15,
+      "properties": {
+        "colorRange": ["#FFFFFF", "#FFF4E6", "#FFE4B5", "#E0F7FA"],
+        "radiusRange": [2.5, 5],
+        "glowRadiusRange": [20, 50],
+        "glowColor": "rgba(255, 255, 255, 0.3)",
+        "pulsePeriodRange": [2000, 5000],
+        "pulseAmplitude": 0.3
+      }
+    },
+    "normalStars": {
+      "count": 150,
+      "properties": {
+        "sizeRange": [1, 3],
+        "color": ["#E0E7FF", "#C7D2FE", "#DDD6FE"],
+        "twinkleMode": "sine",
+        "twinklePeriodRange": [1000, 4000],
+        "opacityRange": [0.4, 1.0]
+      }
+    },
+    "distantStars": {
+      "count": 200,
+      "properties": {
+        "sizeRange": [0.5, 1],
+        "color": "#94A3B8",
+        "static": true,
+        "opacity": 0.6
+      }
+    }
+  },
+  "planets": [
+    {
+      "id": "gas_giant",
+      "name": "Aurelius",
+      "color": "#F59E0B",
+      "secondaryColor": "#D97706",
+      "radius": 40,
+      "orbitRadius": 200,
+      "orbitSpeed": 0.5,
+      "orbitInclination": 0.1,
+      "glow": {
+        "radius": 60,
+        "color": "rgba(245, 158, 11, 0.4)",
+        "blur": 20
+      }
+    },
+    {
+      "id": "ice_world",
+      "name": "Cryonia",
+      "color": "#3B82F6",
+      "secondaryColor": "#1E40AF",
+      "radius": 25,
+      "orbitRadius": 350,
+      "orbitSpeed": 0.3,
+      "orbitInclination": -0.15,
+      "glow": {
+        "radius": 40,
+        "color": "rgba(59, 130, 246, 0.5)",
+        "blur": 15
+      }
+    },
+    {
+      "id": "terrestrial",
+      "name": "Terra Nova",
+      "color": "#10B981",
+      "secondaryColor": "#059669",
+      "radius": 18,
+      "orbitRadius": 500,
+      "orbitSpeed": 0.2,
+      "orbitInclination": 0.05,
+      "glow": {
+        "radius": 30,
+        "color": "rgba(16, 185, 129, 0.45)",
+        "blur": 12
+      }
+    }
+  ],
+  "orbitRings": [
+    {
+      "planetId": "gas_giant",
+      "semiMajorAxis": 220,
+      "semiMinorAxis": 210,
+      "color": "rgba(245, 158, 11, 0.15)",
+      "lineWidth": 1,
+      "flowingParticles": {
+        "count": 25,
+        "speed": 0.8,
+        "size": 2,
+        "color": "#FCD34D",
+        "trailLength": 10
+      }
+    },
+    {
+      "planetId": "ice_world",
+      "semiMajorAxis": 370,
+      "semiMinorAxis": 360,
+      "color": "rgba(59, 130, 246, 0.12)",
+      "lineWidth": 1,
+      "flowingParticles": {
+        "count": 20,
+        "speed": 0.5,
+        "size": 1.5,
+        "color": "#93C5FD",
+        "trailLength": 8
+      }
+    },
+    {
+      "planetId": "terrestrial",
+      "semiMajorAxis": 520,
+      "semiMinorAxis": 510,
+      "color": "rgba(16, 185, 129, 0.1)",
+      "lineWidth": 0.8,
+      "flowingParticles": {
+        "count": 15,
+        "speed": 0.3,
+        "size": 1.2,
+        "color": "#6EE7B7",
+        "trailLength": 6
+      }
+    }
+  ],
+  "cosmicDust": {
+    "count": 50,
+    "properties": {
+      "trailLengthRange": [20, 50],
+      "colors": ["#FFE4B6", "#C084FC", "#60A5FA", "#F472B6"],
+      "speedRange": [0.2, 1.0],
+      "directionVariance": 30,
+      "opacity": 0.7,
+      "size": 1.5
+    }
+  },
+  "comets": {
+    "triggerProbability": 0.001,
+    "properties": {
+      "tailParticleCount": 25,
+      "speedRange": [5, 15],
+      "angleRange": [30, 150],
+      "tailLength": 80,
+      "headColor": "#FFFFFF",
+      "tailColor": ["#60A5FA", "#A78BFA", "#F472B6"],
+      "headSize": 3,
+      "fadeRate": 0.02
+    }
+  },
+  "colorScheme": {
+    "background": {
+      "type": "radialGradient",
+      "stops": [
+        { "position": 0, "color": "#0F0C29" },
+        { "position": 0.5, "color": "#302B63" },
+        { "position": 1, "color": "#24243E" }
+      ]
+    },
+    "accentColors": {
+      "primary": "#8B5CF6",
+      "secondary": "#3B82F6",
+      "tertiary": "#EC4899",
+      "quaternary": "#10B981"
+    },
+    "uiColors": {
+      "textPrimary": "#E0E7FF",
+      "textSecondary": "#94A3B8",
+      "highlight": "#FBBF24"
+    }
+  },
+  "canvasSettings": {
+    "fps": 60,
+    "clearColor": "rgba(15, 12, 41, 0.2)",
+    "blendMode": "screen",
+    "globalCompositeOperation": "lighter"
+  }
+}
