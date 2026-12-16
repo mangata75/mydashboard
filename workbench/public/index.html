@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工作台 AI 助手</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- TitleBar（仿桌面窗口条） -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <svg class="titlebar-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.7L19 10.6l-5.1 1.9L12 18l-1.9-5.5L5 10.6l5.1-1.9L12 3z"/>
+        </svg>
+        <span class="titlebar-brand">OpenClaw</span>
+        <span class="titlebar-tag">HARNESS</span>
+      </div>
+      <div class="titlebar-right">
+        <button class="win-btn" title="最小化">—</button>
+        <button class="win-btn" title="最大化">□</button>
+        <button class="win-btn close" title="关闭">✕</button>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <!-- 左侧边栏 -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <!-- 主导航 -->
+          <div class="nav-group">
+            <div class="nav-group-title">工作台</div>
+            <nav class="nav-tabs">
+              <button class="nav-tab active" data-panel="chat">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>对话</span>
+              </button>
+              <button class="nav-tab" data-panel="tasks">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>任务</span>
+              </button>
+              <button class="nav-tab" data-panel="experts">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7L19 10.6l-5.1 1.9L12 18l-1.9-5.5L5 10.6l5.1-1.9L12 3z"/></svg>
+                <span>专家</span>
+              </button>
+              <button class="nav-tab" data-panel="knowledge">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>知识库</span>
+              </button>
+              <button class="nav-tab" data-panel="workspace">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                <span>工作空间</span>
+              </button>
+              <button class="nav-tab" data-panel="pipeline">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></svg>
+                <span>工作流</span>
+              </button>
+              <button class="nav-tab" data-panel="audit">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>审计</span>
+              </button>
+              <button class="nav-tab" data-panel="monitor">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>
+                <span>监控</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- 对话历史 -->
+          <div class="sidebar-section" id="convSidebar">
+            <div class="sidebar-header">
+              <span>对话历史</span>
+              <button class="btn-sm btn-ghost" id="newConvBtn" title="新建对话">+</button>
+            </div>
+            <div class="sidebar-list" id="convList"></div>
+          </div>
+        </div>
+
+        <!-- 底部：LLM 状态 + 配置 -->
+        <div class="sidebar-bottom">
+          <div class="llm-status-row" id="configBtn" title="系统配置" style="cursor:pointer;">
+            <span class="status-dot" id="llmStatus"></span>
+            <span class="llm-status-text" id="llmStatusText">LLM 检测中…</span>
+            <svg style="width:13px;height:13px;margin-left:auto;color:#d4d4d8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <main class="content">
+        <!-- 对话面板 -->
+        <section class="panel active" id="panel-chat">
+          <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-empty">
+                <svg class="chat-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <p>开始一个新对话</p>
+                <p class="hint">输入消息，系统会自动路由到合适的专家</p>
+              </div>
+            </div>
+            <div class="chat-expert-badge" id="expertBadge" style="display:none;">
+              <span class="badge-label">专家</span>
+              <span class="badge-value" id="expertName">通用助手</span>
+            </div>
+            <div class="chat-input-area">
+              <div class="chat-input-row">
+                <textarea id="chatInput" placeholder="输入消息..." rows="1"></textarea>
+                <button class="send-btn" id="sendBtn" title="发送">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 任务面板 -->
+        <section class="panel" id="panel-tasks">
+          <div class="panel-header">
+            <h2>任务管理</h2>
+            <span class="panel-sub">6 态状态机 · 切换 · 快照</span>
+            <button class="btn-primary" id="newTaskBtn">+ 新建任务</button>
+          </div>
+          <div class="task-stats" id="taskStats">
+            <div class="stat-card"><span class="stat-value" id="statTotal">0</span><span class="stat-label">总计</span></div>
+            <div class="stat-card"><span class="stat-value" id="statPending">0</span><span class="stat-label">待处理</span></div>
+            <div class="stat-card"><span class="stat-value" id="statInProgress">0</span><span class="stat-label">进行中</span></div>
+            <div class="stat-card"><span class="stat-value stat-parked" id="statParked">0</span><span class="stat-label">已挂起</span></div>
+            <div class="stat-card"><span class="stat-value" id="statCompleted">0</span><span class="stat-label">已完成</span></div>
+            <div class="stat-card"><span class="stat-value stat-abandoned" id="statAbandoned">0</span><span class="stat-label">已放弃</span></div>
+          </div>
+          <div class="task-filters">
+            <select id="taskFilterStatus">
+              <option value="">全部状态</option>
+              <option value="pending">待处理</option>
+              <option value="in_progress">进行中</option>
+              <option value="parked">已挂起</option>
+              <option value="completed">已完成</option>
+              <option value="abandoned">已放弃</option>
+            </select>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <!-- 专家面板（ExpertsPanel 风格） -->
+        <section class="panel" id="panel-experts">
+          <div class="panel-header">
+            <h2>专家技能</h2>
+            <span class="panel-sub">管理你的专家和技能连接器</span>
+            <button class="btn-secondary" id="seedExpertsBtn">创建预置专家</button>
+            <button class="btn-primary" id="newExpertBtn">+ 新建专家</button>
+          </div>
+          <div class="panel-scroll">
+            <div class="page-container">
+              <div class="section-title-row">
+                <svg class="section-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="section-title">专家</span>
+                <span class="section-count" id="expertCount">0</span>
+              </div>
+              <div class="expert-list" id="expertList"></div>
+              <div class="section-title-row" style="margin-top:28px;">
+                <svg class="section-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+                <span class="section-title">技能连接器</span>
+              </div>
+              <div class="empty-dashed">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <p class="main">暂无连接的技能</p>
+                <p class="sub">点击 + 添加</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 知识库面板 -->
+        <section class="panel" id="panel-knowledge">
+          <div class="panel-header">
+            <h2>知识库</h2>
+            <span class="panel-sub">语义检索 · 索引管理</span>
+            <button class="btn-secondary" id="rebuildIndexBtn">重建索引</button>
+            <button class="btn-primary" id="newDocBtn">+ 添加文档</button>
+          </div>
+          <div class="kb-stats" id="kbStats"></div>
+          <div class="kb-search-bar">
+            <input type="text" id="kbSearchInput" placeholder="搜索知识库..." />
+            <button class="btn-primary" id="kbSearchBtn">搜索</button>
+          </div>
+          <div class="kb-results" id="kbResults"></div>
+          <div class="kb-doc-list" id="kbDocList"></div>
+        </section>
+
+        <!-- 工作空间面板（新增：产物治理） -->
+        <section class="panel" id="panel-workspace">
+          <div class="panel-header">
+            <h2>工作空间</h2>
+            <span class="panel-sub">产物生命周期治理 · 配额 · TTL</span>
+            <button class="btn-secondary" id="wsCleanupBtn">立即清理</button>
+          </div>
+          <div class="task-stats" id="wsStats"></div>
+          <div class="artifact-filters">
+            <select id="wsFilterLifecycle">
+              <option value="">全部生命周期</option>
+              <option value="ephemeral">ephemeral（24h 自动清）</option>
+              <option value="working">working（终态后 7 天）</option>
+              <option value="deliverable">deliverable（永不自动清）</option>
+              <option value="archival">archival（1 年）</option>
+            </select>
+            <select id="wsFilterKind">
+              <option value="">全部类型</option>
+              <option value="file">文件</option>
+              <option value="code_snippet">代码片段</option>
+              <option value="analysis">分析</option>
+              <option value="plan">方案</option>
+              <option value="report">报告</option>
+              <option value="data">数据</option>
+            </select>
+          </div>
+          <div class="artifact-list" id="wsList"></div>
+        </section>
+
+        <!-- 工作流面板（新增：pipeline DAG） -->
+        <section class="panel" id="panel-pipeline">
+          <div class="panel-header">
+            <h2>工作流</h2>
+            <span class="panel-sub">流程式专家团 · DAG 执行器</span>
+            <button class="btn-secondary" id="refreshPipelineBtn">刷新</button>
+            <button class="btn-primary" id="newPipelineBtn">+ 新建流程</button>
+          </div>
+          <div class="pipeline-list" id="pipelineList"></div>
+        </section>
+
+        <!-- 审计面板 -->
+        <section class="panel" id="panel-audit">
+          <div class="panel-header">
+            <h2>操作审计</h2>
+            <span class="panel-sub">任务 · 产物 · 会话 · Pipeline</span>
+            <button class="btn-secondary" id="auditRefreshBtn">刷新</button>
+          </div>
+          <div class="task-filters">
+            <select id="auditFilterAction">
+              <option value="">全部动作</option>
+              <option value="task.">任务（全部）</option>
+              <option value="task.switch">任务切换</option>
+              <option value="task.park">任务挂起</option>
+              <option value="task.resume">任务恢复</option>
+              <option value="task.abandon">任务放弃</option>
+              <option value="artifact.">产物治理（全部）</option>
+              <option value="artifact.promote">产物提升</option>
+              <option value="artifact.ttl_cleanup">TTL 清理</option>
+              <option value="session.">会话映射</option>
+              <option value="pipeline.">Pipeline</option>
+              <option value="cron.">TTL Cron</option>
+            </select>
+          </div>
+          <div class="audit-list" id="auditList"></div>
+          <div class="load-more-row">
+            <button class="btn-secondary" id="auditLoadMoreBtn">加载更多</button>
+          </div>
+        </section>
+
+        <!-- 监控面板 -->
+        <section class="panel" id="panel-monitor">
+          <div class="panel-header">
+            <h2>系统监控</h2>
+            <span class="panel-sub">任务 · 产物 · 会话 · Pipeline</span>
+            <button class="btn-secondary" id="monitorRefreshBtn">刷新</button>
+          </div>
+          <div class="monitor-overview" id="monitorOverview"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- StatusBar -->
+    <footer class="statusbar">
+      <div class="statusbar-left">
+        <span class="statusbar-dot"><span class="ping"></span><span class="core"></span></span>
+        <span class="statusbar-conn" id="sbConn">已连接</span>
+      </div>
+      <span class="statusbar-center" id="sbScene">对话</span>
+      <span class="statusbar-right" id="sbTime">--:--:--</span>
+    </footer>
+
+    <!-- 模态框 -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modalContent"></div>
+    </div>
+
+    <!-- 配置面板 -->
+    <div class="modal-overlay" id="configOverlay">
+      <div class="modal config-modal">
+        <h2>系统配置</h2>
+        <div class="config-form">
+          <label>LLM API 地址</label>
+          <input type="text" id="cfgApiBase" value="" />
+          <label>LLM API Key</label>
+          <input type="password" id="cfgApiKey" value="" placeholder="sk-..." />
+          <label>默认模型</label>
+          <input type="text" id="cfgModel" value="" />
+          <label>温度</label>
+          <input type="number" id="cfgTemp" value="0.7" step="0.1" min="0" max="2" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="testLLMBtn">测试连接</button>
+          <button class="btn-secondary" id="configCloseBtn">取消</button>
+          <button class="btn-primary" id="configSaveBtn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

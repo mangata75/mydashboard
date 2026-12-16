@@ -1,0 +1,24 @@
+{
+  "name": "context-optimizer",
+  "version": "1.0.0",
+  "description": "异步上下文精简插件 - 在 120k token 时自动精简",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "keywords": [
+    "context",
+    "optimizer",
+    "token",
+    "compaction"
+  ],
+  "author": "TDAI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.3"
+  }
+}

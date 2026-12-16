@@ -1,0 +1,25 @@
+{
+  "name": "session-mode-plugin",
+  "version": "1.0.0",
+  "description": "会话级模式管理 - 问答模式(QA)和计划模式(Plan), 支持会话级记忆隔离",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "keywords": [
+    "session",
+    "mode",
+    "qa",
+    "plan",
+    "memory"
+  ],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

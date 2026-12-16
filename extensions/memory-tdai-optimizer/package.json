@@ -1,0 +1,20 @@
+{
+  "name": "memory-tdai-optimizer",
+  "version": "1.0.0",
+  "description": "TDAI 内置优化: TF-IDF 语义搜索 + Prompt 缓存 (纯 TypeScript)",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "keywords": [
+    "memory",
+    "tdai",
+    "optimizer",
+    "tfidf"
+  ],
+  "author": "TDAI Team",
+  "license": "MIT"
+}

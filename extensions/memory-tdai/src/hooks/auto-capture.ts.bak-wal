@@ -1,0 +1,384 @@
+/**
+ * auto-capture hook (v3): records conversation messages locally (L0),
+ * then notifies the MemoryPipelineManager for L1/L2/L3 scheduling.
+ *
+ * Key design decisions:
+ * - Always write L0 locally via l0-recorder.
+ * - When VectorStore + EmbeddingService are available, also write L0 vector index.
+ * - Notify MemoryPipelineManager for L1/L2/L3 trigger evaluation.
+ * - L1 Runner reads from VectorStore DB (primary) or L0 JSONL files (fallback).
+ * - Extraction is NOT triggered here. The pipeline manager decides when.
+ */
+
+import crypto from "node:crypto";
+import type { MemoryTdaiConfig } from "../config.js";
+import { CheckpointManager } from "../utils/checkpoint.js";
+import type { MemoryPipelineManager } from "../utils/pipeline-manager.js";
+import { recordConversation } from "../conversation/l0-recorder.js";
+import type { ConversationMessage } from "../conversation/l0-recorder.js";
+import type { VectorStore, L0VectorRecord } from "../store/vector-store.js";
+import type { EmbeddingService } from "../store/embedding.js";
+
+const TAG = "[memory-tdai] [capture]";
+
+interface Logger {
+  debug?: (message: string) => void;
+  info: (message: string) => void;
+  warn: (message: string) => void;
+  error: (message: string) => void;
+}
+
+export interface AutoCaptureResult {
+  /** Whether the scheduler was notified (conversation count incremented) */
+  schedulerNotified: boolean;
+  /** Number of messages recorded to L0 */
+  l0RecordedCount: number;
+  /** Number of L0 message vectors written */
+  l0VectorsWritten: number;
+  /** Number of Q-A pair vectors written */
+  qaPairsWritten: number;
+  /** Filtered messages for L1 immediate use */
+  filteredMessages: ConversationMessage[];
+}
+
+/**
+ * Generate a unique L0 record ID for vector indexing.
+ * Includes an index to distinguish multiple messages within the same round.
+ */
+function generateL0RecordId(sessionKey: string, index: number): string {
+  return `l0_${sessionKey}_${Date.now()}_${index}_${crypto.randomBytes(3).toString("hex")}`;
+}
+
+// ============================
+// Q-A 延迟配对缓存 (2026-04-08 新增)
+// ============================
+interface PendingUserMsg {
+  content: string;
+  timestamp: number;
+  recordId: string;
+  timeoutAt: number;
+}
+
+// session级别的pending缓存，用于延迟配对
+const pendingUserMsgCache = new Map<string, PendingUserMsg>();
+
+function getPendingUserMsg(sessionKey: string): PendingUserMsg | undefined {
+  return pendingUserMsgCache.get(sessionKey);
+}
+
+function setPendingUserMsg(sessionKey: string, pending: PendingUserMsg): void {
+  pendingUserMsgCache.set(sessionKey, pending);
+}
+
+function clearPendingUserMsg(sessionKey: string): void {
+  pendingUserMsgCache.delete(sessionKey);
+}
+
+// 定时清理超时消息（每30秒检查一次），将超时消息写入 orphan_messages
+setInterval(async () => {
+  const now = Date.now();
+  for (const [sessionKey, pending] of pendingUserMsgCache.entries()) {
+    if (now > pending.timeoutAt) {
+      // 超时：写入 orphan_messages
+      // 注意：这里无法直接访问 vectorStore，实际写入在下次 performAutoCapture 时处理
+      // 简化处理：直接清理缓存，日志记录
+      pendingUserMsgCache.delete(sessionKey);
+    }
+  }
+}, 30_000);
+
+export async function performAutoCapture(params: {
+  messages: unknown[];
+  sessionKey: string;
+  sessionId?: string;
+  cfg: MemoryTdaiConfig;
+  pluginDataDir: string;
+  logger?: Logger;
+  scheduler?: MemoryPipelineManager;
+  /** Clean original user prompt from before_prompt_build cache (pre-prependContext). */
+  originalUserText?: string;
+  /**
+   * Number of messages in the session at before_prompt_build time.
+   * Used by l0-recorder to locate the exact user message that originalUserText
+   * corresponds to: rawMessages[originalUserMessageCount] is the polluted user message.
+   */
+  originalUserMessageCount?: number;
+  /** Epoch ms when the plugin was registered (cold-start time).
+   *  Used as fallback cursor when checkpoint has no prior timestamp —
+   *  prevents the first agent_end from dumping all session history into L0. */
+  pluginStartTimestamp?: number;
+  /** VectorStore for L0 vector indexing (optional). */
+  vectorStore?: VectorStore;
+  /** EmbeddingService for L0 vector indexing (optional). */
+  embeddingService?: EmbeddingService;
+}): Promise<AutoCaptureResult> {
+  const {
+    messages, sessionKey, sessionId, cfg, pluginDataDir, logger, scheduler,
+    originalUserText, originalUserMessageCount, pluginStartTimestamp,
+    vectorStore, embeddingService,
+  } = params;
+  const tCaptureStart = performance.now();
+
+  const checkpoint = new CheckpointManager(pluginDataDir, logger);
+
+  // ============================
+  // Pre-step: 处理超时的 pending 消息，写入 orphan_messages
+  // ============================
+  if (vectorStore && embeddingService) {
+    const now = Date.now();
+    for (const [sessionKey, pending] of pendingUserMsgCache.entries()) {
+      if (now > pending.timeoutAt) {
+        try {
+          const orphanEmbedding = await embeddingService.embed(pending.content.slice(0, 800));
+          vectorStore.upsertOrphan(
+            pending.recordId,
+            sessionKey,
+            "", // sessionId unknown at this point
+            "user",
+            pending.content,
+            "timeout",
+            pending.timestamp,
+            orphanEmbedding,
+          );
+          logger?.debug?.(`${TAG} [Pre-step] Timeout pending msg written to orphan: ${pending.recordId}`);
+        } catch (err) {
+          logger?.warn?.(`${TAG} [Pre-step] Failed to write orphan: ${err instanceof Error ? err.message : String(err)}`);
+        }
+        pendingUserMsgCache.delete(sessionKey);
+      }
+    }
+  }
+
+  // ============================
+  // Step 1 + 2: L0 recording + checkpoint update (ATOMIC)
+  // ============================
+  // These steps are combined inside captureAtomically() to prevent the race
+  // condition where two concurrent agent_end events both read the same stale
+  // cursor and produce duplicate L0 records. The file lock is held for the
+  // entire read-cursor → recordConversation → advance-cursor sequence.
+  const tL0RecordStart = performance.now();
+  let filteredMessages: ConversationMessage[] = [];
+  try {
+    await checkpoint.captureAtomically(
+      sessionKey,
+      pluginStartTimestamp,
+      async (afterTimestamp) => {
+        logger?.debug?.(`${TAG} L0 capture cursor (per-session, atomic): afterTimestamp=${afterTimestamp} session=${sessionKey}`);
+
+        if (afterTimestamp === pluginStartTimestamp && pluginStartTimestamp && pluginStartTimestamp > 0) {
+          logger?.debug?.(
+            `${TAG} No per-session checkpoint cursor found for session=${sessionKey} — ` +
+            `using pluginStartTimestamp as floor: ` +
+            `${afterTimestamp} (${new Date(afterTimestamp).toISOString()})`,
+          );
+        }
+
+        filteredMessages = await recordConversation({
+          sessionKey,
+          sessionId,
+          rawMessages: messages,
+          baseDir: pluginDataDir,
+          logger,
+          originalUserText,
+          afterTimestamp,
+          originalUserMessageCount,
+        });
+
+        if (filteredMessages.length === 0) {
+          return null; // Nothing captured — cursor stays unchanged
+        }
+
+        logger?.debug?.(`${TAG} L0 recorded: ${filteredMessages.length} messages for session ${sessionKey}`);
+        const maxTs = Math.max(...filteredMessages.map((m) => m.timestamp));
+        return { maxTimestamp: maxTs, messageCount: filteredMessages.length };
+      },
+    );
+  } catch (err) {
+    logger?.error(`${TAG} L0 recording failed: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  const tL0RecordEnd = performance.now();
+
+  // ============================
+  // Step 1.5: L0 metadata-only write (no vectors)
+  // 2026-04-08: L0向量写入已移除，改为 Q-A 配对索引
+  // l0_conversations 仍写入用于审计，但不再生成 l0_vec
+  // ============================
+  const tL0VecStart = performance.now();
+  let l0VectorsWritten = 0; // 始终为0，l0_vec写入已禁用
+
+  if (filteredMessages.length > 0 && vectorStore) {
+    const now = new Date().toISOString();
+    logger?.debug?.(`${TAG} [L0-meta] Writing ${filteredMessages.length} message(s) metadata only (no vectors)`);
+    for (let i = 0; i < filteredMessages.length; i++) {
+      const msg = filteredMessages[i];
+      try {
+        const l0Record: L0VectorRecord = {
+          id: generateL0RecordId(sessionKey, i),
+          sessionKey,
+          sessionId: sessionId || "",
+          role: msg.role,
+          messageText: msg.content,
+          recordedAt: now,
+          timestamp: msg.timestamp,
+        };
+        // 传入 undefined embedding 只写 metadata 不写向量
+        vectorStore.upsertL0(l0Record, undefined);
+      } catch (err) {
+        logger?.warn?.(`${TAG} [L0-meta] FAILED for message ${i}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  }
+  const tL0VecEnd = performance.now();
+
+  // ============================
+  // Step 2.5: Q-A Pair vector indexing (主要检索源)
+  // 2026-04-08: 改为延迟配对模式，1.5分钟超时
+  // ============================
+  const tQaStart = performance.now();
+  let qaPairsWritten = 0;
+
+  // 使用 session 级别的 pending 缓存进行延迟配对
+  if (filteredMessages.length > 0 && vectorStore && embeddingService) {
+    logger?.debug?.(`${TAG} [QA-vec-index] Processing ${filteredMessages.length} message(s) with deferred pairing`);
+
+    for (const msg of filteredMessages) {
+      const now = Date.now();
+
+      if (msg.role === "user") {
+        // 用户消息：检查是否有 pending 的 user 消息（连续发问情况）
+        const existingPending = getPendingUserMsg(sessionKey);
+        if (existingPending) {
+          // 前一个用户消息超时，写入 orphan_messages
+          logger?.debug?.(`${TAG} [QA-vec-index] Previous user msg expired, writing to orphan_messages`);
+          try {
+            const orphanEmbedding = await embeddingService?.embed(existingPending.content.slice(0, 800));
+            vectorStore?.upsertOrphan(
+              existingPending.recordId,
+              sessionKey,
+              sessionId || "",
+              "user",
+              existingPending.content,
+              "timeout",
+              existingPending.timestamp,
+              orphanEmbedding,
+            );
+          } catch (err) {
+            logger?.warn?.(`${TAG} [QA-vec-index] Failed to write orphan: ${err instanceof Error ? err.message : String(err)}`);
+          }
+          clearPendingUserMsg(sessionKey);
+        }
+        // 暂存当前用户消息，等待 AI 回复
+        setPendingUserMsg(sessionKey, {
+          content: msg.content,
+          timestamp: msg.timestamp,
+          recordId: generateL0RecordId(sessionKey, now),
+          timeoutAt: now + 600_000, // 10分钟超时
+        });
+        logger?.debug?.(`${TAG} [QA-vec-index] User msg pending, waiting for assistant reply (10min timeout)`);
+
+      } else if (msg.role === "assistant") {
+        // AI 回复：尝试配对
+        const pending = getPendingUserMsg(sessionKey);
+        if (pending) {
+          // 检查是否超时
+          if (now > pending.timeoutAt) {
+            logger?.debug?.(`${TAG} [QA-vec-index] Pending user msg expired, discarding`);
+            clearPendingUserMsg(sessionKey);
+          } else if (pending.content.length > 3 && msg.content.length > 5) {
+            // 成功配对
+            try {
+              const qaId = `qa_${sessionKey}_${pending.timestamp}_${msg.timestamp}`;
+              const combinedText = `Q: ${pending.content}\nA: ${msg.content}`;
+
+              logger?.debug?.(
+                `${TAG} [QA-vec-index] Pairing Q-A: q="${pending.content.slice(0, 40)}..." a="${msg.content.slice(0, 40)}..."`,
+              );
+
+              const qaEmbedding = await embeddingService.embed(combinedText.slice(0, 800));
+
+              const upsertOk = vectorStore.upsertQa(
+                qaId, sessionKey, sessionId || "",
+                pending.content, msg.content, combinedText,
+                pending.recordId,
+                generateL0RecordId(sessionKey, now),
+                pending.timestamp, msg.timestamp,
+                qaEmbedding,
+              );
+
+              if (upsertOk) {
+                qaPairsWritten++;
+                logger?.debug?.(`${TAG} [QA-vec-index] Q-A pair written: ${qaId}`);
+              } else {
+                // 记录失败原因 - 改为 INFO 级别确保可见
+                const reason = !vectorStore?.isReady?.() ? "vectorStore not ready" 
+                  : !qaEmbedding ? "no embedding"
+                  : "upsertQa returned false (可能是 degraded mode 或事务失败)";
+                logger?.info?.(`${TAG} [QA-vec-index] ❌ Q-A pair FAILED: ${qaId}, reason: ${reason}`);
+              }
+            } catch (err) {
+              logger?.warn?.(`${TAG} [QA-vec-index] FAILED to write Q-A pair: ${err instanceof Error ? err.message : String(err)}`);
+            }
+            clearPendingUserMsg(sessionKey);
+          }
+        } else {
+          // 无对应用户消息的 AI 回复（可能是系统提示回复）
+          logger?.debug?.(`${TAG} [QA-vec-index] Assistant msg without pending user msg, skipping`);
+        }
+      }
+      // system/tool 消息忽略（不配对）
+    }
+    logger?.debug?.(`${TAG} [QA-vec-index] DONE: ${qaPairsWritten} Q-A pairs written`);
+  } else if (filteredMessages.length > 0) {
+    logger?.debug?.(`${TAG} [QA-vec-index] SKIPPED: msgs=${filteredMessages.length}, vectorStore=${!!vectorStore}, embeddingService=${!!embeddingService}`);
+  }
+  const tQaEnd = performance.now();
+
+  // ============================
+  // Step 3: Notify scheduler of this conversation round
+  // ============================
+  const tNotifyStart = performance.now();
+  // Pass empty array: L1 Runner reads from VectorStore DB (or L0 JSONL fallback), not from in-memory buffers.
+  if (scheduler) {
+    await scheduler.notifyConversation(sessionKey, []);
+    logger?.debug?.(`${TAG} Scheduler notified of conversation round (sessionKey=${sessionKey})`);
+
+    const totalMs = performance.now() - tCaptureStart;
+    logger?.info(
+      `${TAG} ⏱ Capture timing: total=${totalMs.toFixed(0)}ms, ` +
+      `l0Record+checkpoint=${(tL0RecordEnd - tL0RecordStart).toFixed(0)}ms, ` +
+      `l0VecIndex=${(tL0VecEnd - tL0VecStart).toFixed(0)}ms ` +
+      `(msgs=${filteredMessages.length}), ` +
+      `qaVecIndex=${(tQaEnd - tQaStart).toFixed(0)}ms ` +
+      `(pairs=${qaPairsWritten}), ` +
+      `notify=${(performance.now() - tNotifyStart).toFixed(0)}ms`,
+    );
+
+    return {
+      schedulerNotified: true,
+      l0RecordedCount: filteredMessages.length,
+      l0VectorsWritten,
+      qaPairsWritten,
+      filteredMessages,
+    };
+  }
+
+  const totalMs = performance.now() - tCaptureStart;
+  logger?.info(
+    `${TAG} ⏱ Capture timing: total=${totalMs.toFixed(0)}ms, ` +
+    `l0Record+checkpoint=${(tL0RecordEnd - tL0RecordStart).toFixed(0)}ms, ` +
+    `l0VecIndex=${(tL0VecEnd - tL0VecStart).toFixed(0)}ms ` +
+    `(msgs=${filteredMessages.length}), ` +
+    `qaVecIndex=${(tQaEnd - tQaStart).toFixed(0)}ms ` +
+    `(pairs=${qaPairsWritten}), ` +
+    `notify=${(performance.now() - tNotifyStart).toFixed(0)}ms`,
+  );
+
+  logger?.debug?.(`${TAG} No scheduler provided, skipping notification`);
+  return {
+    schedulerNotified: false,
+    l0RecordedCount: filteredMessages.length,
+    l0VectorsWritten,
+    qaPairsWritten,
+    filteredMessages,
+  };
+}

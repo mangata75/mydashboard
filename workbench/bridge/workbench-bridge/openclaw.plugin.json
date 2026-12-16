@@ -1,0 +1,71 @@
+{
+  "id": "workbench-bridge",
+  "name": "Workbench Bridge Plugin",
+  "version": "1.0.0",
+  "description": "WorkBench 工作空间桥接：任务进度上报 / 工作空间上下文注入 / 产物自动捕获（只消费只追加，失败静默降级）",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "hooks": [
+    "before_prompt_build",
+    "agent_end",
+    "after_tool_call"
+  ],
+  "priority": -100,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "总开关。默认 false —— 灰度安全：安装后需显式开启"
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["off", "allowlist", "all"],
+        "default": "allowlist",
+        "description": "灰度模式：off=完全关闭；allowlist=仅白名单会话生效；all=全部会话"
+      },
+      "sessionKeys": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": [],
+        "description": "灰度白名单（allowlist 模式）。为空时对任何会话都不生效 —— 上线第一步先加 1 个测试会话"
+      },
+      "workbenchUrl": {
+        "type": "string",
+        "default": "http://127.0.0.1:3210",
+        "description": "workbench 本地 API 地址。workbench 与 gateway 同机部署时保持默认"
+      },
+      "httpTimeoutMs": {
+        "type": "number",
+        "default": 2000,
+        "description": "HTTP 超时（毫秒）。超时即放弃该次注入/上报，不重试"
+      },
+      "injectionEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "before_prompt_build 工作空间上下文注入开关"
+      },
+      "captureEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "after_tool_call 产物自动捕获开关"
+      },
+      "reportEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "agent_end 进度上报开关"
+      },
+      "maxArtifactContentChars": {
+        "type": "number",
+        "default": 100000,
+        "description": "单条产物上报 content 截断长度（字符）"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "preemptive-engine",
+  "name": "Preemptive Context Engine",
+  "version": "1.0.0",
+  "description": "异步预压缩上下文引擎：每次回合后按 token 用量分级触发原生压缩（delegateCompactionToRuntime），避免到墙同步卡顿；平时零开销、fail-open、可回退",
+  "main": "index.js",
+  "hooks": [],
+  "priority": 50,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用预压缩引擎"
+      },
+      "contextWindow": {
+        "type": "number",
+        "default": 780000,
+        "description": "对齐 openclaw.json agents.defaults.contextTokens（判定窗口）"
+      },
+      "reserveTokensFloor": {
+        "type": "number",
+        "default": 80000,
+        "description": "对齐 compaction.reserveTokensFloor"
+      },
+      "asyncThresholdRatio": {
+        "type": "number",
+        "default": 0.85,
+        "description": "异步预压缩触发比例（触发线×此值）"
+      },
+      "bytesPerToken": {
+        "type": "number",
+        "default": 3,
+        "description": "会话文件字节→token 粗略估算系数（中文约3字节/token含JSONL冗余），Step2可改精确估算"
+      }
+    }
+  }
+}

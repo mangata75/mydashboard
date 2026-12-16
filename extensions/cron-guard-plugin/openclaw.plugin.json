@@ -1,0 +1,34 @@
+{
+  "id": "cron-guard-plugin",
+  "name": "Cron Guard Plugin",
+  "version": "1.0.0",
+  "description": "cron 任务输出守卫 - 检测 cron 定时任务最终输出异常(thinking-only/空输出), 即时钉钉告警并从思考内容自动补发, 杜绝'静默成功'",
+  "main": "index.ts",
+  "hooks": ["agent_end"],
+  "priority": 90,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用 cron 输出守卫"
+      },
+      "dingtalkUserId": {
+        "type": "string",
+        "default": "132028256339857868",
+        "description": "钉钉用户 ID（用于告警/补发推送）"
+      },
+      "minTextLen": {
+        "type": "number",
+        "default": 50,
+        "description": "最终输出 text 的最小有效长度（字符），低于此值视为异常输出"
+      },
+      "autoRescue": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否自动从 thinking 提取内容补发（thinking-only 场景）"
+      }
+    }
+  }
+}

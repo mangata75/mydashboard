@@ -1,0 +1,8 @@
+{
+  "id": "arkcode-media-understanding",
+  "name": "Arkcode Media Understanding",
+  "version": "1.0.0",
+  "description": "Register arkcode (Volcano Ark) as media-understanding provider for the image tool (Doubao vision).",
+  "main": "index.js",
+  "priority": 50
+}

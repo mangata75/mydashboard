@@ -1,0 +1,739 @@
+/**
+ * Session Mode Plugin v1.2
+ *
+ * 会话级模式管理插件
+ * - 问答模式 (QA): 直接回答, 仅允许只读工具
+ * - 计划模式 (Plan): 先规划再执行, 需要用户确认
+ * - 会话级记忆: 每个会话独立的 persona/memory/skills
+ *
+ * v1.1 修复:
+ * - 内部会话全局放行 (memory-tdai/cron/subagent/temp 不受模式约束)
+ * - 参考 memory-tdai 的 SessionFilter 白名单规则
+ *
+ * v1.2 修复 (P0-1: QA 模式只读命令白名单):
+ * - exec/terminal/shell/bash 等执行类工具, 若命令匹配只读命令白名单则放行
+ * - 白名单命令: curl/wget/ps/cat/ls/grep/head/tail/wc/netstat/ss/df/free/uptime/systemctl status 等
+ * - 安全防护: 写操作模式仍拦截 (重定向 >、tee、curl -o/-X POST、rm -rf 等)
+ * - 解决 QA 模式下 agent 无法执行 curl 探测端口等问题, 避免绕路多轮
+ *
+ * 集成方式:
+ * - before_dispatch: 拦截 /mode 命令, 注入模式提示
+ * - before_prompt_build: 向系统提示词注入模式指令
+ * - before_tool_call: QA模式下过滤写工具 (只读命令白名单放行)
+ * - agent_end: 清理会话资源
+ *
+ * 状态存储:
+ *   /root/.openclaw/sessions/{sessionId}/mode_state.json
+ */
+
+import * as fs from 'fs';
+import * as path from 'path';
+
+// ============================
+// 类型定义
+// ============================
+
+type SessionMode = 'qa' | 'plan';
+type PlanState = 'planning' | 'await_conf' | 'executing' | 'completed' | 'rejected' | 'interrupted';
+
+interface SessionModeState {
+  sessionId: string;
+  mode: SessionMode;
+  planState: PlanState;
+  memoryScope: 'global' | 'session' | 'hybrid';
+  role: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface PluginConfig {
+  enabled: boolean;
+  defaultMode: SessionMode;
+  memoryScope: 'global' | 'session' | 'hybrid';
+  qaAllowReadonly: boolean;
+  planRequireConfirmation: boolean;
+}
+
+// ============================
+// 常量
+// ============================
+
+const OPENCLAW_HOME = process.env.OPENCLAW_HOME || '/root/.openclaw';
+const SESSIONS_DIR = path.join(OPENCLAW_HOME, 'sessions');
+
+// QA模式禁止的工具 (写操作 + 执行)
+const QA_BLOCKED_TOOLS: Set<string> = new Set([
+  // 通用名（兜底）
+  'write_file', 'patch', 'terminal', 'process',
+  'browser_click', 'browser_type', 'browser_press',
+  'execute_code', 'delegate_task', 'cronjob',
+  'send_message', 'image_generate', 'skill_manage',
+  'text_to_speech', 'ha_call_service',
+  // OpenClaw 实际工具名（写/执行/发送/状态变更）
+  'edit', 'write', 'exec', 'message', 'browser', 'canvas', 'tts',
+  'sessions_send', 'sessions_spawn', 'subagents', 'image_edit',
+  'upload', 'pdf_write',
+  // 会话/进程管理类
+  'session_restart', 'gateway', 'shell', 'bash'
+]);
+
+// 执行类工具名: 这些工具实际执行 shell 命令, 需要走只读命令白名单判断
+const EXEC_TOOLS: Set<string> = new Set([
+  'exec', 'terminal', 'shell', 'bash', 'process', 'run', 'execute', 'cmd',
+]);
+
+// 确认关键词
+const CONFIRM_KEYWORDS = ['确认', '继续', 'confirm', 'continue', 'ok', 'yes', 'y', '好的', '可以'];
+const CANCEL_KEYWORDS = ['取消', 'cancel', 'no', 'n', '不行', '放弃', 'abort'];
+const MODIFY_INDICATORS = ['修改', '调整', '改成', '不要', '换成', 'modify', 'change', 'instead'];
+
+// 模式提示词
+const QA_MODE_PROMPT = `## 当前模式: 问答模式 (QA Mode)
+
+你处于问答模式。请直接回答用户问题, 不要执行任何修改操作。
+
+规则:
+- 可以使用只读工具 (read_file, web_search, session_search, memory 等) 辅助回答
+- 允许使用 exec/terminal 执行只读命令 (curl, ps, cat, ls, grep, head, tail, wc, netstat, ss, df, free, uptime, systemctl status 等)
+- 禁止使用写工具 (write_file, patch, terminal 写操作, execute_code 等)
+- 禁止执行任何会修改文件、系统状态或发送消息的操作
+- 直接给出分析和建议, 不需要制定执行计划
+- 如果用户需要你执行操作, 提示用户切换到计划模式 (发送 /mode plan)`;
+
+const PLAN_MODE_PROMPT = `## 当前模式: 计划模式 (Plan Mode)
+
+你处于计划模式。请先分析用户需求, 制定详细的执行计划, 然后等待用户确认。
+
+工作流程:
+1. 分析需求: 理解用户意图, 确定要完成什么
+2. 制定计划: 按以下格式输出计划
+3. 等待确认: 用户确认后才能执行
+
+计划格式:
+### 执行计划
+**目标**: [简述要完成什么]
+**步骤**:
+1. [步骤1] — 使用工具: [工具名] — 预期: [结果]
+2. [步骤2] — 使用工具: [工具名] — 预期: [结果]
+**影响范围**: [会修改哪些文件/系统]
+**风险评估**: [潜在问题和回滚方案]
+
+确认机制:
+- 用户回复 "确认" 或 "继续" → 开始执行计划
+- 用户回复修改建议 → 更新计划后重新等待确认
+- 用户回复 "取消" → 取消计划, 回到待命状态`;
+
+const SWITCH_SUGGEST = `检测到你可能需要执行操作, 但当前处于问答模式 (仅允许只读)。
+如果需要执行操作, 请发送 /mode plan 切换到计划模式。`;
+
+/**
+ * 只读命令白名单前缀: 命令以此开头 (可带 sudo/env/超时等前缀) 时放行。
+ *
+ * 注意: 判定采用「首词匹配」而非 substring, 防止 `notcat`/`rmcat` 之类绕过;
+ * 且命令整体必须不命中 WRITE_PATTERNS 中的写操作模式。
+ */
+const READONLY_COMMAND_PREFIXES: string[] = [
+  // 网络探测 (只读)
+  'curl', 'dig', 'nslookup', 'ping', 'nc -z', 'host', 'getent',
+  // 进程/系统状态 (只读)
+  'ps', 'top -b', 'vmstat', 'iostat', 'sar', 'dmesg', 'uptime',
+  'netstat', 'ss', 'lsof', 'pidstat',
+  // 文件查看/检索 (只读)
+  'cat', 'ls', 'grep', 'head', 'tail', 'wc', 'stat', 'du', 'find', 'which',
+  'whereis', 'type', 'file', 'readlink', 'md5sum', 'sha256sum', 'cksum',
+  // 系统信息 (只读)
+  'df', 'free', 'uname', 'hostname', 'env', 'printenv', 'date', 'cal',
+  'id', 'who', 'whoami', 'last', 'history', 'jobs', 'locale',
+  // systemctl 状态查询 (只读子命令)
+  'systemctl status', 'systemctl is-active', 'systemctl is-enabled',
+  'systemctl list-units', 'systemctl list-timers', 'systemctl list-sockets',
+  // service 状态查询
+  'service --status-all',
+];
+
+/**
+ * 写操作模式: 命令命中任一模式即视为写操作, 即使前缀在白名单内也拦截。
+ * 用于防止只读命令被拼上写参数/管道绕过 QA 限制。
+ *
+ * 关键豁免:
+ *   - curl -o/--output 到 /dev/null 视为健康检查, 放行 (用户实际场景)
+ *   - >/dev/null、2>&1 等 fd 重定向放行; 重定向到真实文件拦截
+ */
+const WRITE_PATTERNS: RegExp[] = [
+  // 重定向到文件 (>, >>), 排除 fd 重定向 (2>&1) 和 /dev/null
+  /(?<![0-9])\s*>>?\s*(?!\/dev\/null|&)[^&\s<]/,
+  // 数字 fd 重定向到文件 (如 2>err.log), 排除 2>&1 和 2>/dev/null
+  /\s*[0-9]>>?\s*(?!&|\/dev\/null)[^&\s<]/,
+  // 管道到写/执行命令
+  /\|\s*tee\b/,
+  /\|\s*cat\s*>>?/,
+  /\|\s*sed\s+-i\b/,
+  /\|\s*sh\b/,
+  /\|\s*bash\b/,
+  /\|\s*eval\b/,
+  // curl 写文件: -O (含组合短选项如 -sO) → 下载到本地, 拦截
+  /\bcurl\b[^;|&]*\s-[A-Za-z]*O\b/,
+  // curl -o FILE / --output FILE (非 /dev/null) → 拦截
+  /\bcurl\b[^;|&]*\s(-o\s+|--output\s+)(?!\/dev\/null)/,
+  // curl 提交数据/上传
+  /\bcurl\b[^;|&]*\s(--data(?:-raw|-binary|-urlencode)?\b|-d\s|--upload-file|-F\s|-T\s)/,
+  // curl 非 GET 方法
+  /\bcurl\b[^;|&]*\s-X\s+(POST|PUT|DELETE|PATCH)\b/,
+  // 文件/目录修改
+  /\brm\b/, /\bmkdir\b/, /\brmdir\b/, /\btouch\b/, /\bmv\b/, /\bcp\b/,
+  /\bln\b/, /\bchmod\b/, /\bchown\b/, /\bchgrp\b/, /\bdd\b/,
+  /\bsed\s+-i\b/, /\bawk\s*'[^']*>\s*\S+/,
+  /\btruncate\b/, /\bmkswap\b/, /\bmkfs\b/, /\bfdisk\b/, /\bparted\b/,
+  // find 危险用法 (删除/执行)
+  /\bfind\b[^;|&]*\s(-delete|-exec\b|-ok\b|-execdir\b)/,
+  // 时间修改 (date -s)
+  /\bdate\s+(-s|--set)\b/,
+  // 进程/服务管理
+  /\bkill\b/, /\bpkill\b/, /\bkillall\b/, /\bnohup\b/, /\bsetsid\b/,
+  /\bsystemctl\s+(start|stop|restart|reload|enable|disable|mask|unmask|kill|reset-failed|daemon-reload)\b/,
+  /\bservice\s+\w+\s+(start|stop|restart|reload)\b/,
+  /\binit\s+\d\b/, /\bshutdown\b/, /\breboot\b/, /\bhalt\b/, /\bpoweroff\b/,
+  // 包管理/安装
+  /\bapt(\s|-|\b)/, /\bapt-get\b/, /\byum\b/, /\bdnf\b/, /\bzypper\b/, /\bpacman\b/,
+  /\bpip\s+install\b/, /\bnpm\s+install\b/, /\bpnpm\s+(add|install)\b/, /\byarn\s+add\b/,
+  /\bgo\s+get\b/, /\bcargo\s+install\b/, /\bbrew\s+install\b/,
+  // 计划任务/用户/网络配置
+  /\bcrontab\b/, /\bat\s+now\b/,
+  /\buseradd\s/, /\buserdel\s/, /\busermod\s/, /\bgroupadd\s/,
+  // passwd 命令 (排除 /etc/passwd 等文件路径的误伤)
+  /(^|\s)(sudo\s+)?passwd(\s|$)/,
+  /\bip\s+(addr\s+add|link\s+set|route\s+add|neigh\s+add)\b/,
+  /\bifconfig\s+\S+\s+(up|down|add|del)\b/,
+  /\bscp\b/, /\brsync\b/, /\bsftp\b/,
+  // 危险组合 (sudo + 写命令)
+  /\bsudo\s+(rm|mv|cp|dd|chmod|chown|mkfs|fdisk|shutdown|reboot|kill|userdel|passwd)\b/,
+  // 通用写文件命令
+  /\b(echo|printf)\s+.*>>?/,
+  /\bsqlite3\s+\S+\s+('|")(INSERT|UPDATE|DELETE|DROP|CREATE|ALTER)/i,
+];
+
+/**
+ * 判断命令是否为只读命令 (命中白名单前缀且不含写操作模式)。
+ */
+function isReadonlyCommand(command: string): boolean {
+  if (!command || typeof command !== 'string') return false;
+  const trimmed = command.trim();
+  if (!trimmed) return false;
+
+  // 1. 先检查写操作模式 — 命中直接视为写操作, 拦截
+  for (const pattern of WRITE_PATTERNS) {
+    if (pattern.test(trimmed)) {
+      getLogger().debug(`Readonly check REJECTED (write pattern '${pattern}'): ${trimmed.slice(0, 120)}`);
+      return false;
+    }
+  }
+
+  // 2. 剥离常见前缀 (sudo/env 变量/超时/nice/时间字段), 提取核心命令
+  let core = trimmed;
+  for (let i = 0; i < 6; i++) {
+    // sudo / setsid / command / nohup (nohup 已在写模式拦截, 这里兜底)
+    core = core.replace(/^\s*(sudo|setsid|command|nohup)\s+/i, '');
+    // env VAR=VAL ... 前缀
+    core = core.replace(/^\s*env\s+([A-Za-z_][A-Za-z0-9_]*=\S+\s+)+/i, '');
+    // timeout 10s 之类前缀
+    core = core.replace(/^\s*timeout\s+[0-9]+(\.[0-9]+)?[smh]?\s+/i, '');
+    // nice [-n N] / ionice [-c N] 前缀
+    core = core.replace(/^\s*nice\s+(-n\s+\d+\s+)?/i, '');
+    core = core.replace(/^\s*ionice\s+(-c\s+\d+\s+)?/i, '');
+    // crontab 时间字段前缀 (5 段: 分 时 日 月 周)
+    core = core.replace(/^\s*[0-9*\/,-]+\s+[0-9*\/,-]+\s+[0-9*\/,-]+\s+[0-9*\/,-]+\s+[0-9*\/,-]+\s+/, '');
+  }
+
+  if (!core) return false;
+
+  // 3. 匹配白名单前缀 (首词精确匹配, 防止 catfile 之类绕过)
+  for (const prefix of READONLY_COMMAND_PREFIXES) {
+    if (core === prefix || core.startsWith(prefix + ' ') || core.startsWith(prefix + '\t')) {
+      getLogger().debug(`Readonly command allowed: ${trimmed.slice(0, 120)}`);
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * 从 before_tool_call 事件参数中提取命令字符串。
+ * 兼容不同框架的参数结构: args/arguments/params/input/parameters,
+ * 字段名: command/cmd/cmdline/shell_command/script/code/exec 等。
+ */
+function extractCommandFromArgs(event: any): string | null {
+  if (!event) return null;
+
+  const args = event.args || event.arguments || event.params || event.input || event.parameters || event.arg;
+  if (!args) return null;
+
+  // 对象形式
+  if (typeof args === 'object') {
+    const cmd = args.command ?? args.cmd ?? args.cmdline ?? args.shell_command
+      ?? args.script ?? args.code ?? args.exec ?? args.cmd_string
+      ?? args.line ?? args.text ?? args.value ?? args.commands;
+    if (typeof cmd === 'string' && cmd.trim()) return cmd.trim();
+    if (Array.isArray(cmd)) {
+      const joined = cmd.join(' ');
+      if (joined.trim()) return joined.trim();
+    }
+  }
+
+  // 字符串形式 (整个参数就是命令)
+  if (typeof args === 'string' && args.trim()) return args.trim();
+
+  // 兜底: 从事件原始文本提取
+  const raw = event.rawArgs || event.raw_arguments || event.inputText;
+  if (typeof raw === 'string' && raw.trim()) return raw.trim();
+
+  return null;
+}
+
+// ============================
+// 配置
+// ============================
+
+const DEFAULT_CONFIG: PluginConfig = {
+  enabled: true,
+  defaultMode: 'qa',
+  memoryScope: 'hybrid',
+  qaAllowReadonly: true,
+  planRequireConfirmation: true,
+};
+
+let config: PluginConfig = DEFAULT_CONFIG;
+let hookRegistered = false;
+
+// 会话状态缓存
+const sessionStates = new Map<string, SessionModeState>();
+
+// ============================
+// 工具函数
+// ============================
+
+function getLogger() {
+  return {
+    info: (msg: string) => console.log(`[session-mode] ${msg}`),
+    error: (msg: string) => console.error(`[session-mode] ERROR: ${msg}`),
+    debug: (msg: string) => console.log(`[session-mode] DEBUG: ${msg}`),
+  };
+}
+
+function getSessionDir(sessionKey: string): string {
+  return path.join(SESSIONS_DIR, sessionKey);
+}
+
+function getStatePath(sessionKey: string): string {
+  return path.join(getSessionDir(sessionKey), 'mode_state.json');
+}
+
+/**
+ * 解析会话稳定标识（优先 sessionKey，它跨会话稳定；sessionId 会刷新，仅作兜底）。
+ */
+function extractSessionKey(event: any, ctx: any): string | null {
+  const sk = event?.sessionKey || event?.session_key || ctx?.sessionKey || ctx?.session_key;
+  if (sk) return sk;
+  return ctx?.sessionId || ctx?.session_id ||
+    (ctx?.source && (ctx.source.sessionId || ctx.source.session_id)) ||
+    (ctx?.agent && ctx.agent.sessionId) ||
+    event?.sessionId || event?.session_id ||
+    null;
+}
+
+/**
+ * 同时提取 sessionKey 和 sessionId, 用于内部会话判断
+ */
+function extractSessionIds(event: any, ctx: any): { sessionKey: string | null; sessionId: string | null } {
+  const sessionKey = extractSessionKey(event, ctx);
+  const sessionId = ctx?.sessionId || ctx?.session_id ||
+    (ctx?.source && (ctx.source.sessionId || ctx.source.session_id)) ||
+    (ctx?.agent && ctx.agent.sessionId) ||
+    event?.sessionId || event?.session_id ||
+    null;
+  return { sessionKey, sessionId };
+}
+
+// ============================
+// 内部会话白名单 (全局放行)
+// ============================
+
+/**
+ * 判断是否为内部/系统会话, 这类会话不受模式管理约束。
+ *
+ * 参考来源: memory-tdai 的 SessionFilter (session-filter.ts)
+ * 匹配规则:
+ *   - sessionId 以 "memory-" 开头 (memory-l1-extraction-session-*, memory-scene-extract-* 等)
+ *   - sessionKey 包含 ":memory-scene-extract-"
+ *   - sessionKey 包含 ":subagent:"
+ *   - sessionKey 以 "temp:" 开头
+ *   - sessionKey 包含 ":cron:" (定时任务会话)
+ *   - sessionKey 包含 "memory-l1-extraction-"
+ */
+function isInternalSession(sessionKey: string | null, sessionId: string | null): boolean {
+  // sessionId 维度 (memory-tdai 创建的临时会话 ID 以 memory- 开头)
+  if (sessionId && sessionId.startsWith('memory-')) {
+    return true;
+  }
+
+  if (!sessionKey) {
+    return false;
+  }
+
+  // sessionKey 维度
+  if (sessionKey.includes(':memory-scene-extract-')) return true;
+  if (sessionKey.includes(':subagent:')) return true;
+  if (sessionKey.startsWith('temp:')) return true;
+  if (sessionKey.includes(':cron:')) return true;
+  if (sessionKey.includes('memory-l1-extraction-')) return true;
+
+  return false;
+}
+
+// ============================
+// 状态管理
+// ============================
+
+function loadSessionState(sessionId: string): SessionModeState | null {
+  if (sessionStates.has(sessionId)) {
+    return sessionStates.get(sessionId)!;
+  }
+
+  try {
+    const statePath = getStatePath(sessionId);
+    if (fs.existsSync(statePath)) {
+      const data = JSON.parse(fs.readFileSync(statePath, 'utf-8'));
+      sessionStates.set(sessionId, data);
+      return data;
+    }
+  } catch (err) {
+    getLogger().debug(`Failed to load state for ${sessionId}: ${err}`);
+  }
+
+  const now = new Date().toISOString();
+  const newState: SessionModeState = {
+    sessionId,
+    mode: config.defaultMode,
+    planState: 'planning',
+    memoryScope: config.memoryScope,
+    role: '',
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  saveSessionState(newState);
+  sessionStates.set(sessionId, newState);
+  return newState;
+}
+
+function saveSessionState(state: SessionModeState): void {
+  try {
+    const dir = getSessionDir(state.sessionId);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    state.updatedAt = new Date().toISOString();
+    fs.writeFileSync(getStatePath(state.sessionId), JSON.stringify(state, null, 2), 'utf-8');
+  } catch (err) {
+    getLogger().error(`Failed to save state for ${state.sessionId}: ${err}`);
+  }
+}
+
+function getModePrompt(mode: SessionMode): string {
+  if (mode === 'qa') return QA_MODE_PROMPT;
+  if (mode === 'plan') return PLAN_MODE_PROMPT;
+  return '';
+}
+
+function parseUserFeedback(message: string): 'confirmed' | 'cancelled' | 'modified' | 'unknown' {
+  const lower = message.trim().toLowerCase();
+  for (const kw of CANCEL_KEYWORDS) {
+    if (lower.includes(kw)) return 'cancelled';
+  }
+  for (const kw of CONFIRM_KEYWORDS) {
+    if (lower.includes(kw)) return 'confirmed';
+  }
+  for (const kw of MODIFY_INDICATORS) {
+    if (lower.includes(kw)) return 'modified';
+  }
+  return 'unknown';
+}
+
+function shouldSuggestPlanMode(message: string): boolean {
+  const lower = message.toLowerCase();
+  const keywords = [
+    '修改', '删除', '创建', '执行', '安装', '部署', '更新', '写入',
+    'fix', 'create', 'delete', 'modify', 'execute', 'install', 'deploy',
+    'update', 'write', 'refactor', 'migrate',
+  ];
+  return keywords.some(kw => lower.includes(kw));
+}
+
+// ============================
+// Hook 处理函数
+// ============================
+
+/**
+ * before_dispatch: 拦截 /mode 命令
+ */
+async function beforeDispatchHandler(event: any, ctx: any): Promise<any> {
+  if (!config.enabled) return event;
+
+  const { sessionKey, sessionId } = extractSessionIds(event, ctx);
+
+  // ★ 内部会话全局放行 — 不拦截、不注入
+  if (isInternalSession(sessionKey, sessionId)) {
+    return event;
+  }
+
+  if (!sessionKey) return event;
+
+  const userMessage = event?.content || event?.userMessage || event?.message || event?.text || '';
+  if (typeof userMessage !== 'string') return event;
+
+  const msg = userMessage.trim().toLowerCase();
+
+  const state = loadSessionState(sessionKey);
+  if (!state) return event;
+
+  // 处理 /mode 命令
+  if (msg === '/mode qa' || msg === '/mode q' || msg === '/mode plan' || msg === '/mode p' || msg === '/mode status') {
+    getLogger().info(`Mode command: ${msg} (session: ${sessionKey})`);
+
+    if (msg === '/mode status') {
+      return {
+        ...event,
+        intercepted: true,
+        response: `当前模式: ${state.mode}\n计划状态: ${state.planState}\n记忆作用域: ${state.memoryScope}`,
+      };
+    }
+
+    const newMode: SessionMode = (msg === '/mode plan' || msg === '/mode p') ? 'plan' : 'qa';
+    const oldMode = state.mode;
+    state.mode = newMode;
+    state.planState = newMode === 'plan' ? 'planning' : 'completed';
+    saveSessionState(state);
+
+    getLogger().info(`Mode switched: ${oldMode} → ${newMode}`);
+
+    const response = newMode === 'qa'
+      ? `已切换到问答模式 (从 ${oldMode})。我将直接回答问题, 不会执行修改操作。`
+      : `已切换到计划模式 (从 ${oldMode})。我将先制定计划, 确认后再执行。`;
+
+    return {
+      ...event,
+      intercepted: true,
+      response,
+    };
+  }
+
+  // 计划模式: 检查确认/取消
+  if (state.mode === 'plan' && state.planState === 'await_conf') {
+    const feedback = parseUserFeedback(userMessage);
+    if (feedback === 'confirmed') {
+      state.planState = 'executing';
+      saveSessionState(state);
+      getLogger().info(`Plan confirmed for session ${sessionKey}`);
+    } else if (feedback === 'cancelled') {
+      state.planState = 'rejected';
+      state.mode = 'qa';
+      saveSessionState(state);
+      getLogger().info(`Plan cancelled for session ${sessionKey}`);
+      return {
+        ...event,
+        intercepted: true,
+        response: '计划已取消。已切换回问答模式。',
+      };
+    } else if (feedback === 'modified') {
+      state.planState = 'planning';
+      saveSessionState(state);
+      getLogger().info(`Plan being modified for session ${sessionKey}`);
+    }
+  }
+
+  // QA模式: 检测是否需要建议切换
+  if (state.mode === 'qa' && shouldSuggestPlanMode(userMessage)) {
+    getLogger().info(`Suggesting plan mode for session ${sessionKey}`);
+  }
+
+  return event;
+}
+
+/**
+ * before_prompt_build: 注入模式提示词
+ */
+async function beforePromptBuildHandler(event: any, ctx: any): Promise<any> {
+  if (!config.enabled) return event;
+
+  const { sessionKey, sessionId } = extractSessionIds(event, ctx);
+
+  // ★ 内部会话全局放行 — 不注入模式提示词
+  if (isInternalSession(sessionKey, sessionId)) {
+    return event;
+  }
+
+  if (!sessionKey) return event;
+
+  const state = loadSessionState(sessionKey);
+  if (!state) return event;
+
+  const modePrompt = getModePrompt(state.mode);
+  if (!modePrompt) return event;
+
+  if (event) {
+    if (event.systemPrompt) {
+      event.systemPrompt = modePrompt + '\n\n' + event.systemPrompt;
+    } else if (event.system_message) {
+      event.system_message = modePrompt + '\n\n' + event.system_message;
+    } else {
+      event.systemPrompt = modePrompt;
+    }
+  }
+
+  getLogger().debug(`Injected ${state.mode} mode prompt for session ${sessionKey}`);
+  return event;
+}
+
+/**
+ * before_tool_call: QA模式下过滤写工具
+ *
+ * v1.2: 执行类工具 (exec/terminal/shell/bash 等) 增加只读命令白名单 —
+ *       命令匹配只读白名单 (curl/ps/cat/ls/grep/... 且无写操作模式) 时放行。
+ */
+async function beforeToolCallHandler(event: any, ctx: any): Promise<any> {
+  if (!config.enabled) return event;
+
+  const { sessionKey, sessionId } = extractSessionIds(event, ctx);
+
+  // ★ 内部会话全局放行 — 不过滤工具
+  if (isInternalSession(sessionKey, sessionId)) {
+    return event;
+  }
+
+  if (!sessionKey) return event;
+
+  const state = loadSessionState(sessionKey);
+  if (!state || state.mode !== 'qa') return event;
+
+  const toolName = event?.toolName || event?.tool_name || event?.name || '';
+  if (typeof toolName !== 'string') return event;
+
+  // 不在禁用列表 → 直接放行
+  if (!QA_BLOCKED_TOOLS.has(toolName)) {
+    return event;
+  }
+
+  // ★ P0-1: 执行类工具走只读命令白名单 — 命中则放行
+  if (EXEC_TOOLS.has(toolName)) {
+    const command = extractCommandFromArgs(event);
+    if (command && isReadonlyCommand(command)) {
+      getLogger().info(`Readonly cmd allowed in QA mode: '${command.slice(0, 120)}' (session: ${sessionKey})`);
+      return event;
+    }
+  }
+
+  getLogger().info(`Blocked tool '${toolName}' in QA mode (session: ${sessionKey})`);
+  return {
+    block: true,
+    blockReason: `当前处于问答模式, 工具 '${toolName}' 被禁用。请发送 /mode plan 切换到计划模式。`,
+  };
+}
+
+/**
+ * agent_end: 清理会话资源
+ */
+async function agentEndHandler(event: any, ctx: any): Promise<void> {
+  const { sessionKey, sessionId } = extractSessionIds(event, ctx);
+
+  // ★ 内部会话全局放行 — 不推进状态机
+  if (isInternalSession(sessionKey, sessionId)) {
+    return;
+  }
+
+  if (!sessionKey) return;
+
+  try {
+    const state = loadSessionState(sessionKey);
+    if (state && state.mode === 'plan') {
+      let changed = false;
+      if (state.planState === 'planning') {
+        state.planState = 'await_conf';
+        changed = true;
+      } else if (state.planState === 'executing') {
+        state.planState = 'completed';
+        changed = true;
+      }
+      if (changed) {
+        saveSessionState(state);
+        getLogger().info(`Plan state advanced: ${state.mode}/${state.planState} (session: ${sessionKey})`);
+      }
+    }
+  } catch (err) {
+    getLogger().debug(`agent_end state advance failed for ${sessionKey}: ${err}`);
+  }
+
+  getLogger().debug(`Agent ended for session ${sessionKey}`);
+}
+
+// ============================
+// 插件注册
+// ============================
+
+export default function register(api: any) {
+  const logger = getLogger();
+
+  if (!api || typeof api.on !== 'function') {
+    logger.error('Plugin API not available or incompatible');
+    return;
+  }
+
+  if (api.pluginConfig && typeof api.pluginConfig === 'object') {
+    config = {
+      ...DEFAULT_CONFIG,
+      ...api.pluginConfig,
+    };
+  } else if (api.config) {
+    config = {
+      ...DEFAULT_CONFIG,
+      ...api.config,
+    };
+  }
+
+  if (!config.enabled) {
+    logger.info('Session mode plugin is disabled by config');
+    return;
+  }
+
+  if (hookRegistered) {
+    return;
+  }
+
+  try {
+    if (!fs.existsSync(SESSIONS_DIR)) {
+      fs.mkdirSync(SESSIONS_DIR, { recursive: true });
+    }
+  } catch (err) {
+    logger.error(`Failed to create sessions dir: ${err}`);
+  }
+
+  try {
+    api.on('before_dispatch', beforeDispatchHandler);
+    logger.info('✅ before_dispatch hook registered');
+
+    api.on('before_prompt_build', beforePromptBuildHandler);
+    logger.info('✅ before_prompt_build hook registered');
+
+    api.on('before_tool_call', beforeToolCallHandler);
+    logger.info('✅ before_tool_call hook registered');
+
+    api.on('agent_end', agentEndHandler);
+    logger.info('✅ agent_end hook registered');
+
+    hookRegistered = true;
+    logger.info(`Session mode plugin v1.2 initialized (defaultMode=${config.defaultMode}, memoryScope=${config.memoryScope})`);
+    logger.info('Internal session bypass: memory-*/cron/subagent/temp (global passthrough)');
+    logger.info(`Readonly whitelist active: ${READONLY_COMMAND_PREFIXES.length} commands, ${WRITE_PATTERNS.length} write-pattern guards`);
+  } catch (err) {
+    logger.error(`Failed to register hooks: ${err}`);
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "memory-optimization-bridge",
+  "name": "Memory Optimization Bridge",
+  "version": "1.0.0",
+  "description": "集成 Python 优化层到 OpenClaw - 语义检索/Prompt缓存/记忆压缩",
+  "type": "module",
+  "keywords": [
+    "openclaw",
+    "memory",
+    "optimization",
+    "bridge"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用优化桥接"
+      },
+      "bridgeUrl": {
+        "type": "string",
+        "default": "http://127.0.0.1:19876",
+        "description": "Python Bridge 服务器地址"
+      }
+    }
+  },
+  "peerDependencies": {
+    "openclaw": ">=0.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "hooks": [
+    "agent_end",
+    "before_prompt_build"
+  ]
+}

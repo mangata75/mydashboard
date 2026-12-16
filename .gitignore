@@ -1,0 +1,4 @@
+# 插件备份/归档（可能含硬编码 key）
+extensions/*/.archive/
+extensions/*/*.bak*
+extensions/*/test-*.cjs.bak*

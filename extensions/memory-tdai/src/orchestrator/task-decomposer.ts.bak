@@ -1,0 +1,567 @@
+/**
+ * Task Decomposer - 任务分解器
+ * 
+ * 核心功能：
+ * 1. 使用 LLM 将复杂任务分解为子任务
+ * 2. 分析依赖关系
+ * 3. 解析并验证 LLM 输出
+ */
+
+// ============================
+// 类型定义
+// ============================
+
+/** 任务计划 */
+export interface TaskPlan {
+  /** 任务描述 */
+  description: string;
+  /** 子任务列表 */
+  steps: TaskStep[];
+  /** 预估执行时间（秒）*/
+  estimatedTime?: number;
+  /** 元数据 */
+  metadata?: Record<string, any>;
+}
+
+/** 任务步骤 */
+export interface TaskStep {
+  /** 唯一标识 */
+  id: string;
+  /** 显示名称 */
+  name: string;
+  /** 执行的工具 */
+  tool: string;
+  /** 工具参数 */
+  params: Record<string, any>;
+  /** 依赖的任务ID列表 */
+  dependencies: string[];
+  /** 描述 */
+  description?: string;
+  /** 预估执行时间（秒）*/
+  estimatedTime?: number;
+}
+
+/** 分解选项 */
+export interface DecomposeOptions {
+  /** 最大步骤数 */
+  maxSteps?: number;
+  /** 是否允许并行 */
+  allowParallel?: boolean;
+  /** 上下文信息 */
+  context?: string;
+  /** 用户偏好 */
+  preferences?: Record<string, any>;
+}
+
+/** 分解结果 */
+export interface DecomposeResult {
+  /** 是否成功 */
+  success: boolean;
+  /** 任务计划 */
+  plan?: TaskPlan;
+  /** 错误信息 */
+  error?: string;
+  /** 重试次数 */
+  retryCount: number;
+  /** 分解耗时（毫秒）*/
+  duration: number;
+}
+
+/** LLM 调用器接口 */
+export interface LLMCaller {
+  /** 调用 LLM */
+  call(prompt: string, options?: Record<string, any>): Promise<string>;
+}
+
+// ============================
+// 默认可用的工具列表
+// ============================
+
+const DEFAULT_TOOLS = [
+  {
+    name: 'read_file',
+    description: '读取文件内容',
+    params: { path: 'string (required)', limit: 'number (optional)' }
+  },
+  {
+    name: 'write_file',
+    description: '写入文件内容',
+    params: { path: 'string (required)', content: 'string (required)' }
+  },
+  {
+    name: 'edit_file',
+    description: '编辑文件内容',
+    params: { path: 'string (required)', oldString: 'string (required)', newString: 'string (required)' }
+  },
+  {
+    name: 'list_directory',
+    description: '列出目录内容',
+    params: { path: 'string (required)' }
+  },
+  {
+    name: 'bash',
+    description: '执行 bash 命令',
+    params: { command: 'string (required)', timeout: 'number (optional)' }
+  },
+  {
+    name: 'git_status',
+    description: '获取 git 状态',
+    params: {}
+  },
+  {
+    name: 'git_diff',
+    description: '获取 git diff',
+    params: { filePath: 'string (optional)' }
+  },
+  {
+    name: 'search_files',
+    description: '搜索文件内容',
+    params: { pattern: 'string (required)', path: 'string (optional)' }
+  },
+  {
+    name: 'analyze_code',
+    description: '分析代码',
+    params: { filePath: 'string (required)' }
+  },
+  {
+    name: 'run_tests',
+    description: '运行测试',
+    params: { testPath: 'string (optional)', pattern: 'string (optional)' }
+  },
+  {
+    name: 'web_search',
+    description: '网络搜索',
+    params: { query: 'string (required)' }
+  },
+  {
+    name: 'browser_open',
+    description: '打开浏览器',
+    params: { url: 'string (required)' }
+  }
+];
+
+// ============================
+// TaskDecomposer 类
+// ============================
+
+export class TaskDecomposer {
+  private llmCaller: LLMCaller;
+  private tools: typeof DEFAULT_TOOLS;
+  private maxRetries: number;
+  private retryDelay: number;
+
+  constructor(
+    llmCaller: LLMCaller,
+    options: {
+      tools?: typeof DEFAULT_TOOLS;
+      maxRetries?: number;
+      retryDelay?: number;
+    } = {}
+  ) {
+    this.llmCaller = llmCaller;
+    this.tools = options.tools || DEFAULT_TOOLS;
+    this.maxRetries = options.maxRetries || 3;
+    this.retryDelay = options.retryDelay || 1000;
+  }
+
+  /**
+   * 分解任务
+   */
+  async decompose(userRequest: string, options: DecomposeOptions = {}): Promise<DecomposeResult> {
+    const startTime = Date.now();
+    const { maxSteps = 20, allowParallel = true, context = '', preferences = {} } = options;
+
+    let lastError: string | undefined;
+
+    for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+      try {
+        // 构建 prompt
+        const prompt = this.buildPrompt(userRequest, maxSteps, allowParallel, context, preferences);
+
+        // 调用 LLM
+        const response = await this.llmCaller.call(prompt, {
+          temperature: 0.3,
+          max_tokens: 3000
+        });
+
+        // 解析结果
+        const plan = this.parseResponse(response, userRequest);
+
+        // 验证结果
+        const validation = this.validatePlan(plan, maxSteps);
+        if (!validation.valid) {
+          throw new Error(`Validation failed: ${validation.error}`);
+        }
+
+        return {
+          success: true,
+          plan,
+          retryCount: attempt,
+          duration: Date.now() - startTime
+        };
+
+      } catch (error) {
+        lastError = error instanceof Error ? error.message : String(error);
+        
+        if (attempt < this.maxRetries) {
+          await this.delay(this.retryDelay * (attempt + 1));
+        }
+      }
+    }
+
+    return {
+      success: false,
+      error: lastError,
+      retryCount: this.maxRetries,
+      duration: Date.now() - startTime
+    };
+  }
+
+  /**
+   * 构建 LLM Prompt
+   */
+  private buildPrompt(
+    userRequest: string,
+    maxSteps: number,
+    allowParallel: boolean,
+    context: string,
+    preferences: Record<string, any>
+  ): string {
+    return `你是一个任务规划专家。请将用户的复杂请求分解为一系列可执行的子任务。
+
+## 可用的工具
+
+${this.tools.map(t => `- **${t.name}**: ${t.description}
+  参数: ${JSON.stringify(t.params)}`).join('\n')}
+
+## 分解规则
+
+1. **任务分解原则**:
+   - 将复杂任务拆分为原子操作
+   - 每个步骤只做一件事
+   - 避免过于细粒度（如每个文件一个步骤）
+
+2. **依赖关系**:
+   - 如果步骤 B 需要步骤 A 的结果，B 的 dependencies 包含 A 的 id
+   - 无依赖的步骤可以并行执行
+   - 合理设置依赖，最大化并行度
+
+3. **工具选择**:
+   - 使用最合适的工具完成每个步骤
+   - 优先使用专门工具（如 git_status 而非 bash git status）
+
+4. **参数传递**:
+   - 在 params 中定义所需的参数
+   - 依赖步骤的输出可以通过特殊标记引用
+
+5. **步骤限制**:
+   - 最多 ${maxSteps} 个步骤
+   - ${allowParallel ? '允许' : '不允许'}并行执行
+
+${context ? `\n## 上下文信息\n\n${context}\n` : ''}
+
+${preferences.summaryOutput ? '\n## 用户偏好\n\n- 偏好总结性输出\n' : ''}
+
+## 用户请求
+
+"""
+${userRequest}
+"""
+
+## 输出格式
+
+请以严格的 JSON 格式输出（不要包含 markdown 代码块标记）：
+
+{
+  "description": "任务整体描述",
+  "steps": [
+    {
+      "id": "step1",
+      "name": "步骤1的简短名称",
+      "tool": "工具名称",
+      "params": {
+        "参数名": "参数值"
+      },
+      "dependencies": [],
+      "description": "详细描述这一步要做什么"
+    },
+    {
+      "id": "step2",
+      "name": "步骤2的简短名称",
+      "tool": "工具名称",
+      "params": {
+        "参数名": "参数值"
+      },
+      "dependencies": ["step1"],
+      "description": "详细描述"
+    }
+  ],
+  "estimatedTime": 120
+}
+
+注意：
+- id 使用小写字母、数字和下划线
+- dependencies 是数组，包含依赖步骤的 id
+- 不要添加多余的说明文字，只输出 JSON`;
+  }
+
+  /**
+   * 解析 LLM 响应
+   */
+  private parseResponse(response: string, originalRequest: string): TaskPlan {
+    // 清理响应内容
+    let cleaned = response.trim();
+    
+    // 移除 markdown 代码块标记
+    if (cleaned.startsWith('```json')) {
+      cleaned = cleaned.slice(7);
+    } else if (cleaned.startsWith('```')) {
+      cleaned = cleaned.slice(3);
+    }
+    if (cleaned.endsWith('```')) {
+      cleaned = cleaned.slice(0, -3);
+    }
+    
+    cleaned = cleaned.trim();
+
+    // 尝试解析 JSON
+    let parsed: any;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch (error) {
+      // 尝试提取 JSON 部分
+      const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        try {
+          parsed = JSON.parse(jsonMatch[0]);
+        } catch {
+          throw new Error(`Failed to parse JSON: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      } else {
+        throw new Error('No valid JSON found in response');
+      }
+    }
+
+    // 验证并构建 TaskPlan
+    if (!parsed.steps || !Array.isArray(parsed.steps)) {
+      throw new Error('Response missing steps array');
+    }
+
+    const plan: TaskPlan = {
+      description: parsed.description || originalRequest,
+      steps: parsed.steps.map((step: any, index: number) => ({
+        id: step.id || `step_${index + 1}`,
+        name: step.name || step.id || `Step ${index + 1}`,
+        tool: step.tool,
+        params: step.params || {},
+        dependencies: step.dependencies || [],
+        description: step.description || '',
+        estimatedTime: step.estimatedTime
+      })),
+      estimatedTime: parsed.estimatedTime,
+      metadata: parsed.metadata
+    };
+
+    return plan;
+  }
+
+  /**
+   * 验证任务计划
+   */
+  private validatePlan(plan: TaskPlan, maxSteps: number): { valid: boolean; error?: string } {
+    // 检查步骤数量
+    if (plan.steps.length === 0) {
+      return { valid: false, error: 'No steps in plan' };
+    }
+    
+    if (plan.steps.length > maxSteps) {
+      return { valid: false, error: `Too many steps: ${plan.steps.length} > ${maxSteps}` };
+    }
+
+    // 检查步骤ID唯一性
+    const ids = new Set<string>();
+    for (const step of plan.steps) {
+      if (ids.has(step.id)) {
+        return { valid: false, error: `Duplicate step id: ${step.id}` };
+      }
+      ids.add(step.id);
+    }
+
+    // 检查依赖有效性
+    for (const step of plan.steps) {
+      for (const dep of step.dependencies) {
+        if (!ids.has(dep)) {
+          return { valid: false, error: `Step "${step.id}" has invalid dependency: "${dep}"` };
+        }
+      }
+    }
+
+    // 检查循环依赖
+    const visited = new Set<string>();
+    const recursionStack = new Set<string>();
+
+    const checkCycle = (stepId: string): boolean => {
+      if (recursionStack.has(stepId)) return true;
+      if (visited.has(stepId)) return false;
+
+      visited.add(stepId);
+      recursionStack.add(stepId);
+
+      const step = plan.steps.find(s => s.id === stepId);
+      if (step) {
+        for (const dep of step.dependencies) {
+          if (checkCycle(dep)) return true;
+        }
+      }
+
+      recursionStack.delete(stepId);
+      return false;
+    };
+
+    for (const step of plan.steps) {
+      if (checkCycle(step.id)) {
+        return { valid: false, error: `Circular dependency detected involving step: ${step.id}` };
+      }
+    }
+
+    // 检查工具有效性
+    const validTools = new Set(this.tools.map(t => t.name));
+    for (const step of plan.steps) {
+      if (!validTools.has(step.tool)) {
+        return { valid: false, error: `Invalid tool: ${step.tool}` };
+      }
+    }
+
+    return { valid: true };
+  }
+
+  /**
+   * 延迟
+   */
+  private delay(ms: number): Promise<void> {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  /**
+   * 估算任务复杂度
+   */
+  estimateComplexity(userRequest: string): 'simple' | 'medium' | 'complex' {
+    const complexityIndicators = {
+      simple: ['查看', '显示', '读取', '简单'],
+      complex: ['分析', '重构', '优化', '设计', '架构', '流程', '并且', '然后', '最后', '步骤']
+    };
+
+    const lowerRequest = userRequest.toLowerCase();
+
+    // 检查复杂指标
+    const complexScore = complexityIndicators.complex.filter(word => 
+      lowerRequest.includes(word)
+    ).length;
+
+    // 检查简单指标
+    const simpleScore = complexityIndicators.simple.filter(word => 
+      lowerRequest.includes(word)
+    ).length;
+
+    // 长度因素
+    const lengthScore = userRequest.length > 100 ? 1 : 0;
+
+    if (complexScore >= 2 || lengthScore > 0) {
+      return 'complex';
+    }
+    
+    if (simpleScore >= 1 && complexScore === 0) {
+      return 'simple';
+    }
+
+    return 'medium';
+  }
+}
+
+// ============================
+// 便捷函数
+// ============================
+
+/**
+ * 创建任务分解器
+ */
+export function createTaskDecomposer(
+  llmCaller: LLMCaller,
+  options?: Parameters<typeof TaskDecomposer.prototype.constructor>[1]
+): TaskDecomposer {
+  return new TaskDecomposer(llmCaller, options);
+}
+
+/**
+ * 简单 LLM 调用器实现
+ */
+export class SimpleLLMCaller implements LLMCaller {
+  private apiKey: string;
+  private baseUrl: string;
+  private model: string;
+
+  constructor(config: {
+    apiKey: string;
+    baseUrl?: string;
+    model?: string;
+  }) {
+    this.apiKey = config.apiKey;
+    this.baseUrl = config.baseUrl || 'https://api.openai.com/v1';
+    this.model = config.model || 'gpt-3.5-turbo';
+  }
+
+  async call(prompt: string, options: Record<string, any> = {}): Promise<string> {
+    const response = await fetch(`${this.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${this.apiKey}`
+      },
+      body: JSON.stringify({
+        model: this.model,
+        messages: [{ role: 'user', content: prompt }],
+        temperature: options.temperature || 0.3,
+        max_tokens: options.max_tokens || 2000
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`LLM API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data.choices[0]?.message?.content || '';
+  }
+}
+
+/**
+ * 基于现有 OpenClaw 的 LLM 调用器
+ */
+export class OpenClawLLMCaller implements LLMCaller {
+  private api: any;
+  private model: string;
+
+  constructor(api: any, model: string = 'tc-code-latest') {
+    this.api = api;
+    this.model = model;
+  }
+
+  async call(prompt: string, options: Record<string, any> = {}): Promise<string> {
+    // 调用 OpenClaw 的 LLM 接口
+    // 这里需要根据实际的 OpenClaw API 调整
+    const result = await this.api.callLLM({
+      model: this.model,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: options.temperature || 0.3,
+      max_tokens: options.max_tokens || 2000
+    });
+
+    return result;
+  }
+}
+
+// ============================
+// 导出
+// ============================
+
+export default TaskDecomposer;

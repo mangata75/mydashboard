@@ -1,0 +1,13 @@
+{
+  "name": "recovery-plugin",
+  "version": "1.0.0",
+  "description": "Detect compaction and recover active tasks",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

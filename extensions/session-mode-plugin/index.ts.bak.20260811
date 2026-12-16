@@ -1,0 +1,452 @@
+/**
+ * Session Mode Plugin v1.0
+ *
+ * 会话级模式管理插件
+ * - 问答模式 (QA): 直接回答, 仅允许只读工具
+ * - 计划模式 (Plan): 先规划再执行, 需要用户确认
+ * - 会话级记忆: 每个会话独立的 persona/memory/skills
+ *
+ * 集成方式:
+ * - before_dispatch: 拦截 /mode 命令, 注入模式提示
+ * - before_prompt_build: 向系统提示词注入模式指令
+ * - before_tool_call: QA模式下过滤写工具
+ * - agent_end: 清理会话资源
+ *
+ * 状态存储:
+ *   /root/.openclaw/sessions/{sessionId}/mode_state.json
+ */
+
+import * as fs from 'fs';
+import * as path from 'path';
+
+// ============================
+// 类型定义
+// ============================
+
+type SessionMode = 'qa' | 'plan';
+type PlanState = 'planning' | 'await_conf' | 'executing' | 'completed' | 'rejected' | 'interrupted';
+
+interface SessionModeState {
+  sessionId: string;
+  mode: SessionMode;
+  planState: PlanState;
+  memoryScope: 'global' | 'session' | 'hybrid';
+  role: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface PluginConfig {
+  enabled: boolean;
+  defaultMode: SessionMode;
+  memoryScope: 'global' | 'session' | 'hybrid';
+  qaAllowReadonly: boolean;
+  planRequireConfirmation: boolean;
+}
+
+// ============================
+// 常量
+// ============================
+
+const OPENCLAW_HOME = process.env.OPENCLAW_HOME || '/root/.openclaw';
+const SESSIONS_DIR = path.join(OPENCLAW_HOME, 'sessions');
+
+// QA模式禁止的工具 (写操作 + 执行)
+const QA_BLOCKED_TOOLS: Set<string> = new Set([
+  'write_file', 'patch', 'terminal', 'process',
+  'browser_click', 'browser_type', 'browser_press',
+  'execute_code', 'delegate_task', 'cronjob',
+  'send_message', 'image_generate', 'skill_manage',
+  'text_to_speech', 'ha_call_service'
+]);
+
+// 确认关键词
+const CONFIRM_KEYWORDS = ['确认', '继续', 'confirm', 'continue', 'ok', 'yes', 'y', '好的', '可以'];
+const CANCEL_KEYWORDS = ['取消', 'cancel', 'no', 'n', '不行', '放弃', 'abort'];
+const MODIFY_INDICATORS = ['修改', '调整', '改成', '不要', '换成', 'modify', 'change', 'instead'];
+
+// 模式提示词
+const QA_MODE_PROMPT = `## 当前模式: 问答模式 (QA Mode)
+
+你处于问答模式。请直接回答用户问题, 不要执行任何修改操作。
+
+规则:
+- 可以使用只读工具 (read_file, web_search, session_search, memory 等) 辅助回答
+- 禁止使用写工具 (write_file, patch, terminal, execute_code 等)
+- 禁止执行任何会修改文件、系统状态或发送消息的操作
+- 直接给出分析和建议, 不需要制定执行计划
+- 如果用户需要你执行操作, 提示用户切换到计划模式 (发送 /mode plan)`;
+
+const PLAN_MODE_PROMPT = `## 当前模式: 计划模式 (Plan Mode)
+
+你处于计划模式。请先分析用户需求, 制定详细的执行计划, 然后等待用户确认。
+
+工作流程:
+1. 分析需求: 理解用户意图, 确定要完成什么
+2. 制定计划: 按以下格式输出计划
+3. 等待确认: 用户确认后才能执行
+
+计划格式:
+### 执行计划
+**目标**: [简述要完成什么]
+**步骤**:
+1. [步骤1] — 使用工具: [工具名] — 预期: [结果]
+2. [步骤2] — 使用工具: [工具名] — 预期: [结果]
+**影响范围**: [会修改哪些文件/系统]
+**风险评估**: [潜在问题和回滚方案]
+
+确认机制:
+- 用户回复 "确认" 或 "继续" → 开始执行计划
+- 用户回复修改建议 → 更新计划后重新等待确认
+- 用户回复 "取消" → 取消计划, 回到待命状态`;
+
+const SWITCH_SUGGEST = `检测到你可能需要执行操作, 但当前处于问答模式 (仅允许只读)。
+如果需要执行操作, 请发送 /mode plan 切换到计划模式。`;
+
+// ============================
+// 配置
+// ============================
+
+const DEFAULT_CONFIG: PluginConfig = {
+  enabled: true,
+  defaultMode: 'qa',
+  memoryScope: 'hybrid',
+  qaAllowReadonly: true,
+  planRequireConfirmation: true,
+};
+
+let config: PluginConfig = DEFAULT_CONFIG;
+let hookRegistered = false;
+
+// 会话状态缓存
+const sessionStates = new Map<string, SessionModeState>();
+
+// ============================
+// 工具函数
+// ============================
+
+function getLogger() {
+  return {
+    info: (msg: string) => console.log(`[session-mode] ${msg}`),
+    error: (msg: string) => console.error(`[session-mode] ERROR: ${msg}`),
+    debug: (msg: string) => console.log(`[session-mode] DEBUG: ${msg}`),
+  };
+}
+
+function getSessionDir(sessionId: string): string {
+  return path.join(SESSIONS_DIR, sessionId);
+}
+
+function getStatePath(sessionId: string): string {
+  return path.join(getSessionDir(sessionId), 'mode_state.json');
+}
+
+function extractSessionId(ctx: any): string | null {
+  if (!ctx) return null;
+  // 尝试多种路径获取 sessionId
+  return ctx.sessionId || ctx.session_id ||
+    (ctx.source && (ctx.source.sessionId || ctx.source.session_id)) ||
+    (ctx.agent && ctx.agent.sessionId) ||
+    null;
+}
+
+// ============================
+// 状态管理
+// ============================
+
+function loadSessionState(sessionId: string): SessionModeState | null {
+  // 先查缓存
+  if (sessionStates.has(sessionId)) {
+    return sessionStates.get(sessionId)!;
+  }
+
+  // 从文件加载
+  try {
+    const statePath = getStatePath(sessionId);
+    if (fs.existsSync(statePath)) {
+      const data = JSON.parse(fs.readFileSync(statePath, 'utf-8'));
+      sessionStates.set(sessionId, data);
+      return data;
+    }
+  } catch (err) {
+    getLogger().debug(`Failed to load state for ${sessionId}: ${err}`);
+  }
+
+  // 创建新状态
+  const now = new Date().toISOString();
+  const newState: SessionModeState = {
+    sessionId,
+    mode: config.defaultMode,
+    planState: 'planning',
+    memoryScope: config.memoryScope,
+    role: '',
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  saveSessionState(newState);
+  sessionStates.set(sessionId, newState);
+  return newState;
+}
+
+function saveSessionState(state: SessionModeState): void {
+  try {
+    const dir = getSessionDir(state.sessionId);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    state.updatedAt = new Date().toISOString();
+    fs.writeFileSync(getStatePath(state.sessionId), JSON.stringify(state, null, 2), 'utf-8');
+  } catch (err) {
+    getLogger().error(`Failed to save state for ${state.sessionId}: ${err}`);
+  }
+}
+
+function getModePrompt(mode: SessionMode): string {
+  if (mode === 'qa') return QA_MODE_PROMPT;
+  if (mode === 'plan') return PLAN_MODE_PROMPT;
+  return '';
+}
+
+function parseUserFeedback(message: string): 'confirmed' | 'cancelled' | 'modified' | 'unknown' {
+  const lower = message.trim().toLowerCase();
+  for (const kw of CANCEL_KEYWORDS) {
+    if (lower.includes(kw)) return 'cancelled';
+  }
+  for (const kw of CONFIRM_KEYWORDS) {
+    if (lower.includes(kw)) return 'confirmed';
+  }
+  for (const kw of MODIFY_INDICATORS) {
+    if (lower.includes(kw)) return 'modified';
+  }
+  return 'unknown';
+}
+
+function shouldSuggestPlanMode(message: string): boolean {
+  const lower = message.toLowerCase();
+  const keywords = [
+    '修改', '删除', '创建', '执行', '安装', '部署', '更新', '写入',
+    'fix', 'create', 'delete', 'modify', 'execute', 'install', 'deploy',
+    'update', 'write', 'refactor', 'migrate',
+  ];
+  return keywords.some(kw => lower.includes(kw));
+}
+
+// ============================
+// Hook 处理函数
+// ============================
+
+/**
+ * before_dispatch: 拦截 /mode 命令
+ * 如果用户发送了 /mode 命令, 直接返回响应, 不进入 agent
+ */
+async function beforeDispatchHandler(event: any, ctx: any): Promise<any> {
+  if (!config.enabled) return event;
+
+  const sessionId = extractSessionId(ctx);
+  if (!sessionId) return event;
+
+  const userMessage = event?.userMessage || event?.message || event?.text || '';
+  if (typeof userMessage !== 'string') return event;
+
+  const msg = userMessage.trim().toLowerCase();
+
+  // 处理 /mode 命令
+  if (msg === '/mode qa' || msg === '/mode q' || msg === '/mode plan' || msg === '/mode p' || msg === '/mode status') {
+    getLogger().info(`Mode command: ${msg} (session: ${sessionId})`);
+    const state = loadSessionState(sessionId);
+
+    if (msg === '/mode status') {
+      return {
+        ...event,
+        intercepted: true,
+        response: `当前模式: ${state.mode}\n计划状态: ${state.planState}\n记忆作用域: ${state.memoryScope}`,
+      };
+    }
+
+    // 切换模式
+    const newMode: SessionMode = (msg.includes('plan')) ? 'plan' : 'qa';
+    const oldMode = state.mode;
+    state.mode = newMode;
+    state.planState = newMode === 'plan' ? 'planning' : 'completed';
+    saveSessionState(state);
+
+    getLogger().info(`Mode switched: ${oldMode} → ${newMode}`);
+
+    const response = newMode === 'qa'
+      ? `已切换到问答模式 (从 ${oldMode})。我将直接回答问题, 不会执行修改操作。`
+      : `已切换到计划模式 (从 ${oldMode})。我将先制定计划, 确认后再执行。`;
+
+    return {
+      ...event,
+      intercepted: true,
+      response,
+    };
+  }
+
+  // 计划模式: 检查确认/取消
+  if (state && state.mode === 'plan' && state.planState === 'await_conf') {
+    const feedback = parseUserFeedback(userMessage);
+    if (feedback === 'confirmed') {
+      state.planState = 'executing';
+      saveSessionState(state);
+      getLogger().info(`Plan confirmed for session ${sessionId}`);
+      // 让消息继续传递, agent 会执行计划
+    } else if (feedback === 'cancelled') {
+      state.planState = 'rejected';
+      state.mode = 'qa'; // 回退到问答模式
+      saveSessionState(state);
+      getLogger().info(`Plan cancelled for session ${sessionId}`);
+      return {
+        ...event,
+        intercepted: true,
+        response: '计划已取消。已切换回问答模式。',
+      };
+    } else if (feedback === 'modified') {
+      state.planState = 'planning';
+      saveSessionState(state);
+      getLogger().info(`Plan being modified for session ${sessionId}`);
+      // 让消息继续传递, agent 会修改计划
+    }
+  }
+
+  // 检查状态
+  const state = loadSessionState(sessionId);
+  if (!state) return event;
+
+  // QA模式: 检测是否需要建议切换
+  if (state.mode === 'qa' && shouldSuggestPlanMode(userMessage)) {
+    // 在消息前附加提示
+    getLogger().info(`Suggesting plan mode for session ${sessionId}`);
+  }
+
+  return event;
+}
+
+/**
+ * before_prompt_build: 注入模式提示词
+ */
+async function beforePromptBuildHandler(event: any, ctx: any): Promise<any> {
+  if (!config.enabled) return event;
+
+  const sessionId = extractSessionId(ctx);
+  if (!sessionId) return event;
+
+  const state = loadSessionState(sessionId);
+  if (!state) return event;
+
+  const modePrompt = getModePrompt(state.mode);
+  if (!modePrompt) return event;
+
+  // 将模式提示词注入到系统提示词中
+  if (event) {
+    if (event.systemPrompt) {
+      event.systemPrompt = modePrompt + '\n\n' + event.systemPrompt;
+    } else if (event.system_message) {
+      event.system_message = modePrompt + '\n\n' + event.system_message;
+    } else {
+      event.systemPrompt = modePrompt;
+    }
+  }
+
+  getLogger().debug(`Injected ${state.mode} mode prompt for session ${sessionId}`);
+  return event;
+}
+
+/**
+ * before_tool_call: QA模式下过滤写工具
+ */
+async function beforeToolCallHandler(event: any, ctx: any): Promise<any> {
+  if (!config.enabled) return event;
+
+  const sessionId = extractSessionId(ctx);
+  if (!sessionId) return event;
+
+  const state = loadSessionState(sessionId);
+  if (!state || state.mode !== 'qa') return event;
+
+  const toolName = event?.toolName || event?.tool_name || event?.name || '';
+  if (typeof toolName !== 'string') return event;
+
+  if (QA_BLOCKED_TOOLS.has(toolName)) {
+    getLogger().info(`Blocked tool '${toolName}' in QA mode (session: ${sessionId})`);
+    return {
+      ...event,
+      blocked: true,
+      reason: `当前处于问答模式, 工具 '${toolName}' 被禁用。请发送 /mode plan 切换到计划模式。`,
+    };
+  }
+
+  return event;
+}
+
+/**
+ * agent_end: 清理会话资源
+ */
+async function agentEndHandler(event: any, ctx: any): Promise<void> {
+  const sessionId = extractSessionId(ctx);
+  if (!sessionId) return;
+
+  // 保留状态 (下次会话可恢复), 只清理内存缓存
+  // sessionStates.delete(sessionId);
+  getLogger().debug(`Agent ended for session ${sessionId}`);
+}
+
+// ============================
+// 插件注册
+// ============================
+
+export default function register(api: any) {
+  const logger = getLogger();
+
+  if (!api || typeof api.on !== 'function') {
+    logger.error('Plugin API not available or incompatible');
+    return;
+  }
+
+  // 读取配置
+  if (api.config) {
+    config = {
+      ...DEFAULT_CONFIG,
+      ...api.config,
+    };
+  }
+
+  if (!config.enabled) {
+    logger.info('Session mode plugin is disabled by config');
+    return;
+  }
+
+  if (hookRegistered) {
+    return;
+  }
+
+  // 确保会话目录存在
+  try {
+    if (!fs.existsSync(SESSIONS_DIR)) {
+      fs.mkdirSync(SESSIONS_DIR, { recursive: true });
+    }
+  } catch (err) {
+    logger.error(`Failed to create sessions dir: ${err}`);
+  }
+
+  // 注册 hooks
+  try {
+    api.on('before_dispatch', beforeDispatchHandler);
+    logger.info('✅ before_dispatch hook registered');
+
+    api.on('before_prompt_build', beforePromptBuildHandler);
+    logger.info('✅ before_prompt_build hook registered');
+
+    api.on('before_tool_call', beforeToolCallHandler);
+    logger.info('✅ before_tool_call hook registered');
+
+    api.on('agent_end', agentEndHandler);
+    logger.info('✅ agent_end hook registered');
+
+    hookRegistered = true;
+    logger.info(`Session mode plugin v1.0 initialized (defaultMode=${config.defaultMode}, memoryScope=${config.memoryScope})`);
+  } catch (err) {
+    logger.error(`Failed to register hooks: ${err}`);
+  }
+}

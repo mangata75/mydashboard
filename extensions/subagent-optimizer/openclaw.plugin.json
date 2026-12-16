@@ -1,0 +1,54 @@
+{
+  "id": "subagent-optimizer",
+  "name": "Subagent Optimizer",
+  "description": "Subagent optimization: speculative execution, heartbeat, error recovery, and fork caching",
+  "type": "module",
+  "keywords": [
+    "subagent",
+    "optimizer",
+    "concurrency",
+    "heartbeat",
+    "cache"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable subagent optimizer"
+      },
+      "maxConcurrent": {
+        "type": "number",
+        "default": 3,
+        "description": "Maximum concurrent subagents (phase 1)"
+      },
+      "heartbeatIntervalSeconds": {
+        "type": "number",
+        "default": 30,
+        "description": "Heartbeat check interval in seconds"
+      },
+      "errorRecoveryEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable error recovery (phase 2)"
+      },
+      "forkCacheEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable fork cache (phase 3)"
+      }
+    }
+  },
+  "main": "index.ts",
+  "dependencies": {},
+  "hooks": [
+    "agent_end",
+    "before_prompt_build",
+    "gateway_stop",
+    "session_end",
+    "subagent_ended",
+    "subagent_spawned",
+    "subagent_spawning"
+  ]
+}

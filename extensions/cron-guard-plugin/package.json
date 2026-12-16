@@ -1,0 +1,23 @@
+{
+  "name": "@openclaw/cron-guard-plugin",
+  "version": "1.0.0",
+  "description": "cron 任务输出守卫插件 - 检测定时任务最终输出异常并即时告警/补发",
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "cron",
+    "guard",
+    "alert"
+  ],
+  "license": "MIT"
+}

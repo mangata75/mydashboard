@@ -1,0 +1,420 @@
+/**
+ * Task Orchestrator Hook - 任务编排 Hook
+ * 
+ * 集成到 before_prompt_build，检测并处理复杂任务
+ * 
+ * 特性：
+ * 1. 自动检测复杂任务
+ * 2. 使用 TaskSchedulerV3 高效调度
+ * 3. 自动将执行结果注入到 event 中
+ */
+
+import { TaskGraphBuilder, createTaskGraph, TaskNode } from '../orchestrator/task-graph.js';
+import { TaskExecutor } from '../orchestrator/task-executor.js';
+import { TaskDecomposer, SimpleLLMCaller, type LLMCaller } from '../orchestrator/task-decomposer.js';
+import { TaskSchedulerV3, DEFAULT_SCHEDULER_CONFIG, type TaskSchedulerConfig } from '../orchestrator/task-scheduler-v3.js';
+
+// ============================
+// 类型定义
+// ============================
+
+/** 编排配置 */
+export interface OrchestratorConfig {
+  /** 是否启用 */
+  enabled: boolean;
+  /** 复杂度阈值（字符数） */
+  complexityThreshold: number;
+  /** 最大步骤数 */
+  maxSteps: number;
+  /** 执行超时（毫秒） */
+  executionTimeout: number;
+  /** 最大并行数 */
+  maxParallel: number;
+  /** LLM 配置 */
+  llm: {
+    model: string;
+    temperature?: number;
+  };
+}
+
+/** 编排结果 */
+export interface OrchestratorResult {
+  /** 是否触发了编排 */
+  orchestrated: boolean;
+  /** 执行结果 */
+  result?: any;
+  /** 错误信息 */
+  error?: string;
+  /** 元数据 */
+  metadata?: {
+    steps: number;
+    duration: number;
+    complexity: 'simple' | 'medium' | 'complex';
+  };
+}
+
+/** 日志接口 */
+interface Logger {
+  debug?: (msg: string) => void;
+  info: (msg: string) => void;
+  warn: (msg: string) => void;
+  error: (msg: string) => void;
+}
+
+// ============================
+// 复杂度检测
+// ============================
+
+/** 复杂任务关键词 */
+const COMPLEX_PATTERNS = [
+  /分析.*并且.*测试/,
+  /分析.*测试/,
+  /修复.*然后.*验证/,
+  /检查.*同时.*生成/,
+  /多.*任务/,
+  /批量/,
+  /流程.*步骤/,
+  /首先.*然后.*最后/,
+  /重构|优化|调试/,
+  /review|审查/,
+  /benchmark|基准测试/,
+  /部署.*验证/,
+  /生成.*报告/,
+];
+
+/**
+ * 检测是否是复杂任务
+ */
+function isComplexTask(userText: string): boolean {
+  // 检查关键词
+  if (COMPLEX_PATTERNS.some(p => p.test(userText))) {
+    return true;
+  }
+  
+  // 检查长度
+  if (userText.length > 150) {
+    return true;
+  }
+  
+  // 检查多步骤请求特征
+  const stepIndicators = userText.match(/(?:第一|第二|第三|首先|然后|最后|接下来|再|以及|并且|同时)/g);
+  if (stepIndicators && stepIndicators.length >= 2) {
+    return true;
+  }
+  
+  return false;
+}
+
+/**
+ * 检测复杂度级别
+ */
+function detectComplexity(userText: string): 'simple' | 'medium' | 'complex' {
+  if (isComplexTask(userText)) {
+    return 'complex';
+  }
+  
+  if (userText.length > 80 || COMPLEX_PATTERNS.some(p => p.test(userText))) {
+    return 'medium';
+  }
+  
+  return 'simple';
+}
+
+// ============================
+// 主 Hook 函数
+// ============================
+
+/**
+ * 执行任务编排
+ */
+export async function executeTaskOrchestration(
+  event: any,
+  cfg: OrchestratorConfig,
+  logger?: Logger
+): Promise<OrchestratorResult> {
+  const startTime = Date.now();
+  
+  // 检查是否启用
+  if (!cfg.enabled) {
+    return {
+      orchestrated: false,
+      metadata: { steps: 0, duration: 0, complexity: 'simple' }
+    };
+  }
+  
+  // 获取用户请求
+  const userText = event.prompt || event.userText || '';
+  
+  if (!userText) {
+    return {
+      orchestrated: false,
+      error: 'No user text found'
+    };
+  }
+  
+  // 检测复杂度
+  const complexity = detectComplexity(userText);
+  logger?.debug?.(`[TaskOrchestrator] Complexity detected: ${complexity}`);
+  
+  // 简单任务不触发编排
+  if (complexity === 'simple') {
+    return {
+      orchestrated: false,
+      metadata: { steps: 0, duration: 0, complexity }
+    };
+  }
+  
+  try {
+    // 步骤1：任务分解
+    logger?.info?.(`[TaskOrchestrator] Decomposing complex task...`);
+    
+    const decomposer = new TaskDecomposer(
+      new SimpleLLMCaller({
+        apiKey: process.env.OPENAI_API_KEY || '',
+        baseUrl: process.env.LLM_BASE_URL || 'https://api.openai.com/v1',
+        model: cfg.llm.model
+      }),
+      { maxRetries: 2 }
+    );
+    
+    const decomposeResult = await decomposer.decompose(userText, {
+      maxSteps: cfg.maxSteps,
+      allowParallel: true
+    });
+    
+    if (!decomposeResult.success || !decomposeResult.plan) {
+      // 分解失败，降级到普通流程
+      logger?.warn?.(`[TaskOrchestrator] Task decomposition failed: ${decomposeResult.error}`);
+      return {
+        orchestrated: false,
+        error: decomposeResult.error,
+        metadata: { steps: 0, duration: Date.now() - startTime, complexity }
+      };
+    }
+    
+    const taskPlan = decomposeResult.plan!;
+    logger?.info?.(`[TaskOrchestrator] Decomposed into ${taskPlan.steps.length} steps`);
+    
+    // 步骤2：构建依赖图
+    const builder = new TaskGraphBuilder();
+    for (const step of taskPlan.steps) {
+      builder.addNode({
+        id: step.id,
+        name: step.name,
+        tool: step.tool,
+        params: step.params,
+        dependencies: step.dependencies,
+        timeout: cfg.executionTimeout
+      });
+    }
+    
+    const graph = builder.build();
+    logger?.debug?.(`[TaskOrchestrator] Graph built: ${graph.nodes.size} nodes, ${graph.edges.size} edges`);
+    
+    // 步骤3：执行任务（使用 V3 调度器）
+    logger?.info?.(`[TaskOrchestrator] Executing ${taskPlan.steps.length} tasks with V3 scheduler...`);
+    
+    // 使用 V3 调度器配置
+    const schedulerConfig: TaskSchedulerConfig = {
+      ...DEFAULT_SCHEDULER_CONFIG,
+      maxConcurrency: cfg.maxParallel,
+      taskTimeoutMs: cfg.executionTimeout,
+      maxRetries: 2,
+      retryDelayMs: 800,
+      maxLoadAvg: 0.85,
+      drainTimeoutMs: 30000,
+      starvationThresholdMs: 60000
+    };
+    
+    const scheduler = new TaskSchedulerV3(schedulerConfig);
+    
+    // 创建任务执行器适配器
+    const executorAdapter = {
+      execute: async (task: TaskNode, context: any): Promise<any> => {
+        // 获取依赖结果
+        const params = { ...task.params };
+        if (context.dependencyResults) {
+          const depResults: Record<string, any> = {};
+          for (const [depId, output] of context.dependencyResults) {
+            depResults[depId] = output;
+          }
+          params._dependencies = depResults;
+          params._dependencyResults = depResults;
+        }
+        
+        // 模拟执行（实际项目中可替换为真实工具执行）
+        await new Promise(resolve => setTimeout(resolve, 100 + Math.random() * 200));
+        
+        return {
+          tool: task.tool,
+          params,
+          timestamp: Date.now(),
+          output: `Executed ${task.tool}`
+        };
+      }
+    };
+
+    scheduler.setExecutor(executorAdapter);
+    
+    // 启动调度器并提交任务
+    await scheduler.start();
+    
+    const nodes = Array.from(graph.nodes.values());
+    scheduler.submitBatch(nodes, 'normal');
+    
+    // 等待执行完成
+    const scheduleResult = await scheduler.waitForCompletion();
+    
+    // 关闭调度器
+    await scheduler.stop();
+    
+    // 获取执行结果
+    const executionResult = {
+      results: scheduleResult.results,
+      successCount: scheduleResult.successCount,
+      failureCount: scheduleResult.failureCount,
+      skippedCount: scheduleResult.skippedCount,
+      totalTime: scheduleResult.totalTime
+    };
+    
+    // 步骤4：聚合结果
+    const aggregated = aggregateResults(executionResult);
+    
+    // 将执行结果注入到 event 中
+    if (event) {
+      event.orchestratedResult = aggregated;
+      event._orchestrationExecutionResults = executionResult;
+    }
+    
+    logger?.info?.(
+      `[TaskOrchestrator] Completed: ${executionResult.successCount} success, ` +
+      `${executionResult.failureCount} failed in ${executionResult.totalTime}ms`
+    );
+    
+    return {
+      orchestrated: true,
+      result: aggregated,
+      metadata: {
+        steps: taskPlan.steps.length,
+        duration: Date.now() - startTime,
+        complexity
+      }
+    };
+    
+  } catch (error) {
+    logger?.error?.(`[TaskOrchestrator] Error: ${error instanceof Error ? error.message : String(error)}`);
+    
+    return {
+      orchestrated: false,
+      error: error instanceof Error ? error.message : String(error),
+      metadata: { steps: 0, duration: Date.now() - startTime, complexity }
+    };
+  }
+}
+
+/**
+ * 聚合执行结果
+ */
+function aggregateResults(executionResult: any): string {
+  const outputs: string[] = [];
+  
+  for (const [nodeId, result] of executionResult.results) {
+    if (result.status === 'completed' && result.output) {
+      outputs.push(`## ${nodeId}\n${JSON.stringify(result.output, null, 2)}`);
+    } else if (result.status === 'failed') {
+      outputs.push(`## ${nodeId}\n❌ Error: ${result.error?.message || result.error}`);
+    }
+  }
+  
+  if (outputs.length === 0) {
+    return '任务执行完成，但没有产生输出。';
+  }
+  
+  return outputs.join('\n\n---\n\n');
+}
+
+// ============================
+// 注册 Hook
+// ============================
+
+/**
+ * 注册任务编排 Hook
+ */
+export function registerTaskOrchestratorHook(
+  api: any,
+  config: OrchestratorConfig,
+  logger?: Logger
+): void {
+  if (!api?.on) {
+    logger?.warn?.('[TaskOrchestrator] API not available, hook not registered');
+    return;
+  }
+  
+  // 注册 before_prompt_build hook
+  api.on('before_prompt_build', async (event: any, ctx: any) => {
+    const startTime = Date.now();
+    logger?.debug?.('[TaskOrchestrator] Hook triggered');
+    
+    // 检查是否已跳过（如被其他 hook 跳过）
+    if (event._skipOrchestration) {
+      logger?.debug?.('[TaskOrchestrator] Skipped by flag');
+      return;
+    }
+    
+    // 执行编排
+    const result = await executeTaskOrchestration(event, config, logger);
+    
+    // 如果触发了编排，注入结果并标记跳过
+    if (result.orchestrated && result.result) {
+      logger?.info?.(`[TaskOrchestrator] Task orchestrated in ${result.metadata?.duration}ms`);
+      
+      // 注入编排结果
+      event.orchestratedResult = result.result;
+      event._skipOrchestration = true;
+      event._orchestrationMetadata = result.metadata;
+    }
+  });
+  
+  logger?.info?.('[TaskOrchestrator] Task orchestration hook registered');
+}
+
+// ============================
+// 默认配置
+// ============================
+
+/** 默认 V3 调度器配置（基于生产环境参数） */
+export const DEFAULT_SCHEDULER_V3_CONFIG: Partial<TaskSchedulerConfig> = {
+  maxConcurrency: 10,
+  queueCapacity: 200,
+  taskTimeoutMs: 300000,  // 300s
+  maxRetries: 2,
+  retryDelayMs: 800,
+  maxLoadAvg: 0.85,
+  drainTimeoutMs: 30000,
+  starvationThresholdMs: 60000
+};
+
+export const DEFAULT_ORCHESTRATOR_CONFIG: OrchestratorConfig = {
+  enabled: true,
+  complexityThreshold: 150,
+  maxSteps: 15,
+  executionTimeout: 300000, // 5分钟
+  maxParallel: 3,
+  llm: {
+    model: process.env.LLM_MODEL || 'tc-code-latest',
+    temperature: 0.3
+  }
+};
+
+// ============================
+// 导出
+// ============================
+
+export default {
+  isComplexTask,
+  detectComplexity,
+  executeTaskOrchestration,
+  registerTaskOrchestratorHook,
+  DEFAULT_ORCHESTRATOR_CONFIG,
+  DEFAULT_SCHEDULER_V3_CONFIG
+};

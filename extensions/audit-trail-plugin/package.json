@@ -1,0 +1,16 @@
+{
+  "name": "audit-trail-plugin",
+  "version": "0.1.0",
+  "description": "append-only 审计账本（穷人版事件源）：工具调用/记忆注入/压缩留痕",
+  "main": "index.js",
+  "type": "commonjs",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "license": "MIT",
+  "scripts": {
+    "selfcheck": "node scripts/audit-selfcheck.js"
+  }
+}

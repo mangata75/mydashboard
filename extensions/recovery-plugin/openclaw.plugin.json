@@ -1,0 +1,24 @@
+{
+  "id": "recovery-plugin",
+  "name": "Recovery Plugin",
+  "version": "1.0.0",
+  "description": "Detect compaction and recover active tasks",
+  "main": "index.js",
+  "hooks": ["gateway_stop", "gateway_start", "before_dispatch", "before_tool_call", "agent_end"],
+  "priority": 100,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用恢复插件"
+      },
+      "dingtalkUserId": {
+        "type": "string",
+        "default": "132028256339857868",
+        "description": "钉钉用户 ID（用于推送恢复消息）"
+      }
+    }
+  }
+}

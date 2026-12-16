@@ -1,0 +1,28 @@
+{
+  "id": "arkcode-media-understanding",
+  "name": "Arkcode Media Understanding",
+  "version": "1.0.0",
+  "description": "Register arkcode (Volcano Ark) as media-understanding provider for the image tool (Doubao vision).",
+  "main": "index.js",
+  "priority": 50,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用 arkcode 媒体理解 provider（image 工具使用豆包视觉模型识别图片）"
+      },
+      "baseUrl": {
+        "type": "string",
+        "default": "https://ark.cn-beijing.volces.com/api/coding/v3",
+        "description": "火山方舟 OpenAI-compatible 端点（缺省读 models.providers.arkcode.baseUrl）"
+      },
+      "model": {
+        "type": "string",
+        "default": "doubao-seed-2.0-code",
+        "description": "媒体理解使用的视觉模型（缺省读 agents.defaults.imageModel）"
+      }
+    }
+  }
+}

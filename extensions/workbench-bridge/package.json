@@ -1,0 +1,21 @@
+{
+  "name": "workbench-bridge-plugin",
+  "version": "1.0.0",
+  "description": "WorkBench 工作空间桥接插件（OpenClaw 扩展）",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "keywords": [
+    "workbench",
+    "workspace",
+    "task",
+    "artifact",
+    "bridge"
+  ],
+  "author": "WorkBuddy",
+  "license": "MIT"
+}

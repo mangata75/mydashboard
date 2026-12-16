@@ -1,0 +1,48 @@
+{
+  "id": "context-optimizer",
+  "name": "Context Optimizer",
+  "description": "异步上下文精简插件 - 在 140k token 时自动精简，保留关键决策和最近对话",
+  "type": "module",
+  "keywords": [
+    "context",
+    "optimizer",
+    "token",
+    "compaction"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "triggerThreshold": {
+        "type": "number",
+        "default": 140000,
+        "description": "触发精简的 token 阈值 (140k)"
+      },
+      "targetTokens": {
+        "type": "number",
+        "default": 100000,
+        "description": "精简目标 token 数 (100k)"
+      },
+      "preserveRecentTurns": {
+        "type": "number",
+        "default": 3,
+        "description": "强制保留最近N轮对话，防止丢失最新上下文"
+      },
+      "preserveUserMessages": {
+        "type": "boolean",
+        "default": true
+      },
+      "preserveDecisions": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "hooks": [
+    "before_prompt_build",
+    "session_before_compact"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "harness-guard-plugin",
+  "name": "Harness Guard",
+  "description": "Enforces strict phase ordering for Agent Development Harness: Plan → Execute → Verify → Ship",
+  "version": "1.0.0",
+  "kind": "plugin",
+  "entry": "dist/index.js",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable the harness guard plugin"
+      },
+      "stateFile": {
+        "type": "string",
+        "default": ".harness/HARNESS-STATE.md",
+        "description": "Path to the harness state file relative to workspace"
+      },
+      "strictMode": {
+        "type": "boolean",
+        "default": true,
+        "description": "Strict mode - block all phase skipping"
+      },
+      "phaseOrder": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["plan", "execute", "verify", "ship"],
+        "description": "P2-2 守卫清单：阶段执行顺序（硬策略，代码强制不可被插件重排）。未配置或非法时回退默认 plan→execute→verify→ship"
+      }
+    },
+    "additionalProperties": false
+  },
+  "hooks": [
+    "before_dispatch"
+  ]
+}

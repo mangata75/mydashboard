@@ -1,0 +1,39 @@
+{
+  "id": "memory-tdai-optimizer",
+  "name": "TDAI Optimizer",
+  "description": "TDAI 内置优化: TF-IDF 语义搜索 + Prompt 缓存 (纯 TypeScript)",
+  "type": "module",
+  "keywords": [
+    "memory",
+    "tdai",
+    "optimizer",
+    "tfidf"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "tfidfEnabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "cacheEnabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "recallTtlMs": {
+        "type": "number",
+        "default": 120000,
+        "minimum": 1000,
+        "description": "B3-1 召回预计算缓存 TTL(ms)。2026-10-27 修正: 真实链路 before_dispatch→before_prompt_build 间隔实测 9.8~11.9s, 原 10s 必然过期; 现默认 120s, 命中即消费。"
+      }
+    }
+  },
+  "hooks": [
+    "before_dispatch",
+    "before_prompt_build"
+  ]
+}

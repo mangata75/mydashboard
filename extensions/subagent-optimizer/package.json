@@ -1,0 +1,21 @@
+{
+  "name": "subagent-optimizer",
+  "version": "1.0.0",
+  "description": "Subagent optimization: speculative execution, heartbeat, error recovery, and fork caching",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test"
+  },
+  "keywords": [
+    "openclaw",
+    "subagent",
+    "optimizer",
+    "concurrency"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

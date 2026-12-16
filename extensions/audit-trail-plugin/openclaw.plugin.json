@@ -1,0 +1,42 @@
+{
+  "id": "audit-trail-plugin",
+  "name": "Audit Trail Plugin",
+  "description": "append-only 审计账本（穷人版事件源）：记录工具调用/记忆注入/压缩/LLM输入留痕。服务根因追溯与崩溃恢复双源校验，不拦截、不改变任何行为。",
+  "version": "0.2.0",
+  "main": "index.js",
+  "hooks": [
+    "before_tool_call",
+    "after_tool_call",
+    "before_prompt_build",
+    "before_compaction",
+    "after_compaction",
+    "llm_input",
+    "tool_result_persist",
+    "gateway_start"
+  ],
+  "priority": 1,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用审计账本"
+      },
+      "auditDir": {
+        "type": "string",
+        "description": "审计账本目录（默认 workspace/memory/audit）"
+      },
+      "toolResultTruncate": {
+        "type": "boolean",
+        "default": false,
+        "description": "P1-2: 是否截断记忆检索工具的超长结果（默认关，避免行为突变）"
+      },
+      "truncateLimit": {
+        "type": "number",
+        "default": 8000,
+        "description": "P1-2: 工具结果截断阈值（字符数）"
+      }
+    }
+  }
+}

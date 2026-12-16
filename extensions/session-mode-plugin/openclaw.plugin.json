@@ -1,0 +1,52 @@
+{
+  "id": "session-mode-plugin",
+  "name": "Session Mode Plugin",
+  "version": "1.0.0",
+  "description": "会话级模式管理 - 问答模式(QA)和计划模式(Plan), 支持会话级记忆隔离",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "hooks": [
+    "before_dispatch",
+    "before_prompt_build",
+    "before_tool_call",
+    "agent_end"
+  ],
+  "priority": 50,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用会话模式管理"
+      },
+      "defaultMode": {
+        "type": "string",
+        "enum": ["qa", "plan"],
+        "default": "qa",
+        "description": "默认会话模式"
+      },
+      "memoryScope": {
+        "type": "string",
+        "enum": ["global", "session", "hybrid"],
+        "default": "session",
+        "description": "记忆作用域: global=仅全局, session=仅会话级, hybrid=会话级优先+全局补充 | 真实生效路径: openclaw.json 的 plugins.entries.session-mode-plugin.config.memoryScope（插件读取的是 api.pluginConfig，而非 api.config=完整配置）"
+      },
+      "qaAllowReadonly": {
+        "type": "boolean",
+        "default": true,
+        "description": "问答模式是否允许只读工具"
+      },
+      "planRequireConfirmation": {
+        "type": "boolean",
+        "default": true,
+        "description": "计划模式是否需要用户确认"
+      }
+    }
+  }
+}
