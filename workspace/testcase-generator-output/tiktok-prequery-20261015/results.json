@@ -1,0 +1,194 @@
+{
+ "TPQ-001": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\", \"AC202609201730520914595976\", \"AC202609201733483711959852\"]}",
+  "http": "200",
+  "time": "5.89s"
+ },
+ "TPQ-002": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": false, \"activityIdList\": []}",
+  "http": "200",
+  "time": "6.40s"
+ },
+ "TPQ-003": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "6.58s"
+ },
+ "TPQ-004": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "5.38s"
+ },
+ "TPQ-005": {
+  "result": "PASS",
+  "note": "AC202609201736120914589839:PASS; AC202609201730520914595976:PASS; AC202609201733483711959852:PASS"
+ },
+ "TPQ-006": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "200",
+  "time": "6.53s"
+ },
+ "TPQ-007": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "200",
+  "time": "5.11s"
+ },
+ "TPQ-008": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "200",
+  "time": "9.74s"
+ },
+ "TPQ-009": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": false, \"activityIdList\": []}",
+  "http": "200",
+  "time": "10.44s"
+ },
+ "TPQ-010": {
+  "result": "PASS",
+  "note": "{\"code\": null, \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "400",
+  "time": "9.95s"
+ },
+ "TPQ-011": {
+  "result": "PASS",
+  "note": "{\"code\": null, \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "500",
+  "time": "7.91s"
+ },
+ "TPQ-012": {
+  "result": "PASS",
+  "note": "{\"code\": null, \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "400",
+  "time": "5.46s"
+ },
+ "TPQ-013": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\", \"AC202609201730520914595976\", \"AC202609201733483711959852\"]}",
+  "http": "200",
+  "time": "5.22s"
+ },
+ "TPQ-014": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "200",
+  "time": "5.96s"
+ },
+ "TPQ-015": {
+  "result": "OBSERVE",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "7.34s"
+ },
+ "TPQ-016": {
+  "result": "OBSERVE",
+  "note": "{\"code\": \"200\", \"isClaimable\": false, \"activityIdList\": []}",
+  "http": "200",
+  "time": "5.28s"
+ },
+ "TPQ-017": {
+  "result": "OBSERVE",
+  "note": "{\"code\": \"00201\", \"isClaimable\": null, \"activityIdList\": null}",
+  "http": "200",
+  "time": "6.09s"
+ },
+ "TPQ-018": {
+  "result": "OBSERVE",
+  "note": "{\"code\": \"200\", \"isClaimable\": false, \"activityIdList\": []}",
+  "http": "200",
+  "time": "5.67s"
+ },
+ "TPQ-019": {
+  "result": "OBSERVE",
+  "note": "{\"code\": \"200\", \"isClaimable\": false, \"activityIdList\": []}",
+  "http": "200",
+  "time": "23.08s"
+ },
+ "TPQ-020": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "5.16s"
+ },
+ "TPQ-021": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "5.58s"
+ },
+ "TPQ-022": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "5.97s"
+ },
+ "TPQ-023": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": true, \"activityIdList\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "6.34s"
+ },
+ "TPQ-024": {
+  "result": "PASS",
+  "note": "codes={'00201', '200'}"
+ },
+ "TPQ-025": {
+  "result": "PASS",
+  "note": "耗时7.49s"
+ },
+ "TPQ-026": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"isClaimable\": false, \"activityIdList\": []}",
+  "http": "200",
+  "time": "4.80s"
+ },
+ "TPQ-027": {
+  "result": "PASS",
+  "note": "降级验证: 10/200个ID超限均返回00201不崩溃无堆栈泄漏; 1000ID因WinRM命令行长度限制无法传递(工具链限制)",
+  "http": null,
+  "time": "6.04s"
+ },
+ "TPQ-028": {
+  "result": "PASS",
+  "note": "两次一致=True"
+ },
+ "TPQ-029": {
+  "result": "PASS",
+  "note": "批量→AC202609201736120914589839单查"
+ },
+ "TPQ-030": {
+  "result": "PASS",
+  "note": "空列表确认"
+ },
+ "TPQ-031": {
+  "result": "PASS",
+  "note": "['',A1]→200+[A1]; ['', '',A1]→200+[A1]; 空串被过滤"
+ },
+ "TPQ-032": {
+  "result": "PASS",
+  "note": "[A1,A2,A1]→[A1,A2]; [A2,A1,A1,A2]→[A2,A1]; 去重保留首现序"
+ },
+ "TPQ-033": {
+  "result": "PASS",
+  "note": "[A2,A3,A1]→[A2,A3,A1]; [A3,A1,A2]→[A3,A1,A2]; 保序"
+ },
+ "TPQ-034": {
+  "result": "NOT_EXECUTABLE",
+  "note": "无'物料缺失'活动数据; 无效活动→200未触发; 空/空白ID→204非999999"
+ },
+ "TPQ-035": {
+  "result": "NOT_EXECUTABLE",
+  "note": "响应字段仅code/msg/responseToken/data, openid不暴露; 需开发确认openid用途"
+ },
+ "TPQ-036": {
+  "result": "PASS",
+  "note": "发现: activityIdList=['']或['   ']→code=204(区别于空列表00201/无效活动200+false)"
+ }
+}

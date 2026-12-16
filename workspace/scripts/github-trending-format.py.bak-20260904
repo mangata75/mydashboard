@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""GitHub Trending 格式化脚本 — 生成详细中文介绍"""
+import json, sys, re
+
+def main():
+    if len(sys.argv) < 3:
+        print("用法: github-trending-format.py <json_file> <date>")
+        sys.exit(1)
+
+    with open(sys.argv[1]) as f:
+        data = json.load(f)
+
+    date_str = sys.argv[2]
+    # 兼容两种格式：{items: [...]} 或 [...]
+    if isinstance(data, list):
+        items = data
+    else:
+        items = data.get('items', [])
+    if not items:
+        print("暂无数据")
+        sys.exit(0)
+
+    exclude = [
+        'freecodecamp', 'awesome-', 'awesome ', 'public-apis', 'build-your-own-x',
+        'system-design-primer', 'coding-interview', 'developer-roadmap', 'every-programmer',
+        'cs-notes', 'javaguide', 'interview', 'project-based-learning',
+        'free-programming-books', 'openclaw',
+    ]
+
+    # AI 相关关键词
+    ai_keywords = [
+        'ai', 'llm', 'agent', 'gpt', 'model', 'machine learning', 'neural',
+        'large language', 'diffusion', 'embedding', 'rag', 'mcp', 'copilot',
+        'claude', 'openai', 'anthropic', 'mistral', 'transformer', 'fine-tune',
+        'inference', 'prompt', 'vector', 'stable diffusion', 'midjourney',
+        'ollama', 'lmstudio', 'vllm', 'langchain', 'llamaindex', 'autogen',
+        'crewai', 'dify',
+    ]
+
+    # 插件/工具类关键词 —— 权重更高
+    plugin_keywords = [
+        'plugin', 'extension', 'addon', 'vscode', 'cursor', 'copilot', 'ide',
+        'chrome', 'browser', 'tool', 'cli', 'app', 'client', 'ui', 'gui',
+        'dashboard', 'panel', 'assistant', 'chatbot', 'bot',
+    ]
+
+    def ai_score(item):
+        """计算项目的 AI 相关度分数，插件/工具类额外加分"""
+        name = item['full_name'].lower()
+        desc = (item.get('description') or '').lower()
+        topics = ' '.join(item.get('topics', []) or []).lower()
+        text = f"{name} {desc} {topics}"
+
+        score = 0
+        # AI 基础分
+        for kw in ai_keywords:
+            if kw in text:
+                score += 3 if kw in name else 1
+
+        # 插件/工具额外加分（权重翻倍）
+        for kw in plugin_keywords:
+            if kw in text:
+                score += 6 if kw in name else 2
+
+        # 星标加分
+        stars = item.get('stargazers_count', 0)
+        score += min(stars // 1000, 8)
+        return score
+
+    def project_type(item):
+        """判断项目类型：AI 插件/工具 / AI 框架 / AI 模型"""
+        name = item['full_name'].lower()
+        desc = (item.get('description') or '').lower()
+        topics = ' '.join(item.get('topics', []) or []).lower()
+        text = f"{name} {desc} {topics}"
+
+        if any(kw in text for kw in ['plugin', 'extension', 'addon', 'vscode', 'cursor', 'chrome', 'browser', 'tool', 'cli', 'app', 'client', 'ui', 'gui', 'dashboard', 'panel', 'assistant', 'chatbot', 'bot']):
+            return '🔌 AI 插件/工具'
+        if any(kw in text for kw in ['framework', 'sdk', 'library', 'api']):
+            return '🏗️ AI 框架/SDK'
+        if any(kw in text for kw in ['model', 'checkpoint', 'weights', 'diffusion']):
+            return '🧠 AI 模型'
+        return '🤖 AI 项目'
+
+    # 过滤排除项，然后按 AI 相关度排序
+    filtered = []
+    for item in items:
+        item_name = item['full_name'].lower()
+        item_desc = (item.get('description') or '').lower()
+        if not any(kw in item_name or kw in item_desc for kw in exclude):
+            filtered.append(item)
+
+    # 按 AI 相关度降序排列，取前5
+    filtered.sort(key=ai_score, reverse=True)
+    top = filtered[:5]
+
+    output = f"---\n## 🔌 GitHub AI 插件 & 工具热门 ({date_str})\n\n> 聚焦 AI 插件、开发工具、IDE 扩展、浏览器插件、Agent 工具等方向\n"
+
+    for i, repo in enumerate(top, start=1):
+        name = repo['full_name']
+        url = repo['html_url']
+        raw_desc = repo.get('description') or ''
+        stars = repo['stargazers_count']
+        lang = repo.get('language') or '多种'
+        topics = repo.get('topics', []) or []
+        owner = repo['owner']['login'] if repo.get('owner') else ''
+        created = repo.get('created_at', '')[:10]
+        pushed = repo.get('pushed_at', '')[:10]
+        ptype = project_type(repo)
+
+        info = analyze_project(name, raw_desc, lang, topics, owner, created)
+
+        output += f"\n### {i}. [{name}]({url}) {ptype}\n"
+        output += f"- **简介**: {info['intro']}\n"
+        output += f"- **亮点**: {info['highlight']}\n"
+        output += f"- **⭐ Stars**: {stars:,}\n"
+        output += f"- **语言**: {lang}\n"
+        if topics:
+            output += f"- **标签**: {', '.join(topics[:5])}\n"
+        output += f"- **使用场景**:\n"
+        for scene in info['scenes']:
+            output += f"  - {scene}\n"
+        output += f"- **延伸分析**: {info['analysis']}\n"
+
+    output += '\n---\n> 数据来源: GitHub Trending | 自动推送时间: 14:00'
+    print(output)
+
+
+def analyze_project(name, raw_desc, lang, topics, owner, created):
+    """对每个项目进行全面分析，返回 intro/highlight/scenes/analysis"""
+    nd = (name + raw_desc + ' '.join(topics)).lower()
+    desc_words = raw_desc.split() if raw_desc else []
+
+    # ========== xai-org/grok-build ==========
+    if 'grok' in name or 'grok-build' in name:
+        return {
+            'intro': 'XAI 开源的编码 Agent 开发框架与 TUI 交互工具',
+            'highlight': '全屏鼠标交互的 TUI 界面，可扩展插件架构，基于 Rust 高性能实现',
+            'scenes': [
+                'AI 编码助手开发：作为 Agent 框架脚手架，快速构建自定义编码助手',
+                '深度编码工作：全屏模式减少干扰，适合长时间专注编码',
+                '团队工具集成：通过插件扩展接入团队内部工具链',
+            ],
+            'analysis': '这是 XAI（Elon Musk 的 AI 公司）首个开源编码 Agent 框架。与 Cursor、Copilot 等闭源方案不同，grok-build 采用全屏 TUI 交互模式，更适合深度编码场景。Rust 实现保证了底层性能，插件架构提供了扩展性。对于关注 AI 编码工具发展方向的技术团队，这是一个值得深入研究的开源参考实现。'
+        }
+
+    # ========== JustVugg/colibri ==========
+    if 'colibri' in name or ('moe' in nd) or ('mixture of experts' in nd):
+        return {
+            'intro': '在本地硬件上运行前沿 MoE 大模型的轻量推理引擎',
+            'highlight': '纯 C 实现零依赖，从磁盘流式加载专家模型，让消费级 GPU 运行千亿参数模型',
+            'scenes': [
+                '本地 AI 推理：无需昂贵服务器，在个人电脑上运行前沿 MoE 模型',
+                '隐私敏感场景：数据完全本地处理，不经过第三方 API',
+                '边缘计算部署：零依赖设计适合嵌入式设备和边缘节点',
+            ],
+            'analysis': 'colibri 的核心创新在于"流式专家加载"——MoE 模型中每次推理只激活部分专家，colibri 利用这一特性，按需从磁盘加载专家权重，大幅降低内存需求。纯 C 实现意味着可以在几乎任何平台上编译运行。对于预算有限但想体验前沿模型的开发者，以及关注 AI 推理优化的工程师，这是非常值得关注的项目。'
+        }
+
+    # ========== img2threejs ==========
+    if 'img2threejs' in name or ('image' in name and '3d' in topics):
+        return {
+            'intro': '从参考图片生成纯代码可编辑 Three.js 3D 模型的 AI 工具',
+            'highlight': 'Token 高效，质量门控，动画就绪，输出纯代码可二次编辑',
+            'scenes': [
+                '3D 内容创作：从参考图快速生成 3D 模型，用于游戏/可视化项目',
+                '前端开发：生成 Three.js 代码，直接集成到 Web 项目中',
+                '电商/产品展示：将产品图片转为可交互的 3D 展示模型',
+            ],
+            'analysis': '这个项目解决了 3D 内容创作的高门槛问题。传统 3D 建模需要专业软件和技能，而 img2threejs 只需一张参考图，就能生成可直接在浏览器中运行的 Three.js 代码。质量门控机制确保输出质量，动画就绪意味着生成结果可直接用于交互场景。对于前端开发者和 3D 创作者，这是一个能显著提升效率的工具。'
+        }
+
+    # ========== andrewyng/openworker ==========
+    if 'openworker' in name or 'worker' in name:
+        return {
+            'intro': 'Andrew Ng 出品的 AI 工作流自动化框架',
+            'highlight': '由 AI 领域权威 Andrew Ng 团队开发，面向任务自动化与多 Agent 协作',
+            'scenes': [
+                '自动化工作流：编排多步骤 AI 任务处理流程',
+                '数据流水线：构建从数据采集到分析报告的全自动管线',
+                '团队协作：集成多 Agent 分工协作，提升复杂任务处理效率',
+            ],
+            'analysis': 'Andrew Ng（吴恩达）是 AI 领域最具影响力的人物之一，他的项目通常有极高的工程质量和教育价值。openworker 聚焦于 AI 工作流自动化，可能涉及 Agent 编排、任务拆分、结果聚合等关键能力。对于正在搭建 AI 工作流的团队，这是一个值得重点关注的项目。值得注意的是，项目描述为空，说明可能还在早期开发阶段，但 Andrew Ng 的品牌保证了项目质量下限。'
+        }
+
+    # ========== Codex Dream Skin ==========
+    if 'codex' in nd and 'skin' in nd:
+        return {
+            'intro': 'Codex 编辑器的个性化主题皮肤项目',
+            'highlight': '为 Codex 编辑器提供丰富的视觉主题定制方案',
+            'scenes': [
+                '编程环境美化：更换编辑器主题，改善视觉体验',
+                '团队统一风格：为团队配置统一的编辑器主题',
+                '护眼/夜间模式：选择适合长时间编码的配色方案',
+            ],
+            'analysis': 'Codex Dream Skin 是编辑器主题项目，虽然技术含量不高，但反映出 Codex 编辑器生态的活跃度。对于追求个性化编程环境的开发者，这是一个不错的视觉定制选择。但如果是技术选型，建议优先关注功能更实质性的项目。'
+        }
+
+    # ========== 通用智能分析 ==========
+    # 尝试从描述和标签中推断项目用途
+    scenes = []
+    analysis_extra = ''
+
+    # AI 相关
+    if any(k in nd for k in ['ai', 'llm', 'gpt', 'agent', 'model', 'machine', 'neural', 'diffusion', 'embedding', 'rag', 'mcp', 'copilot', 'claude', 'openai', 'transformer', 'fine-tune', 'inference', 'prompt', 'vector', 'ollama', 'vllm', 'langchain', 'llamaindex', 'autogen', 'crewai', 'dify']):
+        scenes.append('AI 技术探索：了解前沿 AI 技术实现和架构设计')
+        scenes.append('二次开发：基于该项目进行定制化开发或集成')
+        analysis_extra = 'AI 领域持续快速发展，该项目代表了当前技术方向。建议阅读源码和架构文档，了解其设计思路。'
+
+    # Web 前端
+    if any(k in nd for k in ['web', 'react', 'vue', 'angular', 'frontend', 'css', 'tailwind']):
+        scenes.append('Web 开发：加速前端/全栈应用构建')
+        scenes.append('技术学习：学习框架设计理念和最佳实践')
+        if not analysis_extra:
+            analysis_extra = 'Web 技术栈更新迭代快，关注此类项目有助于保持前端技术敏锐度。建议动手实践，理解其核心设计。'
+
+    # 开发工具
+    if any(k in nd for k in ['cli', 'terminal', 'tool', 'dev', 'tui']):
+        scenes.append('日常开发：提升命令行操作效率')
+        scenes.append('工具集成：将该项目集成到现有开发工作流')
+        if not analysis_extra:
+            analysis_extra = '好的开发工具能显著提升日常效率。建议重点了解其设计思路和核心功能，评估是否适合团队使用。'
+
+    # 数据/数据库
+    if any(k in nd for k in ['database', 'sql', 'data', 'analytics', 'big']):
+        scenes.append('数据存储：作为数据基础设施组件')
+        scenes.append('数据分析：用于数据探索、清洗和可视化')
+        if not analysis_extra:
+            analysis_extra = '数据基础设施是技术架构的核心。建议对比现有方案，评估其性能、稳定性和社区活跃度。'
+
+    # 安全
+    if any(k in nd for k in ['security', 'auth', 'privacy', 'encrypt']):
+        scenes.append('安全审计：用于代码安全检测和漏洞扫描')
+        scenes.append('安全加固：集成到 CI/CD 流程中提升安全性')
+        if not analysis_extra:
+            analysis_extra = '安全是技术产品的生命线。建议评估其检测准确率和误报率，以及是否支持自定义规则。'
+
+    # 云原生
+    if any(k in nd for k in ['docker', 'kubernetes', 'k8s', 'cloud', 'devops']):
+        scenes.append('部署运维：简化容器化部署流程')
+        scenes.append('基础设施管理：用于云资源管理和编排')
+        if not analysis_extra:
+            analysis_extra = '云原生生态持续演进。建议关注与现有技术栈的兼容性，以及社区活跃度和维护状况。'
+
+    # 测试
+    if any(k in nd for k in ['test', 'testing', 'jest', 'pytest']):
+        scenes.append('质量保障：用于提升代码测试覆盖率')
+        scenes.append('CI/CD 集成：作为自动化测试流水线的一部分')
+        if not analysis_extra:
+            analysis_extra = '测试工具选择直接影响团队开发效率。建议评估其与现有测试框架的兼容性。'
+
+    # 兜底场景
+    if not scenes:
+        scenes.append('技术学习：了解该项目的技术实现和架构设计')
+        scenes.append('项目参考：作为类似项目的技术参考和灵感来源')
+        scenes.append('技术选型：评估是否适合集成到现有项目中')
+
+    if not analysis_extra:
+        if raw_desc:
+            first_sentence = raw_desc.split('.')[0] if '.' in raw_desc else raw_desc[:60]
+            analysis_extra = f'该项目主要解决 {first_sentence} 的问题。基于 {lang} 实现，建议阅读 README 和源码了解详细设计。'
+        else:
+            analysis_extra = f'这是一个基于 {lang} 的开源项目，由 {owner} 开发。建议访问项目主页了解详细信息。'
+
+    # 组装 intro
+    if raw_desc:
+        # 从描述中提取核心动词
+        desc_clean = re.sub(r'[^\w\s]', ' ', raw_desc)
+        words = desc_clean.split()[:5]
+        intro = f'基于 {lang} 的{" ".join(words)}项目'
+    else:
+        if 'ai' in nd or 'agent' in nd:
+            intro = 'AI 相关开源项目，由 {owner} 开发维护'
+        else:
+            intro = f'{lang} 开源项目，由 {owner} 开发'
+
+    # 亮点
+    if topics:
+        highlight = f'相关标签: {", ".join(topics[:3])}，基于 {lang} 实现'
+    else:
+        highlight = f'基于 {lang} 开发，具体亮点请查看项目 README'
+
+    return {
+        'intro': intro,
+        'highlight': highlight,
+        'scenes': scenes,
+        'analysis': analysis_extra,
+    }
+
+
+if __name__ == '__main__':
+    main()

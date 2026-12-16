@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenClaw Daily Task Runner
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/root/.openclaw/workspace/scripts/task-runner.sh
+StandardOutput=journal
+StandardError=journal
+Environment=PATH=/root/.nvm/versions/node/v22.22.2/bin:/root/.local/share/pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

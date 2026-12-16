@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "skills": {
+    "obsidian-direct": {
+      "name": "Obsidian - read, search, write and edit direct to obsidian vault.",
+      "zip_url": "https://lightmake.site/api/v1/download?slug=obsidian-direct",
+      "source": "skillhub",
+      "version": "1.0.0"
+    },
+    "self-improving-agent": {
+      "name": "self-improving-agent",
+      "zip_url": "https://lightmake.site/api/v1/download?slug=self-improving-agent",
+      "source": "skillhub",
+      "version": "1.0.11"
+    },
+    "auto-testcase-generator": {
+      "name": "测试用例生成器",
+      "zip_url": "https://lightmake.site/api/v1/download?slug=auto-testcase-generator",
+      "source": "skillhub",
+      "version": "1.1.0"
+    },
+    "ui-ux-pro-max": {
+      "name": "UI/UX Pro Max",
+      "zip_url": "https://lightmake.site/api/v1/download?slug=ui-ux-pro-max",
+      "source": "skillhub",
+      "version": "0.1.0"
+    },
+    "skill-creator-canonical": {
+      "name": "skill-creator-canonical",
+      "zip_url": "https://lightmake.site/api/v1/download?slug=skill-creator-canonical",
+      "source": "skillhub",
+      "version": "6.1.2"
+    },
+    "@clawhub_itsjustdri/ui-ux-design": {
+      "name": "UI/UX Design Guide",
+      "zip_url": "https://api.skillhub.cn/api/v1/download?slug=ui-ux-design&namespace=clawhub_itsjustdri",
+      "source": "clawhub",
+      "version": "1.0.0",
+      "namespace": {
+        "canonicalName": "@clawhub_itsjustdri/ui-ux-design",
+        "displayName": "itsjustdri",
+        "handle": "clawhub_itsjustdri",
+        "publicSlug": "ui-ux-design"
+      },
+      "internalSlug": "ui-ux-design",
+      "publicSlug": "ui-ux-design",
+      "installDir": "/root/.openclaw/workspace/skills/@clawhub_itsjustdri/ui-ux-design"
+    },
+    "@clawhub_tommygeoco/ui-audit": {
+      "name": "UI Audit",
+      "zip_url": "https://api.skillhub.cn/api/v1/download?slug=ui-audit&namespace=clawhub_tommygeoco",
+      "source": "clawhub",
+      "version": "1.0.1",
+      "namespace": {
+        "canonicalName": "@clawhub_tommygeoco/ui-audit",
+        "displayName": "tommygeoco",
+        "handle": "clawhub_tommygeoco",
+        "publicSlug": "ui-audit"
+      },
+      "internalSlug": "ui-audit",
+      "publicSlug": "ui-audit",
+      "installDir": "/root/.openclaw/workspace/skills/@clawhub_tommygeoco/ui-audit"
+    },
+    "@user_da0af066/tencent-medical-report-interpreter": {
+      "name": "腾讯健康-AI就医助手-医疗报告解读",
+      "zip_url": "https://api.skillhub.cn/api/v1/download?slug=tencent-medical-report-interpreter&namespace=user_da0af066",
+      "source": "community",
+      "version": "1.0.2",
+      "namespace": {
+        "canonicalName": "@user_da0af066/tencent-medical-report-interpreter",
+        "displayName": "user_da0af066",
+        "handle": "user_da0af066",
+        "publicSlug": "tencent-medical-report-interpreter"
+      },
+      "internalSlug": "tencent-medical-report-interpreter",
+      "publicSlug": "tencent-medical-report-interpreter",
+      "installDir": "/root/.openclaw/workspace/skills/@user_da0af066/tencent-medical-report-interpreter"
+    }
+  }
+}

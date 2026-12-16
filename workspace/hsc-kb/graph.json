@@ -1,0 +1,790 @@
+{
+  "schema_version": "1.0",
+  "project": "fencitihuoquan",
+  "last_updated": "2026-07-13",
+  "nodes": [
+    {
+      "id": "state-overview",
+      "type": "diagram",
+      "label": "状态概览（全景导航）",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/概览.md"
+    },
+    {
+      "id": "state-draft",
+      "type": "state",
+      "label": "草稿状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/草稿.md"
+    },
+    {
+      "id": "state-pending-review",
+      "type": "state",
+      "label": "待审核状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/待审核.md"
+    },
+    {
+      "id": "state-pending-publish",
+      "type": "state",
+      "label": "待发布状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/待发布.md"
+    },
+    {
+      "id": "state-card-making",
+      "type": "state",
+      "label": "制卡中状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/制卡中.md"
+    },
+    {
+      "id": "state-pending-print",
+      "type": "state",
+      "label": "待打印状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/待打印.md"
+    },
+    {
+      "id": "state-printed",
+      "type": "state",
+      "label": "已打印状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/已打印.md"
+    },
+    {
+      "id": "state-published",
+      "type": "state",
+      "label": "已发布状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/已发布.md"
+    },
+    {
+      "id": "state-expired",
+      "type": "state",
+      "label": "已过期状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/已过期.md"
+    },
+    {
+      "id": "state-terminated",
+      "type": "state",
+      "label": "已终止状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/已终止.md"
+    },
+    {
+      "id": "state-card-failed",
+      "type": "state",
+      "label": "制卡失败状态",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/states/制卡失败.md"
+    },
+    {
+      "id": "diagram-ticket-system-business-flow",
+      "type": "diagram",
+      "label": "票务系统业务流程图",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/ticket-system-business-flow.md"
+    },
+    {
+      "id": "req-coupon-list",
+      "type": "requirement",
+      "label": "分次提货券合同列表页面",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/coupon-list.md"
+    },
+    {
+      "id": "diagram-fencitihuoquan-business-flow",
+      "type": "diagram",
+      "label": "分次提货券合同业务流程图（导航页）",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/fencitihuoquan-business-flow.md"
+    },
+    {
+      "id": "req-coupon-ebs-code",
+      "type": "requirement",
+      "label": "EBS代码",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/coupon-ebs-code.md"
+    },
+    {
+      "id": "req-coupon-modify-contract",
+      "type": "requirement",
+      "label": "变更合同信息",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/coupon-modify-contract.md"
+    },
+    {
+      "id": "req-coupon-delay-use",
+      "type": "requirement",
+      "label": "延期使用",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/coupon-delay-use.md"
+    },
+    {
+      "id": "req-coupon-balance-transfer",
+      "type": "requirement",
+      "label": "余额转移",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/coupon-balance-transfer.md"
+    },
+    {
+      "id": "req-coupon-code-void",
+      "type": "requirement",
+      "label": "券码作废",
+      "project": "fencitihuoquan",
+      "wiki_path": "wiki/requirements/fencitihuoquan/active/coupon-code-void.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-code-void",
+      "relation": "后置操作",
+      "description": "列表页点击券码作废弹出弹窗"
+    },
+    {
+      "source": "req-coupon-balance-transfer",
+      "target": "state-expired",
+      "relation": "前置步骤",
+      "description": "余额转移前原合同必须在已过期状态"
+    },
+    {
+      "source": "req-coupon-balance-transfer",
+      "target": "state-terminated",
+      "relation": "前置步骤",
+      "description": "余额转移前原合同可以在已终止状态"
+    },
+    {
+      "source": "req-coupon-balance-transfer",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "新合同提交后进入草稿状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-balance-transfer",
+      "relation": "后置操作",
+      "description": "列表页点击余额转移弹出弹窗"
+    },
+    {
+      "source": "req-coupon-delay-use",
+      "target": "state-expired",
+      "relation": "前置步骤",
+      "description": "延期使用前合同必须在已过期状态"
+    },
+    {
+      "source": "req-coupon-delay-use",
+      "target": "state-published",
+      "relation": "后置操作",
+      "description": "灌点合同延期后→已发布"
+    },
+    {
+      "source": "req-coupon-delay-use",
+      "target": "state-printed",
+      "relation": "后置操作",
+      "description": "打印合同延期后→已打印"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-delay-use",
+      "relation": "后置操作",
+      "description": "列表页点击延期使用弹出弹窗"
+    },
+    {
+      "source": "req-coupon-modify-contract",
+      "target": "req-coupon-create-step2",
+      "relation": "数据流转",
+      "description": "变更合同信息复用步骤2的活动时间、发券方式等字段"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-modify-contract",
+      "relation": "后置操作",
+      "description": "列表页点击变更合同信息弹出弹窗"
+    },
+    {
+      "source": "req-coupon-ebs-code",
+      "target": "req-coupon-list",
+      "relation": "后置操作",
+      "description": "列表页点击EBS代码按钮弹出弹窗"
+    },
+    {
+      "source": "req-coupon-modify-special-invoice",
+      "target": "req-coupon-modify-invoice",
+      "relation": "同属功能",
+      "description": "修改专票是修改开票信息的特殊场景"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-modify-special-invoice",
+      "relation": "后置操作",
+      "description": "列表页点击修改专票弹出弹窗"
+    },
+    {
+      "source": "req-coupon-modify-invoice",
+      "target": "req-coupon-create-step1",
+      "relation": "数据流转",
+      "description": "修改开票信息复用步骤1的开票字段"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-modify-invoice",
+      "relation": "后置操作",
+      "description": "列表页点击修改开票信息弹出弹窗"
+    },
+    {
+      "source": "req-coupon-get-password",
+      "target": "state-published",
+      "relation": "前置步骤",
+      "description": "已发布状态可获取口令"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-get-password",
+      "relation": "后置操作",
+      "description": "列表页点击获取口令弹出弹窗"
+    },
+    {
+      "source": "req-coupon-guandian-list",
+      "target": "req-coupon-guandian",
+      "relation": "数据流转",
+      "description": "灌点名单数据来源于灌点功能"
+    },
+    {
+      "source": "req-coupon-guandian-list",
+      "target": "state-published",
+      "relation": "前置步骤",
+      "description": "已发布状态可查看灌点名单"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-guandian-list",
+      "relation": "后置操作",
+      "description": "列表页点击灌点名单弹出弹窗"
+    },
+    {
+      "source": "req-coupon-guandian",
+      "target": "state-published",
+      "relation": "前置步骤",
+      "description": "灌点前合同必须在已发布状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-guandian",
+      "relation": "后置操作",
+      "description": "列表页点击灌点按钮弹出弹窗"
+    },
+    {
+      "source": "req-coupon-terminate",
+      "target": "state-pending-print",
+      "relation": "前置步骤",
+      "description": "待打印状态可终止"
+    },
+    {
+      "source": "req-coupon-terminate",
+      "target": "state-printed",
+      "relation": "前置步骤",
+      "description": "已打印状态可终止"
+    },
+    {
+      "source": "req-coupon-terminate",
+      "target": "state-published",
+      "relation": "前置步骤",
+      "description": "已发布状态可终止"
+    },
+    {
+      "source": "req-coupon-terminate",
+      "target": "state-terminated",
+      "relation": "后置操作",
+      "description": "终止后进入已终止状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-terminate",
+      "relation": "后置操作",
+      "description": "列表页点击终止按钮弹出弹窗"
+    },
+    {
+      "source": "req-coupon-print",
+      "target": "state-pending-print",
+      "relation": "前置步骤",
+      "description": "打印前合同必须在待打印状态"
+    },
+    {
+      "source": "req-coupon-print",
+      "target": "state-printed",
+      "relation": "后置操作",
+      "description": "打印成功后变更为已打印状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-print",
+      "relation": "后置操作",
+      "description": "列表页点击打印按钮弹出弹窗"
+    },
+    {
+      "source": "req-coupon-publish",
+      "target": "state-pending-publish",
+      "relation": "前置步骤",
+      "description": "发布前合同必须在待发布状态"
+    },
+    {
+      "source": "req-coupon-publish",
+      "target": "state-card-making",
+      "relation": "后置操作",
+      "description": "发布后进入制卡中状态"
+    },
+    {
+      "source": "req-coupon-publish",
+      "target": "state-pending-print",
+      "relation": "后置操作",
+      "description": "制卡成功→待打印"
+    },
+    {
+      "source": "req-coupon-publish",
+      "target": "state-published",
+      "relation": "后置操作",
+      "description": "全部开卡成功→待发布"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-publish",
+      "relation": "后置操作",
+      "description": "列表页点击发布按钮弹出弹窗"
+    },
+    {
+      "source": "req-coupon-special-invoice",
+      "target": "state-published",
+      "relation": "前置步骤",
+      "description": "合同审核通过后才允许申请特殊发票"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-special-invoice",
+      "relation": "后置操作",
+      "description": "列表页点击申请特殊发票弹出弹窗"
+    },
+    {
+      "source": "req-coupon-export",
+      "target": "req-coupon-detail",
+      "relation": "同属功能",
+      "description": "属于列表页操作功能"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-export",
+      "relation": "后置操作",
+      "description": "列表页点击导出按钮弹出弹窗"
+    },
+    {
+      "source": "req-coupon-detail",
+      "target": "req-coupon-create-step1",
+      "relation": "后置操作",
+      "description": "详情跳转到步骤1页面（只读）"
+    },
+    {
+      "source": "req-coupon-detail",
+      "target": "req-coupon-create-step2",
+      "relation": "后置操作",
+      "description": "详情跳转到步骤2页面（只读）"
+    },
+    {
+      "source": "req-coupon-detail",
+      "target": "req-coupon-create-step3",
+      "relation": "后置操作",
+      "description": "详情跳转到步骤3页面（只读）"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-detail",
+      "relation": "后置操作",
+      "description": "列表页点击详情跳转"
+    },
+    {
+      "source": "req-coupon-review",
+      "target": "state-pending-review",
+      "relation": "前置步骤",
+      "description": "审核前合同必须在待审核状态"
+    },
+    {
+      "source": "req-coupon-review",
+      "target": "state-pending-publish",
+      "relation": "后置操作",
+      "description": "审核通过→待发布"
+    },
+    {
+      "source": "req-coupon-review",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "审核驳回→退回草稿"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-review",
+      "relation": "后置操作",
+      "description": "列表页点击审核跳转"
+    },
+    {
+      "source": "req-coupon-submit-review",
+      "target": "state-draft",
+      "relation": "前置步骤",
+      "description": "送审前合同必须在草稿状态"
+    },
+    {
+      "source": "req-coupon-submit-review",
+      "target": "state-pending-review",
+      "relation": "后置操作",
+      "description": "送审后进入待审核状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-submit-review",
+      "relation": "后置操作",
+      "description": "列表页点击送审跳转"
+    },
+    {
+      "source": "req-coupon-edit",
+      "target": "req-coupon-create-step1",
+      "relation": "后置操作",
+      "description": "编辑跳转到步骤1页面"
+    },
+    {
+      "source": "req-coupon-edit",
+      "target": "req-coupon-create-step2",
+      "relation": "后置操作",
+      "description": "编辑跳转到步骤2页面"
+    },
+    {
+      "source": "req-coupon-edit",
+      "target": "req-coupon-create-step3",
+      "relation": "后置操作",
+      "description": "编辑跳转到步骤3页面"
+    },
+    {
+      "source": "req-coupon-edit",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "编辑提交后进入草稿状态"
+    },
+    {
+      "source": "state-draft",
+      "target": "req-coupon-edit",
+      "relation": "触发条件",
+      "description": "草稿状态允许编辑"
+    },
+    {
+      "source": "state-pending-publish",
+      "target": "req-coupon-edit",
+      "relation": "触发条件",
+      "description": "待发布状态允许编辑"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-edit",
+      "relation": "后置操作",
+      "description": "列表页点击编辑跳转"
+    },
+    {
+      "source": "req-coupon-create-step3",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "确认提交后进入草稿状态"
+    },
+    {
+      "source": "req-coupon-create-step3",
+      "target": "diagram-fencitihuoquan-business-flow",
+      "relation": "同属功能",
+      "description": "属于分次提货券合同管理"
+    },
+    {
+      "source": "req-coupon-create-step1",
+      "target": "req-coupon-create-step2",
+      "relation": "后置操作",
+      "description": "步骤1下一步→步骤2"
+    },
+    {
+      "source": "req-coupon-create-step2",
+      "target": "req-coupon-create-step1",
+      "relation": "前置步骤",
+      "description": "步骤2上一步→步骤1"
+    },
+    {
+      "source": "req-coupon-create-step2",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "提交后进入草稿状态"
+    },
+    {
+      "source": "req-coupon-create-step2",
+      "target": "diagram-fencitihuoquan-business-flow",
+      "relation": "同属功能",
+      "description": "属于分次提货券合同管理"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "req-coupon-create-step1",
+      "relation": "后置操作",
+      "description": "列表页点击新增/编辑/详情/余额转移跳转到此页面"
+    },
+    {
+      "source": "req-coupon-create-step1",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "提交后进入草稿状态"
+    },
+    {
+      "source": "state-published",
+      "target": "req-coupon-create-step1",
+      "relation": "后置操作",
+      "description": "编辑/余额转移操作跳转到此页面"
+    },
+    {
+      "source": "state-terminated",
+      "target": "req-coupon-create-step1",
+      "relation": "后置操作",
+      "description": "余额转移操作跳转到此页面"
+    },
+    {
+      "source": "req-coupon-create-step1",
+      "target": "diagram-fencitihuoquan-business-flow",
+      "relation": "同属功能",
+      "description": "属于分次提货券合同管理"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-overview",
+      "relation": "同属功能",
+      "description": "导航页指向状态概览"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-draft",
+      "relation": "同属功能",
+      "description": "导航页包含草稿状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-pending-review",
+      "relation": "同属功能",
+      "description": "导航页包含待审核状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-pending-publish",
+      "relation": "同属功能",
+      "description": "导航页包含待发布状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-card-making",
+      "relation": "同属功能",
+      "description": "导航页包含制卡中状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-card-failed",
+      "relation": "同属功能",
+      "description": "导航页包含制卡失败状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-pending-print",
+      "relation": "同属功能",
+      "description": "导航页包含待打印状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-printed",
+      "relation": "同属功能",
+      "description": "导航页包含已打印状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-published",
+      "relation": "同属功能",
+      "description": "导航页包含已发布状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-expired",
+      "relation": "同属功能",
+      "description": "导航页包含已过期状态"
+    },
+    {
+      "source": "diagram-fencitihuoquan-business-flow",
+      "target": "state-terminated",
+      "relation": "同属功能",
+      "description": "导航页包含已终止状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "送审按钮→草稿状态（草稿送审）"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-pending-review",
+      "relation": "后置操作",
+      "description": "审核按钮→待审核状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-pending-publish",
+      "relation": "后置操作",
+      "description": "发布按钮→待发布状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-card-making",
+      "relation": "后置操作",
+      "description": "发布后触发制卡中状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-card-failed",
+      "relation": "后置操作",
+      "description": "制卡失败→制卡失败状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-pending-print",
+      "relation": "后置操作",
+      "description": "打印按钮→待打印状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-printed",
+      "relation": "后置操作",
+      "description": "打印完成后→已打印状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-published",
+      "relation": "后置操作",
+      "description": "灌点按钮→已发布状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-expired",
+      "relation": "后置操作",
+      "description": "延期使用按钮→已过期状态"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-terminated",
+      "relation": "后置操作",
+      "description": "终止/余额转移按钮→已终止状态"
+    },
+    {
+      "source": "state-overview",
+      "target": "state-draft",
+      "relation": "前置步骤",
+      "description": "概览指向草稿状态"
+    },
+    {
+      "source": "state-draft",
+      "target": "state-pending-review",
+      "relation": "后置操作",
+      "description": "草稿送审→待审核"
+    },
+    {
+      "source": "state-pending-review",
+      "target": "state-pending-publish",
+      "relation": "后置操作",
+      "description": "审核通过→待发布"
+    },
+    {
+      "source": "state-pending-review",
+      "target": "state-draft",
+      "relation": "后置操作",
+      "description": "审核不通过→退回草稿"
+    },
+    {
+      "source": "state-pending-publish",
+      "target": "state-card-making",
+      "relation": "后置操作",
+      "description": "发布→制卡中"
+    },
+    {
+      "source": "state-card-making",
+      "target": "state-pending-print",
+      "relation": "后置操作",
+      "description": "制卡成功→待打印"
+    },
+    {
+      "source": "state-card-making",
+      "target": "state-pending-publish",
+      "relation": "后置操作",
+      "description": "制卡失败→退回待发布"
+    },
+    {
+      "source": "state-pending-print",
+      "target": "state-printed",
+      "relation": "后置操作",
+      "description": "打印→已打印"
+    },
+    {
+      "source": "state-pending-print",
+      "target": "state-published",
+      "relation": "后置操作",
+      "description": "灌点（待打印）→已发布"
+    },
+    {
+      "source": "state-printed",
+      "target": "state-published",
+      "relation": "后置操作",
+      "description": "灌点（已打印）→已发布"
+    },
+    {
+      "source": "state-published",
+      "target": "state-expired",
+      "relation": "后置操作",
+      "description": "合同过期→已过期"
+    },
+    {
+      "source": "state-expired",
+      "target": "state-published",
+      "relation": "后置操作",
+      "description": "延期使用→恢复已发布"
+    },
+    {
+      "source": "state-published",
+      "target": "state-terminated",
+      "relation": "后置操作",
+      "description": "终止→已终止"
+    },
+    {
+      "source": "state-expired",
+      "target": "state-terminated",
+      "relation": "后置操作",
+      "description": "终止/余额转移→已终止"
+    },
+    {
+      "source": "state-card-failed",
+      "target": "state-pending-publish",
+      "relation": "后置操作",
+      "description": "重新发布→待发布"
+    },
+    {
+      "source": "diagram-ticket-system-business-flow",
+      "target": "state-overview",
+      "relation": "同属功能",
+      "description": "票务系统与分次提货券共用同一套状态流转"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "state-overview",
+      "relation": "同属功能",
+      "description": "列表页面是状态操作的入口页面"
+    },
+    {
+      "source": "req-coupon-list",
+      "target": "diagram-ticket-system-business-flow",
+      "relation": "同属功能",
+      "description": "列表页面也包含票务系统的操作入口"
+    }
+  ]
+}

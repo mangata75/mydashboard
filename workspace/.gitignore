@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files (sensitive)
+.env
+.env.*
+*.env
+!.env.example
+
+# Memory logs (daily records)
+memory/*.md
+!memory/.gitkeep
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Cache
+.cache/
+.parcel-cache/
+__pycache__/
+**/__pycache__/
+
+# Large directories
+coverage/
+.nyc_output/
+
+# Background shell
+.bg-shell/
+
+# Harness dashboard
+harness-dashboard/
+
+# Logs
+logs/
+*.log
+
+# Runtime state
+.clawhub/
+.openclaw/
+.gsd/
+config/
+codex/
+memory/audit/*.jsonl
+
+# Local backups
+.backups/
+
+# Memory auto-products (subdirs)
+memory/personality/*.md
+memory/audit/SUMMARY.md.bak
+scripts/news/.github-token
+tmp/

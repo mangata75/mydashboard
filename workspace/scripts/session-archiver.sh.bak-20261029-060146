@@ -1,0 +1,149 @@
+#!/bin/bash
+# session-archiver.sh - Session 归档系统
+# War Room Output: heartbeat-redesign
+
+set -e
+
+SESSIONS_DIR="/root/.openclaw/agents/main/sessions"
+ARCHIVE_DIR="/root/.openclaw/agents/main/sessions/archive"
+PROTECTED_CONFIG="/root/.openclaw/workspace/config/heartbeat-protected.json"
+LOG_FILE="/tmp/session-archive-$(date +%Y%m%d).log"
+
+# 初始化
+mkdir -p "$ARCHIVE_DIR"
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
+}
+
+# 加载保护名单
+load_protected() {
+    if [ -f "$PROTECTED_CONFIG" ]; then
+        cat "$PROTECTED_CONFIG" | jq -r '.protected[]' 2>/dev/null
+    fi
+}
+
+# 获取主会话 ID（硬编码 fallback）
+get_main_session() {
+    local main_file="/root/.openclaw/agents/main/.session-id"
+    if [ -f "$main_file" ]; then
+        cat "$main_file" 2>/dev/null
+    fi
+}
+
+# 检查是否受保护（精确匹配）
+is_protected() {
+    local session_id="$1"
+    local session_file="$2"
+    local main_session=$(get_main_session)
+    
+    # 精确匹配主会话 ID
+    if [ "$session_id" = "$main_session" ]; then
+        return 0
+    fi
+    
+    # 检查 channel 是否为钉钉
+    if [ -f "$session_file" ]; then
+        if jq -e '.channel == "ddingtalk"' "$session_file" 2>/dev/null; then
+            return 0
+        fi
+        # 检查 inbound_meta 中的钉钉信息
+        if jq -e '.inbound_meta.channel == "ddingtalk"' "$session_file" 2>/dev/null; then
+            return 0
+        fi
+    fi
+    
+    # 检查 session_id 是否包含钉钉用户 ID
+    if echo "$session_id" | grep -q "132028256339857868"; then
+        return 0
+    fi
+    
+    return 1
+}
+
+# 归档单个 session
+archive_session() {
+    local session_file="$1"
+    local session_id=$(basename "$session_file" .json)
+    
+    # 验证 JSON 格式
+    if ! jq empty "$session_file" 2>/dev/null; then
+        log "  ⚠️  JSON 格式错误，跳过: $session_id"
+        return 1
+    fi
+    
+    # 获取最后活跃时间
+    local last_active=$(jq -r '.lastActive // 0' "$session_file" 2>/dev/null)
+    local now=$(date +%s)
+    
+    # 如果 last_active 为 0 或无效，使用文件修改时间
+    if [ "$last_active" = "0" ] || [ -z "$last_active" ]; then
+        last_active=$(stat -c %Y "$session_file" 2>/dev/null || echo "0")
+    fi
+    
+    local age_hours=$(( (now - last_active) / 3600 ))
+    
+    # 检查是否超过 24 小时
+    if [ "$age_hours" -lt 24 ]; then
+        return 0
+    fi
+    
+    # 检查是否受保护
+    if is_protected "$session_id" "$session_file"; then
+        log "  🔒 保留受保护会话: $session_id (不活跃 ${age_hours}h)"
+        # 受保护会话也移动到归档，但不清除
+        mv "$session_file" "$ARCHIVE_DIR/" 2>/dev/null || true
+        echo "PROTECTED=1"
+        return 0
+    fi
+    
+    # 普通会话：归档
+    log "  📦 归档会话: $session_id (不活跃 ${age_hours}h)"
+    mv "$session_file" "$ARCHIVE_DIR/" 2>/dev/null || true
+    echo "ARCHIVED=1"
+}
+
+# 主流程
+main() {
+    log "=== Session 归档系统启动 ==="
+    
+    local archived=0
+    local protected=0
+    local active=0
+    local errors=0
+    
+    # 确保归档目录存在
+    mkdir -p "$ARCHIVE_DIR"
+    
+    for session_file in "$SESSIONS_DIR"/*.json; do
+        if [ ! -f "$session_file" ]; then
+            continue
+        fi
+        
+        local result=$(archive_session "$session_file")
+        
+        if echo "$result" | grep -q "ARCHIVED=1"; then
+            ((archived++))
+        elif echo "$result" | grep -q "PROTECTED=1"; then
+            ((protected++))
+        elif [ $? -eq 0 ]; then
+            ((active++))
+        else
+            ((errors++))
+        fi
+    done
+    
+    log "=== Session 归档完成 ==="
+    log "  归档普通会话: $archived"
+    log "  保留受保护会话: $protected"
+    log "  活跃会话: $active"
+    log "  错误: $errors"
+    
+    # 输出统计（供告警系统使用）
+    echo "SESSION_ARCHIVED=$archived"
+    echo "SESSION_PROTECTED=$protected"
+    echo "SESSION_ACTIVE=$active"
+    echo "SESSION_ERRORS=$errors"
+}
+
+main "$@"

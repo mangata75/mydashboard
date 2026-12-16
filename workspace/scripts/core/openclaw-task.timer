@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenClaw Daily Tasks Timer
+Requires=openclaw-task.service
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+OnCalendar=*-*-* 09:00:00
+OnCalendar=*-*-* 14:00:00
+OnCalendar=*-*-* 20:00:00
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

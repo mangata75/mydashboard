@@ -1,0 +1,36 @@
+# 路由会话状态管理
+# 记录已创建的子会话信息，避免重复创建
+
+version: 1.0
+updated: 2026-05-21T16:25:00+08:00
+
+# 已创建的子会话
+sessions:
+  select:
+    sessionKey: null  # 启动时填充
+    status: inactive
+    createdAt: null
+    lastUsedAt: null
+    
+  claude:
+    sessionKey: null
+    status: inactive
+    createdAt: null
+    lastUsedAt: null
+    
+  dashboard:
+    sessionKey: null
+    status: inactive
+    createdAt: null
+    lastUsedAt: null
+    
+  dingdingtalk:
+    sessionKey: null
+    status: inactive
+    createdAt: null
+    lastUsedAt: null
+
+# 状态定义
+# inactive: 未创建或已停止
+# active: 运行中
+# busy: 正在处理任务

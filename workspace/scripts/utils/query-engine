@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""
+Query Engine CLI 工具
+用法: scripts/query-engine <command> [args]
+"""
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from query_engine.query_engine import main
+
+if __name__ == "__main__":
+    main()

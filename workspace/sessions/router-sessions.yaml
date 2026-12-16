@@ -1,0 +1,113 @@
+# 会话路由架构
+# 定义主会话和子会话的职能分配
+
+version: 1.0
+created: 2026-05-21
+
+# 主会话 - 路由器
+main:
+  id: default
+  role: 路由器 + 日常对话处理
+  responsibilities:
+    - 分辨对话类型
+    - 处理日常对话（未匹配类型时）
+    - 接收子会话结果并统一回复用户
+    - 管理子会话生命周期
+  routes_to:
+    - select
+    - claude
+    - dashboard
+    - dingdingtalk
+
+# 子会话定义
+sessions:
+  # 查询/日志/分析
+  select:
+    role: 查询、日志分析、数据检索
+    trigger_words:
+      - "查询"
+      - "日志"
+      - "分析"
+      - "错误"
+      - "查一下"
+      - "日志分析"
+      - "统计"
+      - "数据"
+      - "报告"
+    model: default  # 使用默认模型
+    capabilities:
+      - 执行数据库查询
+      - 日志文件分析
+      - 生成分析报告
+    system_prompt_append: |
+      你是查询分析助手，专注于：
+      - 日志查询与分析
+      - 数据检索与统计
+      - 问题诊断
+      执行完查询后，将结果返回给主会话，由主会话回复用户。
+
+  # 开发任务
+  claude:
+    role: 开发、代码实现、重构
+    trigger_words:
+      - "开发"
+      - "写代码"
+      - "实现"
+      - "重构"
+      - "bug"
+      - "功能"
+      - "接口"
+      - "模块"
+      - "组件"
+    model: claude-sonnet-4  # 使用 Claude 模型
+    capabilities:
+      - 代码编写与重构
+      - API 设计
+      - 架构设计
+      - Bug 修复
+    system_prompt_append: |
+      你是开发助手，专注于代码实现。
+      完成开发任务后，将结果摘要返回给主会话，由主会话回复用户。
+
+  # Dashboard 会话
+  dashboard:
+    role: 日常对话（与 main 功能一致）
+    trigger_words: []  # 默认路由，无特定触发词
+    model: default
+    capabilities:
+      - 日常对话
+      - 问答
+      - 任务执行
+    system_prompt_append: |
+      你是日常助手，处理常规对话和任务。
+      执行完成后，将结果返回给主会话。
+
+  # 钉钉专用会话
+  dingdingtalk:
+    role: 钉钉消息处理（与 main 功能一致）
+    trigger_words:
+      - "钉钉"
+      - "ddingtalk"
+    model: default
+    capabilities:
+      - 发送钉钉消息
+      - 发送钉钉文件
+      - 钉钉群操作
+    system_prompt_append: |
+      你是钉钉助手，处理所有钉钉相关操作。
+      执行完成后，将结果返回给主会话。
+
+# 路由规则
+routing:
+  # 匹配优先级（从高到低）
+  priority:
+    - claude      # 开发任务优先级最高
+    - select      # 查询次之
+    - dingdingtalk # 钉钉专用
+    - dashboard   # 默认兜底
+
+  # 匹配策略
+  strategy: keyword_match  # keyword_match | llm_classify
+
+  # 未匹配时的处理
+  fallback: main  # 默认由 main 自己处理

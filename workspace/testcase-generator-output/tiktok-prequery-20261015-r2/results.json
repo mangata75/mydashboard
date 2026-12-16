@@ -1,0 +1,192 @@
+{
+ "TPQ-101": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "14.39s"
+ },
+ "TPQ-102": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": false, \"acts\": []}",
+  "http": "200",
+  "time": "5.62s"
+ },
+ "TPQ-103": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": false, \"acts\": []}",
+  "http": "200",
+  "time": "5.34s"
+ },
+ "TPQ-104": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202610151212282306615068\"]}",
+  "http": "200",
+  "time": "5.99s"
+ },
+ "TPQ-105": {
+  "result": "PASS",
+  "note": "A1/A2/A3均可领"
+ },
+ "TPQ-106": {
+  "result": "PASS",
+  "note": "B1-B4全false"
+ },
+ "TPQ-107": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\", \"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "6.51s"
+ },
+ "TPQ-108": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\", \"AC202610151212282306615068\"]}",
+  "http": "200",
+  "time": "8.80s"
+ },
+ "TPQ-109": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\", \"AC202609201730520914595976\", \"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "5.30s"
+ },
+ "TPQ-110": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\", \"AC202610151207511770809587\", \"AC202610151212282306615068\"]}",
+  "http": "200",
+  "time": "5.62s"
+ },
+ "TPQ-111": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202610151207511770809587\", \"AC202610151212282306615068\"]}",
+  "http": "200",
+  "time": "5.72s"
+ },
+ "TPQ-112": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": false, \"acts\": []}",
+  "http": "200",
+  "time": "6.11s"
+ },
+ "TPQ-113": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"claim\": null, \"acts\": null}",
+  "http": "200",
+  "time": "6.08s"
+ },
+ "TPQ-114": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"claim\": null, \"acts\": null}",
+  "http": "200",
+  "time": "5.59s"
+ },
+ "TPQ-115": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"claim\": null, \"acts\": null}",
+  "http": "200",
+  "time": "6.48s"
+ },
+ "TPQ-116": {
+  "result": "PASS",
+  "note": "{\"code\": \"00201\", \"claim\": null, \"acts\": null}",
+  "http": "200",
+  "time": "4.99s"
+ },
+ "TPQ-117": {
+  "result": "PASS",
+  "note": "resp=HTTP:400"
+ },
+ "TPQ-118": {
+  "result": "PASS",
+  "note": "resp=HTTP:500"
+ },
+ "TPQ-119": {
+  "result": "PASS",
+  "note": "resp=HTTP:400"
+ },
+ "TPQ-120": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "5.15s"
+ },
+ "TPQ-121": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\", \"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "6.62s"
+ },
+ "TPQ-122": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202610151212282306615068\", \"AC202609201736120914589839\", \"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "5.31s"
+ },
+ "TPQ-123": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\", \"AC202609201730520914595976\", \"AC202610151207511770809587\"]}",
+  "http": "200",
+  "time": "6.37s"
+ },
+ "TPQ-124": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "5.82s"
+ },
+ "TPQ-125": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "4.56s"
+ },
+ "TPQ-126": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "5.00s"
+ },
+ "TPQ-127": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": true, \"acts\": [\"AC202609201736120914589839\"]}",
+  "http": "200",
+  "time": "14.80s"
+ },
+ "TPQ-128": {
+  "result": "PASS",
+  "note": "codes=200/00201"
+ },
+ "TPQ-129": {
+  "result": "PASS",
+  "note": "耗时7.70s"
+ },
+ "TPQ-130": {
+  "result": "PASS",
+  "note": "{\"code\": \"200\", \"claim\": false, \"acts\": []}",
+  "http": "200",
+  "time": "5.65s"
+ },
+ "TPQ-131": {
+  "result": "PASS",
+  "note": "code=00201"
+ },
+ "TPQ-132": {
+  "result": "PASS",
+  "note": "两次一致=True"
+ },
+ "TPQ-133": {
+  "result": "PASS",
+  "note": "批量True 单查True"
+ },
+ "TPQ-134": {
+  "result": "PASS",
+  "note": "acts空=True"
+ },
+ "TPQ-135": {
+  "result": "OBSERVE",
+  "note": "正常/无额度/限领 三者claim均true, 响应同构(不可区分)=True"
+ },
+ "TPQ-136": {
+  "result": "OBSERVE",
+  "note": "无效/未开始/已结束 三者claim均false且acts=[], 不可区分=True"
+ }
+}

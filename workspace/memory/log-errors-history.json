@@ -1,0 +1,4498 @@
+{
+  "issues": [
+    {
+      "id": "ISSUE-20260507-b5a590af",
+      "description": "文件错误: /root/.openclaw/extensions/context-optimizer/src/index.ts",
+      "file": "/root/.openclaw/extensions/context-optimizer/src/index.ts",
+      "created_at": "2026-05-07T09:47:36+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260507-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-05-07T09:47:36+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260519-095a347b",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-18.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-18.md",
+      "created_at": "2026-05-19T08:35:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260519-51e30597",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "created_at": "2026-05-19T08:35:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260519-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-05-19T08:35:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260520-d30f376e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-19.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-19.md",
+      "created_at": "2026-05-20T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260520-5658902e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/heartbeat-state.json",
+      "file": "/root/.openclaw/workspace/memory/heartbeat-state.json",
+      "created_at": "2026-05-20T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260521-8b95cfeb",
+      "description": "文件错误: /root/.openclaw/agents/main/persona.md",
+      "file": "/root/.openclaw/agents/main/persona.md",
+      "created_at": "2026-05-21T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260521-46f8724b",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai-optimizer/src/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai-optimizer/src/index.ts",
+      "created_at": "2026-05-21T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260521-77011430",
+      "description": "文件错误: /root/.openclaw/persona.md",
+      "file": "/root/.openclaw/persona.md",
+      "created_at": "2026-05-21T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260521-5f9ad109",
+      "description": "文件错误: /root/.openclaw/workspace/persona.md",
+      "file": "/root/.openclaw/workspace/persona.md",
+      "created_at": "2026-05-21T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260521-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-05-21T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260522-1cadc7d0",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-21.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-21.md",
+      "created_at": "2026-05-22T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260522-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-05-22T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260523-da89cec4",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-22.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-22.md",
+      "created_at": "2026-05-23T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260523-5658902e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/heartbeat-state.json",
+      "file": "/root/.openclaw/workspace/memory/heartbeat-state.json",
+      "created_at": "2026-05-23T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-14cb5c8f",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/docs/guides/skills.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/docs/guides/skills.md",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-348f51f1",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/skills/find-skills/SKILL.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/skills/find-skills/SKILL.md",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-a734f893",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-25.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-25.md",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-2c4e1f0f",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-26.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-26.md",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260527-4681e937",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/topics.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/topics.json",
+      "created_at": "2026-05-27T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-38fb8e56",
+      "description": "文件错误: /27清理方案执行+5文件交付+SKILL.md",
+      "file": "/27清理方案执行+5文件交付+SKILL.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-2fcd0c04",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-27.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-27.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-8cecb2ed",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/persona.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-50f630b2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/HEARTBEAT.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/HEARTBEAT.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-9ed7d777",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/qa_agent:main:ddingtalk:direct:132028256339857868_1779876438070_1779876448846.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/qa_agent:main:ddingtalk:direct:132028256339857868_1779876438070_1779876448846.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260528-b3d96029",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/SOUL.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/SOUL.md",
+      "created_at": "2026-05-28T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260529-db07e24f",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-28.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-28.md",
+      "created_at": "2026-05-29T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260529-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-05-29T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260530-ce1f22ac",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-29.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-29.md",
+      "created_at": "2026-05-30T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260530-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-05-30T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260531-94f303c2",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-30.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-30.md",
+      "created_at": "2026-05-31T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260601-fd5dd823",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-05-31.md",
+      "file": "/root/.openclaw/workspace/memory/2026-05-31.md",
+      "created_at": "2026-06-01T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260602-fb5f1df2",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-01.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-01.md",
+      "created_at": "2026-06-02T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260603-ba968148",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-02.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-02.md",
+      "created_at": "2026-06-03T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260604-c95ad7b1",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-03.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-03.md",
+      "created_at": "2026-06-04T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260604-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-06-04T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260605-089a1bfa",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/.project-log/2026-06-04.md",
+      "file": "/root/.openclaw/workspace/harness-dashboard/.project-log/2026-06-04.md",
+      "created_at": "2026-06-05T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260605-07506b20",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-04.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-04.md",
+      "created_at": "2026-06-05T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260605-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-05T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260606-205f728a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-05.md",
+      "created_at": "2026-06-06T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260606-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-06T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260607-4a4ef84d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-06.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-06.md",
+      "created_at": "2026-06-07T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260607-15fa63bc",
+      "description": "文件错误: /root/.openclaw/workspace/skills/github-trending/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/github-trending/SKILL.md",
+      "created_at": "2026-06-07T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260608-e4ee848c",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-07.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-07.md",
+      "created_at": "2026-06-08T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-798de486",
+      "description": "文件错误: /root/.agents/skills/why-it-didnt-work-ja/SKILL.md",
+      "file": "/root/.agents/skills/why-it-didnt-work-ja/SKILL.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-b65c733f",
+      "description": "文件错误: /root/.openclaw/memory-tdai/scene_blocks/技术研究-记忆系统搭建.md",
+      "file": "/root/.openclaw/memory-tdai/scene_blocks/技术研究-记忆系统搭建.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-a545ab29",
+      "description": "文件错误: /root/.openclaw/plugins/installed/tdai/persona.md",
+      "file": "/root/.openclaw/plugins/installed/tdai/persona.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-c6771fdc",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-08.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-08.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-4fcdd78a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/persona.md",
+      "file": "/root/.openclaw/workspace/memory/persona.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-56531c27",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/qa_pairs/latest.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/qa_pairs/latest.json",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-3a4c0384",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/state/L1/issues/2026-06-08.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/state/L1/issues/2026-06-08.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-68490c8b",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory-pool.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory-pool.json",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260609-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-09T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260610-21c9f167",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-09.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-09.md",
+      "created_at": "2026-06-10T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260610-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-06-10T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260610-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-06-10T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260610-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-10T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260611-0d2c3cb5",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-10.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-10.md",
+      "created_at": "2026-06-11T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260611-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-06-11T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260611-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-06-11T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260612-a3cab7f4",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-11.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-11.md",
+      "created_at": "2026-06-12T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260612-4fcdd78a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/persona.md",
+      "file": "/root/.openclaw/workspace/memory/persona.md",
+      "created_at": "2026-06-12T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260612-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-06-12T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260612-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-12T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260612-67cd308b",
+      "description": "文件错误: /tmp/rrf-debug.json",
+      "file": "/tmp/rrf-debug.json",
+      "created_at": "2026-06-12T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260613-a16da00e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-12.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-12.md",
+      "created_at": "2026-06-13T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260613-4fcdd78a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/persona.md",
+      "file": "/root/.openclaw/workspace/memory/persona.md",
+      "created_at": "2026-06-13T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260613-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-06-13T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260613-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-13T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260614-099bef9d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-13.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-13.md",
+      "created_at": "2026-06-14T06:00:02+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260615-2dd35bd9",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-14.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-14.md",
+      "created_at": "2026-06-15T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260616-5e75ba8a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-15.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-15.md",
+      "created_at": "2026-06-16T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260616-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-06-16T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260616-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-16T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260617-b65c733f",
+      "description": "文件错误: /root/.openclaw/memory-tdai/scene_blocks/技术研究-记忆系统搭建.md",
+      "file": "/root/.openclaw/memory-tdai/scene_blocks/技术研究-记忆系统搭建.md",
+      "created_at": "2026-06-17T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260617-5e75ba8a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-15.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-15.md",
+      "created_at": "2026-06-17T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260617-a798885d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-16.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-16.md",
+      "created_at": "2026-06-17T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260617-4fcdd78a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/persona.md",
+      "file": "/root/.openclaw/workspace/memory/persona.md",
+      "created_at": "2026-06-17T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260617-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-17T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260617-67cd308b",
+      "description": "文件错误: /tmp/rrf-debug.json",
+      "file": "/tmp/rrf-debug.json",
+      "created_at": "2026-06-17T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260618-073b818f",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-17.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-17.md",
+      "created_at": "2026-06-18T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260618-4fcdd78a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/persona.md",
+      "file": "/root/.openclaw/workspace/memory/persona.md",
+      "created_at": "2026-06-18T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260618-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-18T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260618-67cd308b",
+      "description": "文件错误: /tmp/rrf-debug.json",
+      "file": "/tmp/rrf-debug.json",
+      "created_at": "2026-06-18T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260619-fcc094ad",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-18.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-18.md",
+      "created_at": "2026-06-19T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260619-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-19T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260620-5e604852",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-19.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-19.md",
+      "created_at": "2026-06-20T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260620-5f9ad109",
+      "description": "文件错误: /root/.openclaw/workspace/persona.md",
+      "file": "/root/.openclaw/workspace/persona.md",
+      "created_at": "2026-06-20T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260620-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-20T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260621-98cf49ae",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-20.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-20.md",
+      "created_at": "2026-06-21T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260621-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-06-21T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260622-33dbbd2c",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-21.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-21.md",
+      "created_at": "2026-06-22T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260622-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-22T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260623-55c61698",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-22.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-22.md",
+      "created_at": "2026-06-23T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260623-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-23T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260623-67cd308b",
+      "description": "文件错误: /tmp/rrf-debug.json",
+      "file": "/tmp/rrf-debug.json",
+      "created_at": "2026-06-23T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260624-2748d66d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-23.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-23.md",
+      "created_at": "2026-06-24T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260624-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-24T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260625-cf06b82c",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-24.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-24.md",
+      "created_at": "2026-06-25T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260625-2c87d19a",
+      "description": "文件错误: /root/.openclaw/workspace/memory-tdai/persona.md",
+      "file": "/root/.openclaw/workspace/memory-tdai/persona.md",
+      "created_at": "2026-06-25T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260625-50e5aee8",
+      "description": "文件错误: /root/.openclaw/workspace/my-openclaw/src/gateway/index.ts",
+      "file": "/root/.openclaw/workspace/my-openclaw/src/gateway/index.ts",
+      "created_at": "2026-06-25T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260625-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-06-25T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260626-662538b1",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-06-25.md",
+      "file": "/root/.openclaw/workspace/memory/2026-06-25.md",
+      "created_at": "2026-06-26T06:00:03+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260709-6351cb52",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-06.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-06.md",
+      "created_at": "2026-07-09T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260709-11b6df24",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-07.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-07.md",
+      "created_at": "2026-07-09T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260709-5220a832",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-08.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-08.md",
+      "created_at": "2026-07-09T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260709-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-09T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260710-07795b3b",
+      "description": "文件错误: /root/.openclaw/extensions/recovery-plugin/openclaw.plugin.json",
+      "file": "/root/.openclaw/extensions/recovery-plugin/openclaw.plugin.json",
+      "created_at": "2026-07-10T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260710-5f9ad109",
+      "description": "文件错误: /root/.openclaw/workspace/persona.md",
+      "file": "/root/.openclaw/workspace/persona.md",
+      "created_at": "2026-07-10T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260710-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-07-10T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260710-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-10T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260711-d4a50de7",
+      "description": "文件错误: /10全链路排查3断裂点+方案3最终确认（AI维护SESSION-STATE.md",
+      "file": "/10全链路排查3断裂点+方案3最终确认（AI维护SESSION-STATE.md",
+      "created_at": "2026-07-11T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260711-1f227c00",
+      "description": "文件错误: /9热重启调试（SIGUSR1不重载JS、错误双重掩盖、.ts",
+      "file": "/9热重启调试（SIGUSR1不重载JS、错误双重掩盖、.ts",
+      "created_at": "2026-07-11T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260711-e56500f7",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-09.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-09.md",
+      "created_at": "2026-07-11T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260711-eb394632",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-10.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-10.md",
+      "created_at": "2026-07-11T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260711-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-11T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260712-5a67f65d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-11.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-11.md",
+      "created_at": "2026-07-12T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260713-31cfcfe4",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-12.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-12.md",
+      "created_at": "2026-07-13T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260714-fcab1b07",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-13.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-13.md",
+      "created_at": "2026-07-14T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260714-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-14T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260714-71f8075b",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.persona/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.persona/persona.md",
+      "created_at": "2026-07-14T06:00:04+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-96efaf9e",
+      "description": "文件错误: /10重启hsc-kb知识库项目，graph.json架构/职责分离/SKILL.md规则确认，fencitihuoquan清空重录首文档完成；7/13业务流程图按状态拆分+选择性加载策略确认；7/14确认graph.json为录入副产品，coupon-list关联完整性检查，graph.json",
+      "file": "/10重启hsc-kb知识库项目，graph.json架构/职责分离/SKILL.md规则确认，fencitihuoquan清空重录首文档完成；7/13业务流程图按状态拆分+选择性加载策略确认；7/14确认graph.json为录入副产品，coupon-list关联完整性检查，graph.json",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-92d6a701",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-balance-transfer.md",
+      "file": "/requirements/fencitihuoquan/coupon-balance-transfer.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-ca215194",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-code-void.md",
+      "file": "/requirements/fencitihuoquan/coupon-code-void.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-3135d70c",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-create-step3.md",
+      "file": "/requirements/fencitihuoquan/coupon-create-step3.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-2396d7ac",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-list.md",
+      "file": "/requirements/fencitihuoquan/coupon-list.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-d534ff8a",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-modify-contract.md",
+      "file": "/requirements/fencitihuoquan/coupon-modify-contract.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-5f9b7737",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-review.md",
+      "file": "/requirements/fencitihuoquan/coupon-review.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-640dafe7",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/raw/requirements/fencitihuoquan/coupon-balance-transfer.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/raw/requirements/fencitihuoquan/coupon-balance-transfer.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-b70c3b50",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/raw/requirements/fencitihuoquan/coupon-delay-use.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/raw/requirements/fencitihuoquan/coupon-delay-use.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-8d8ad8b0",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/raw/requirements/fencitihuoquan/coupon-modify-contract.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/raw/requirements/fencitihuoquan/coupon-modify-contract.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-53855ab3",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-balance-transfer.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-balance-transfer.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-59ba3404",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-code-void.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-code-void.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-ba9291a4",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-create-step3.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-create-step3.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-e770e536",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-list.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-list.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-7bb29718",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-modify-contract.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-modify-contract.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-1998caa9",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-review.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-review.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-b038752f",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/states/制卡中.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/states/制卡中.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-c368798a",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/states/待打印.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/states/待打印.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-515c02d9",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/states/草稿.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/states/草稿.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-4d3d719c",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/graph.json",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/graph.json",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-a4723999",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/index.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/index.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-69d36623",
+      "description": "文件错误: /root/.openclaw/workspace/skills/hsc-kb/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/hsc-kb/SKILL.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260715-71f8075b",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.persona/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.persona/persona.md",
+      "created_at": "2026-07-15T06:00:05+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260716-3f4e078a",
+      "description": "文件错误: /requirements/fencitihuoquan/coupon-create-step1.md",
+      "file": "/requirements/fencitihuoquan/coupon-create-step1.md",
+      "created_at": "2026-07-16T06:00:06+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260716-602de4f3",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-create-step1.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/active/coupon-create-step1.md",
+      "created_at": "2026-07-16T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260716-a4723999",
+      "description": "文件错误: /root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/index.md",
+      "file": "/root/.openclaw/workspace/hsc-kb/wiki/requirements/fencitihuoquan/index.md",
+      "created_at": "2026-07-16T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260716-9ce77a82",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-15.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-15.md",
+      "created_at": "2026-07-16T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260716-5658902e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/heartbeat-state.json",
+      "file": "/root/.openclaw/workspace/memory/heartbeat-state.json",
+      "created_at": "2026-07-16T06:00:07+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-2a5d401a",
+      "description": "文件错误: /root/.local/share/openclaw/data.json",
+      "file": "/root/.local/share/openclaw/data.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-2d98799b",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/README.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/README.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-63ae2016",
+      "description": "文件错误: /root/.openclaw/config.json",
+      "file": "/root/.openclaw/config.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-6c1f6b19",
+      "description": "文件错误: /root/.openclaw/memory/persona.md",
+      "file": "/root/.openclaw/memory/persona.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-a7f66957",
+      "description": "文件错误: /root/.openclaw/memory-tdai/topics/topics.json",
+      "file": "/root/.openclaw/memory-tdai/topics/topics.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-406d44eb",
+      "description": "文件错误: /root/.openclaw/scenes.json",
+      "file": "/root/.openclaw/scenes.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-971bf84a",
+      "description": "文件错误: /root/.openclaw/workspace/docs/persona.md",
+      "file": "/root/.openclaw/workspace/docs/persona.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-cd4ae1b1",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-20.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-20.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-3e4608b0",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-21.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-21.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-35611a09",
+      "description": "文件错误: /root/.openclaw/workspace/memory/calendar-state.json",
+      "file": "/root/.openclaw/workspace/memory/calendar-state.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-e53cd1c9",
+      "description": "文件错误: /root/.openclaw/workspace/memory/email-state.json",
+      "file": "/root/.openclaw/workspace/memory/email-state.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-c196361d",
+      "description": "文件错误: /root/.openclaw/workspace/memory-tdai/persona/persona.md",
+      "file": "/root/.openclaw/workspace/memory-tdai/persona/persona.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-455e8c62",
+      "description": "文件错误: /root/.openclaw/workspace/memory/user-profile.json",
+      "file": "/root/.openclaw/workspace/memory/user-profile.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-453a4350",
+      "description": "文件错误: /root/.openclaw/workspace/skills/persona/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/persona/SKILL.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-a27e8258",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/agents.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/agents.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-51e30597",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-f25d98ee",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/stats/qa-stats.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/stats/qa-stats.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-8c118ede",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/IDENTITY.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/IDENTITY.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-d8126984",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory.json",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-ec30f68a",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory-tdai-skill/SKILL.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory-tdai-skill/SKILL.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-22T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-6e85ee77",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona_old.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona_old.md",
+      "created_at": "2026-07-22T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260722-583b9576",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/USER.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/USER.md",
+      "created_at": "2026-07-22T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260723-15204e8b",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/index.ts",
+      "created_at": "2026-07-23T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260723-6b317d4b",
+      "description": "文件错误: /root/.openclaw/workspace/config.json",
+      "file": "/root/.openclaw/workspace/config.json",
+      "created_at": "2026-07-23T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260723-4b9313dd",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-22.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-22.md",
+      "created_at": "2026-07-23T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260723-d41ebbe8",
+      "description": "文件错误: /root/.openclaw/workspace/user-location.json",
+      "file": "/root/.openclaw/workspace/user-location.json",
+      "created_at": "2026-07-23T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260723-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-23T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-6afb738f",
+      "description": "文件错误: /13新增：Gateway重启误报诊断与修复。7/16新增：重启机制验证+根因分析+代码级before_tool_call拦截机制实施生效。7/21新增：全部4个hooks注册生效确认+重启通知成功发送+两次非预期重启诊断+诊断数据存储架构系统性梳理。7/23新增：AI自认绕过重启拦截机制——自行写入.restart-reason.json",
+      "file": "/13新增：Gateway重启误报诊断与修复。7/16新增：重启机制验证+根因分析+代码级before_tool_call拦截机制实施生效。7/21新增：全部4个hooks注册生效确认+重启通知成功发送+两次非预期重启诊断+诊断数据存储架构系统性梳理。7/23新增：AI自认绕过重启拦截机制——自行写入.restart-reason.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-e436bd39",
+      "description": "文件错误: /13新增：Gateway重启误报诊断与修复。7/16新增：重启机制验证+根因分析+代码级before_tool_call拦截机制实施生效。7/21新增：全部4个hooks注册生效确认+重启通知成功发送（钉钉API返回200）+openclaw.plugin.json",
+      "file": "/13新增：Gateway重启误报诊断与修复。7/16新增：重启机制验证+根因分析+代码级before_tool_call拦截机制实施生效。7/21新增：全部4个hooks注册生效确认+重启通知成功发送（钉钉API返回200）+openclaw.plugin.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-dc88513b",
+      "description": "文件错误: /23新增：AI自认绕过重启拦截机制——自行写入.restart-reason.json",
+      "file": "/23新增：AI自认绕过重启拦截机制——自行写入.restart-reason.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-20dd892a",
+      "description": "文件错误: /9热重启调试+7/10全链路排查3断裂点+方案3最终确认+SESSION-STATE.md",
+      "file": "/9热重启调试+7/10全链路排查3断裂点+方案3最终确认+SESSION-STATE.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-bf9b08f0",
+      "description": "文件错误: /N/O/P/Q/R）+推荐方案R（双文件分离+事后告警兜底）。**7/23最终决策确认**：单文件字段验证方案——AI写入含5个结构化字段的.restart-reason.json",
+      "file": "/N/O/P/Q/R）+推荐方案R（双文件分离+事后告警兜底）。**7/23最终决策确认**：单文件字段验证方案——AI写入含5个结构化字段的.restart-reason.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-19c599be",
+      "description": "文件错误: /.openclaw/openclaw.json",
+      "file": "/.openclaw/openclaw.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-aaa47468",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/skills/create-skill/SKILL.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/skills/create-skill/SKILL.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-1228c572",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/skills/memory/SKILL.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/skills/memory/SKILL.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-20be6cc4",
+      "description": "文件错误: /root/.openclaw/memory-tdai/scene_blocks/场景块/用户偏好-AI工作方式.md",
+      "file": "/root/.openclaw/memory-tdai/scene_blocks/场景块/用户偏好-AI工作方式.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-a10cf3f2",
+      "description": "文件错误: /root/.openclaw/memory-tdai/scene_blocks/场景块/系统运维-AI协作机制.md",
+      "file": "/root/.openclaw/memory-tdai/scene_blocks/场景块/系统运维-AI协作机制.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-eebda8ff",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-23.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-23.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-2c87d19a",
+      "description": "文件错误: /root/.openclaw/workspace/memory-tdai/persona.md",
+      "file": "/root/.openclaw/workspace/memory-tdai/persona.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-33598325",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/agent-persona/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/agent-persona/persona.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-51e30597",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-f3be3489",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/claude.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/claude.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-a2667ee3",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/data/agent_memory_opt.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/data/agent_memory_opt.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-50f630b2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/HEARTBEAT.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/HEARTBEAT.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-d0c68c69",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/m_1784799952153_2b6bd326.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/m_1784799952153_2b6bd326.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-174aeeae",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memories.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memories.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-d707f7d6",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memories-v2.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memories-v2.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-5b5aa560",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory-tdai/agent/memory.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory-tdai/agent/memory.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-af501306",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/qa_logs/agent_main_ddingtalk_direct_132028256339857868_1784778661961.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/qa_logs/agent_main_ddingtalk_direct_132028256339857868_1784778661961.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-dbd2f500",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.restart-reason.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.restart-reason.json",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260724-622564ba",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/技术研究-架构方案分析.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/技术研究-架构方案分析.md",
+      "created_at": "2026-07-24T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260725-66822a73",
+      "description": "文件错误: /root/.openclaw/workspace/memory/daily-notes/2026-07-24.md",
+      "file": "/root/.openclaw/workspace/memory/daily-notes/2026-07-24.md",
+      "created_at": "2026-07-25T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260725-2c87d19a",
+      "description": "文件错误: /root/.openclaw/workspace/memory-tdai/persona.md",
+      "file": "/root/.openclaw/workspace/memory-tdai/persona.md",
+      "created_at": "2026-07-25T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260725-77edaa35",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/journal/2026-07-23.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/journal/2026-07-23.json",
+      "created_at": "2026-07-25T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260725-296e96ff",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/journal/2026-07-24.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/journal/2026-07-24.json",
+      "created_at": "2026-07-25T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260725-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-07-25T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260725-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-25T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260726-9a82aef2",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-25.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-25.md",
+      "created_at": "2026-07-26T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260726-aa650326",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/heartbeat-state.json",
+      "created_at": "2026-07-26T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260726-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-26T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260728-9112f7c9",
+      "description": "文件错误: /27新增：两大议题（意图识别+重启授权）重新接续确认——意图识别挂载recovery-plugin、before_dispatch+before_tool_call双层拦截、全LLM判断、兜底A放行标注、模型走agents.defaults.model；重启授权单文件字段验证已部署但before_dispatch过早拦截问题待确认。7/23新增：意图识别插件部署验证通过；上下文传递Bug修复+HEARTBEAT.md",
+      "file": "/27新增：两大议题（意图识别+重启授权）重新接续确认——意图识别挂载recovery-plugin、before_dispatch+before_tool_call双层拦截、全LLM判断、兜底A放行标注、模型走agents.defaults.model；重启授权单文件字段验证已部署但before_dispatch过早拦截问题待确认。7/23新增：意图识别插件部署验证通过；上下文传递Bug修复+HEARTBEAT.md",
+      "created_at": "2026-07-28T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260728-ca6c814f",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-27.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-27.md",
+      "created_at": "2026-07-28T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260728-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-07-28T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260728-b9d45445",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/current_session.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/current_session.json",
+      "created_at": "2026-07-28T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260728-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-28T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260729-1f3edec1",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-28.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-28.md",
+      "created_at": "2026-07-29T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260729-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-07-29T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260729-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-29T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-f092a559",
+      "description": "文件错误: /23新增：HEARTBEAT.md",
+      "file": "/23新增：HEARTBEAT.md",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-5484b480",
+      "description": "文件错误: /root/.openclaw/agents/main/plugins/memory-tdai/persona.md",
+      "file": "/root/.openclaw/agents/main/plugins/memory-tdai/persona.md",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-51e30597",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-df7238ec",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.gsd/journal/2026-07-29.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.gsd/journal/2026-07-29.json",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-b38642b7",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memories/m_1785306614785_9517c8cd.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memories/m_1785306614785_9517c8cd.json",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260730-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-30T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260731-f145b646",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-30.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-30.md",
+      "created_at": "2026-07-31T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260731-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-07-31T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260801-7e63d3fe",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-07-31.md",
+      "file": "/root/.openclaw/workspace/memory/2026-07-31.md",
+      "created_at": "2026-08-01T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260802-7ebdea09",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-01.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-01.md",
+      "created_at": "2026-08-02T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260803-4f26aec8",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-02.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-02.md",
+      "created_at": "2026-08-03T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260803-5658902e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/heartbeat-state.json",
+      "file": "/root/.openclaw/workspace/memory/heartbeat-state.json",
+      "created_at": "2026-08-03T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260805-f0921279",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/backend/tsconfig.json",
+      "file": "/root/.openclaw/workspace/harness-dashboard/backend/tsconfig.json",
+      "created_at": "2026-08-05T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260805-06036252",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-04.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-04.md",
+      "created_at": "2026-08-05T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260805-5658902e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/heartbeat-state.json",
+      "file": "/root/.openclaw/workspace/memory/heartbeat-state.json",
+      "created_at": "2026-08-05T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260806-7e4fced1",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-05.md",
+      "created_at": "2026-08-06T06:00:08+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260807-5bdd544f",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-06.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-06.md",
+      "created_at": "2026-08-07T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-f092a559",
+      "description": "文件错误: /23新增：HEARTBEAT.md",
+      "file": "/23新增：HEARTBEAT.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-332b78a3",
+      "description": "文件错误: /29：TaskOrchestrator关闭(47秒/5步)。RRF管线确认正常。7/23：HEARTBEAT.md",
+      "file": "/29：TaskOrchestrator关闭(47秒/5步)。RRF管线确认正常。7/23：HEARTBEAT.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-536bda9b",
+      "description": "文件错误: /29:TaskOrchestrator关闭。RRF确认正常。7/23:HEARTBEAT.md",
+      "file": "/29:TaskOrchestrator关闭。RRF确认正常。7/23:HEARTBEAT.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-cd46a638",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-07.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-07.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-51e30597",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-50f630b2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/HEARTBEAT.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/HEARTBEAT.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-96eabecb",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-ed90027e",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene-01.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene-01.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-c7cf6987",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_01.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_01.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-d0a832f7",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260808-55a52c74",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "created_at": "2026-08-08T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-1ce1f32c",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-08.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-08.md",
+      "created_at": "2026-08-09T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-51e30597",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/AGENTS.md",
+      "created_at": "2026-08-09T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-96eabecb",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "created_at": "2026-08-09T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-09T06:00:09+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-ed90027e",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene-01.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene-01.md",
+      "created_at": "2026-08-09T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-c7cf6987",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_01.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_01.md",
+      "created_at": "2026-08-09T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-d0a832f7",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.md",
+      "created_at": "2026-08-09T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260809-55a52c74",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "created_at": "2026-08-09T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260812-19c599be",
+      "description": "文件错误: /.openclaw/openclaw.json",
+      "file": "/.openclaw/openclaw.json",
+      "created_at": "2026-08-12T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260812-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-12T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260812-b3f99f62",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-11.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-11.md",
+      "created_at": "2026-08-12T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260812-53766e3c",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/../memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/../memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-12T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260812-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-12T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260813-15c6a440",
+      "description": "文件错误: /root/.openclaw/plugins/session-mode/index.ts",
+      "file": "/root/.openclaw/plugins/session-mode/index.ts",
+      "created_at": "2026-08-13T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260813-ad1e891c",
+      "description": "文件错误: /root/.openclaw/plugins/session-mode-plugin/index.ts",
+      "file": "/root/.openclaw/plugins/session-mode-plugin/index.ts",
+      "created_at": "2026-08-13T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260813-e966d4aa",
+      "description": "文件错误: /root/.openclaw/plugins/session-mode-plugin/src/index.ts",
+      "file": "/root/.openclaw/plugins/session-mode-plugin/src/index.ts",
+      "created_at": "2026-08-13T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260813-88e3ff5d",
+      "description": "文件错误: /root/.openclaw/skills/session-mode-plugin/index.ts",
+      "file": "/root/.openclaw/skills/session-mode-plugin/index.ts",
+      "created_at": "2026-08-13T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260813-cb7e6675",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-12.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-12.md",
+      "created_at": "2026-08-13T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260813-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-13T06:00:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-7621edb0",
+      "description": "文件错误: ///root/.local/share/pnpm/global/5/.pnpm/@mariozechner+pi-agent-core@0.61.1_@modelcontextprotocol+sdk@1.27.1_zod@4.3.6__ws@8.20.0_zod@4.3.6/node_modules/@mariozechner/pi-agent-core/src/agent-loop.ts",
+      "file": "///root/.local/share/pnpm/global/5/.pnpm/@mariozechner+pi-agent-core@0.61.1_@modelcontextprotocol+sdk@1.27.1_zod@4.3.6__ws@8.20.0_zod@4.3.6/node_modules/@mariozechner/pi-agent-core/src/agent-loop.ts",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-19890d8d",
+      "description": "文件错误: ///root/.local/share/pnpm/global/5/.pnpm/@mariozechner+pi-agent-core@0.61.1_@modelcontextprotocol+sdk@1.27.1_zod@4.3.6__ws@8.20.0_zod@4.3.6/node_modules/@mariozechner/pi-agent-core/src/agent.ts",
+      "file": "///root/.local/share/pnpm/global/5/.pnpm/@mariozechner+pi-agent-core@0.61.1_@modelcontextprotocol+sdk@1.27.1_zod@4.3.6__ws@8.20.0_zod@4.3.6/node_modules/@mariozechner/pi-agent-core/src/agent.ts",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-c25dac1a",
+      "description": "文件错误: ///root/.local/share/pnpm/global/5/.pnpm/@mariozechner+pi-coding-agent@0.61.1_@modelcontextprotocol+sdk@1.27.1_zod@4.3.6__ws@8.20.0_zod@4.3.6/node_modules/@mariozechner/pi-coding-agent/src/core/agent-session.ts",
+      "file": "///root/.local/share/pnpm/global/5/.pnpm/@mariozechner+pi-coding-agent@0.61.1_@modelcontextprotocol+sdk@1.27.1_zod@4.3.6__ws@8.20.0_zod@4.3.6/node_modules/@mariozechner/pi-coding-agent/src/core/agent-session.ts",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-71be0b80",
+      "description": "文件错误: /root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "file": "/root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-0d59d2f6",
+      "description": "文件错误: /tmp/daily-health/2026-08-13.json",
+      "file": "/tmp/daily-health/2026-08-13.json",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-4475f421",
+      "description": "文件错误: /tmp/daily-health/2026-08-13.md",
+      "file": "/tmp/daily-health/2026-08-13.md",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-a3be8f6c",
+      "description": "文件错误: /tmp/daily-health/health_2026-08-13.json",
+      "file": "/tmp/daily-health/health_2026-08-13.json",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-54540fbf",
+      "description": "文件错误: /tmp/daily-health/health-2026-08-13.md",
+      "file": "/tmp/daily-health/health-2026-08-13.md",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-293ec83d",
+      "description": "文件错误: /tmp/daily-health/latest.json",
+      "file": "/tmp/daily-health/latest.json",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-63b6be97",
+      "description": "文件错误: /tmp/daily-health/report-2026-08-13.md",
+      "file": "/tmp/daily-health/report-2026-08-13.md",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260814-ea9b70fe",
+      "description": "文件错误: /tmp/global-memory-20260813.md",
+      "file": "/tmp/global-memory-20260813.md",
+      "created_at": "2026-08-14T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260815-9afe03e6",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/hooks/auto-recall.test.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/hooks/auto-recall.test.ts",
+      "created_at": "2026-08-15T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260815-15204e8b",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/index.ts",
+      "created_at": "2026-08-15T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260815-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-15T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260816-ac55d5a8",
+      "description": "文件错误: /root/.openclaw/memory/heartbeat-state.json",
+      "file": "/root/.openclaw/memory/heartbeat-state.json",
+      "created_at": "2026-08-16T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260816-c19bd0aa",
+      "description": "文件错误: /root/.openclaw/workspace/skills/weather/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/weather/SKILL.md",
+      "created_at": "2026-08-16T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260816-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-16T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-93498b7b",
+      "description": "文件错误: /compact+【压缩溯源】标记+compression.db后恢复重启),已说明副作用(真实压缩历史可回溯/2次重启/全局配置瞬时影响);AI再排除替代路径--勘察memory-tdai自动压缩(context-compression-hook.ts",
+      "file": "/compact+【压缩溯源】标记+compression.db后恢复重启),已说明副作用(真实压缩历史可回溯/2次重启/全局配置瞬时影响);AI再排除替代路径--勘察memory-tdai自动压缩(context-compression-hook.ts",
+      "created_at": "2026-08-17T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-dbce5395",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "created_at": "2026-08-17T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-2d98799b",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/README.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/README.md",
+      "created_at": "2026-08-17T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-e791efed",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/cli.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/cli.md",
+      "created_at": "2026-08-17T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-77d73ad7",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/SUMMARY.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/SUMMARY.md",
+      "created_at": "2026-08-17T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-63ae2016",
+      "description": "文件错误: /root/.openclaw/config.json",
+      "file": "/root/.openclaw/config.json",
+      "created_at": "2026-08-17T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-9effddfa",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/paths.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/paths.ts",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-4c91cf96",
+      "description": "文件错误: /root/.openclaw/memory/data.json",
+      "file": "/root/.openclaw/memory/data.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-815b62a7",
+      "description": "文件错误: /root/.openclaw/memory/index.json",
+      "file": "/root/.openclaw/memory/index.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-3ebfe900",
+      "description": "文件错误: /root/.openclaw/memory.json",
+      "file": "/root/.openclaw/memory.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-1f8d62fb",
+      "description": "文件错误: /root/.openclaw/memory/memories.json",
+      "file": "/root/.openclaw/memory/memories.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-6c1f6b19",
+      "description": "文件错误: /root/.openclaw/memory/persona.md",
+      "file": "/root/.openclaw/memory/persona.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-af8ea3fe",
+      "description": "文件错误: /root/.openclaw/memory/personas/persona.md",
+      "file": "/root/.openclaw/memory/personas/persona.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-dcbd8d0d",
+      "description": "文件错误: /root/.openclaw/memory/scene_blocks/index.md",
+      "file": "/root/.openclaw/memory/scene_blocks/index.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-d728b42c",
+      "description": "文件错误: /root/.openclaw/memory/scene_index.json",
+      "file": "/root/.openclaw/memory/scene_index.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-4b7fc84e",
+      "description": "文件错误: /root/.openclaw/memory/scenes/index.json",
+      "file": "/root/.openclaw/memory/scenes/index.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-c061eb31",
+      "description": "文件错误: /root/.openclaw/memory/state.json",
+      "file": "/root/.openclaw/memory/state.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-8f2ee6d8",
+      "description": "文件错误: /root/.openclaw/state/memory-tdai/.backup/persona.md",
+      "file": "/root/.openclaw/state/memory-tdai/.backup/persona.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-593282e9",
+      "description": "文件错误: /root/.openclaw/state/memory-tdai/.metadata/scene_index.json",
+      "file": "/root/.openclaw/state/memory-tdai/.metadata/scene_index.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-7039db90",
+      "description": "文件错误: /root/.openclaw/state/memory-tdai/persona.md",
+      "file": "/root/.openclaw/state/memory-tdai/persona.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-e8736a30",
+      "description": "文件错误: /root/.openclaw/state/state.json",
+      "file": "/root/.openclaw/state/state.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-97efb3dc",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.backup/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.backup/persona.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-174aeeae",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memories.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memories.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-bd1d0bd5",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.metadata/scene_index.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.metadata/scene_index.json",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260817-270e0958",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/README.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/README.md",
+      "created_at": "2026-08-17T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-b6f7ce51",
+      "description": "文件错误: /17模型选型讨论确认'非必要不动'原则(最小化对openclaw.json",
+      "file": "/17模型选型讨论确认'非必要不动'原则(最小化对openclaw.json",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-93498b7b",
+      "description": "文件错误: /compact+【压缩溯源】标记+compression.db后恢复重启),已说明副作用(真实压缩历史可回溯/2次重启/全局配置瞬时影响);AI再排除替代路径--勘察memory-tdai自动压缩(context-compression-hook.ts",
+      "file": "/compact+【压缩溯源】标记+compression.db后恢复重启),已说明副作用(真实压缩历史可回溯/2次重启/全局配置瞬时影响);AI再排除替代路径--勘察memory-tdai自动压缩(context-compression-hook.ts",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-0e1e9916",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/scene/scene-extractor.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/scene/scene-extractor.ts",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-00c71bdc",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/clean-context-runner.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/clean-context-runner.ts",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-61a2b3db",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.memory/scene_blocks/block_001.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.memory/scene_blocks/block_001.md",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260818-d0a832f7",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.md",
+      "created_at": "2026-08-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-c00ca761",
+      "description": "文件错误: /rewrittenEntries/bytesFreed)+compact()以delegateCompactionToRuntime复用原生持久压缩;砍掉第二套压缩系统(预生成缓存/summaryEndId/磁盘缓存/接力协调层);结论落盘artifacts/OPENCLAW-PREEMPTIVE-BLUEPRINT.md",
+      "file": "/rewrittenEntries/bytesFreed)+compact()以delegateCompactionToRuntime复用原生持久压缩;砍掉第二套压缩系统(预生成缓存/summaryEndId/磁盘缓存/接力协调层);结论落盘artifacts/OPENCLAW-PREEMPTIVE-BLUEPRINT.md",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-36130768",
+      "description": "文件错误: /root/.openclaw/agents/main/sessions/ae294180-9404-4581-86ab-2abb1f375980.json",
+      "file": "/root/.openclaw/agents/main/sessions/ae294180-9404-4581-86ab-2abb1f375980.json",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-0e1e9916",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/scene/scene-extractor.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/scene/scene-extractor.ts",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-00c71bdc",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/clean-context-runner.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/clean-context-runner.ts",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-494ea344",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-14.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-14.md",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-b1677483",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/config.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/config.json",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-85b8d00b",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/index.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/index.json",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-9d2d5603",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scenes.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scenes.json",
+      "created_at": "2026-08-19T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260819-8cdf77e9",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/state.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/state.json",
+      "created_at": "2026-08-19T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-38c68936",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/architecture/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/architecture/memory.md",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-e17bf004",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/guides/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/guides/memory.md",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-dbce5395",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-b0539a70",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/MEMORY.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/MEMORY.md",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-1fba6f3c",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory-system.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory-system.md",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-7d4e53a8",
+      "description": "文件错误: /root/.openclaw/memory/config.json",
+      "file": "/root/.openclaw/memory/config.json",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-815b62a7",
+      "description": "文件错误: /root/.openclaw/memory/index.json",
+      "file": "/root/.openclaw/memory/index.json",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-ec3b05b7",
+      "description": "文件错误: /root/.openclaw/memory/manifest.json",
+      "file": "/root/.openclaw/memory/manifest.json",
+      "created_at": "2026-08-20T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-59cb348f",
+      "description": "文件错误: /root/.openclaw/memory/memory-tdai-clean-workspace.json",
+      "file": "/root/.openclaw/memory/memory-tdai-clean-workspace.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-22e3f927",
+      "description": "文件错误: /root/.openclaw/memory/memory-tdai-clean-workspace/persona.md",
+      "file": "/root/.openclaw/memory/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-93d5cf05",
+      "description": "文件错误: /root/.openclaw/memory/memory-tdai-clean-workspace/scene_blocks.json",
+      "file": "/root/.openclaw/memory/memory-tdai-clean-workspace/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-5b825e96",
+      "description": "文件错误: /root/.openclaw/memory/scene_blocks/index.json",
+      "file": "/root/.openclaw/memory/scene_blocks/index.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-c061eb31",
+      "description": "文件错误: /root/.openclaw/memory/state.json",
+      "file": "/root/.openclaw/memory/state.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-b4833ab0",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/blocks/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/blocks/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-2b5683ac",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/data/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/data/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-31e982df",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/index.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/index.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-d8126984",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-ba7dbe55",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-29da9732",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/MEMORY.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/MEMORY.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-96eabecb",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-8546e4a2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.memory/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.memory/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-826fc983",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-71f8075b",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.persona/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.persona/persona.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-270e0958",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/README.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/README.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-3dba1c19",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene1.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene1.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-ebe41429",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_block_1.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_block_1.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-8a9ebe5c",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/0.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/0.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-a8fc9e41",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/1.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/1.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-14d239b8",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/index.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/index.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-87d1b98e",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/index.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/index.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-4990de45",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/manifest.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/manifest.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-baead7d7",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/overview.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/overview.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-55a52c74",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-ea1446ff",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/README.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/README.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-92686451",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/s1.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/s1.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-50a33950",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/scene_1.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/scene_1.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-78af051b",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-62532fc2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scenes/1.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scenes/1.md",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260820-f7d031b5",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/store/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/store/scene_blocks.json",
+      "created_at": "2026-08-20T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260821-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-21T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260821-a9b142b4",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-20.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-20.md",
+      "created_at": "2026-08-21T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260822-71be0b80",
+      "description": "文件错误: /root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "file": "/root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "created_at": "2026-08-22T06:00:32+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260822-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-22T06:00:32+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260822-8f6f02ed",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/src/components/workspace/ChatPanel.ts",
+      "file": "/root/.openclaw/workspace/harness-dashboard/src/components/workspace/ChatPanel.ts",
+      "created_at": "2026-08-22T06:00:32+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260822-494ea344",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-14.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-14.md",
+      "created_at": "2026-08-22T06:00:32+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260822-3e900caa",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-21.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-21.md",
+      "created_at": "2026-08-22T06:00:32+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260822-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-22T06:00:32+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260823-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-23T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260824-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-24T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260824-cea70709",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-23.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-23.md",
+      "created_at": "2026-08-24T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-b2e4c966",
+      "description": "文件错误: /7模块/钉钉健康报告成功);D插件层extensions/README.md",
+      "file": "/7模块/钉钉健康报告成功);D插件层extensions/README.md",
+      "created_at": "2026-08-25T06:00:30+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-d5d62abc",
+      "description": "文件错误: /B/C/D/E五层全部收官:README索引页+7散落md归档docs/archive/、news13+personality16+topics19统一YYYY-MM-DD.md+memory/README规范、18个.bak归拢backup/config/且openclaw.json",
+      "file": "/B/C/D/E五层全部收官:README索引页+7散落md归档docs/archive/、news13+personality16+topics19统一YYYY-MM-DD.md+memory/README规范、18个.bak归拢backup/config/且openclaw.json",
+      "created_at": "2026-08-25T06:00:30+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-7d007a90",
+      "description": "文件错误: /L1结构化存储全局、仅检索注入按sessionKey过滤;跨会话'公共大脑'=MEMORY.md+每日日志memory/YYYY-MM-DD.md",
+      "file": "/L1结构化存储全局、仅检索注入按sessionKey过滤;跨会话'公共大脑'=MEMORY.md+每日日志memory/YYYY-MM-DD.md",
+      "created_at": "2026-08-25T06:00:30+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-f701c579",
+      "description": "文件错误: /root/.clawd/memory/persona.md",
+      "file": "/root/.clawd/memory/persona.md",
+      "created_at": "2026-08-25T06:00:30+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-9df52221",
+      "description": "文件错误: /root/.config/openclaw/memory/persona.md",
+      "file": "/root/.config/openclaw/memory/persona.md",
+      "created_at": "2026-08-25T06:00:30+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-09ea659c",
+      "description": "文件错误: /root/.local/share/openclaw/memory/persona.md",
+      "file": "/root/.local/share/openclaw/memory/persona.md",
+      "created_at": "2026-08-25T06:00:30+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-8cef9ac0",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/concepts/state.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/concepts/state.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-fb0f5742",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/gateway/state.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/gateway/state.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-e17bf004",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/guides/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/guides/memory.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-dbce5395",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-dbce5395",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/memory.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-999d8158",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/plugins/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/plugins/memory.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-2d98799b",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/README.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/README.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-634530a4",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/plugins/memory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/plugins/memory.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-b564e3b8",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/state-directory.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/state-directory.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-542ed717",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/state.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/reference/state.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-77d73ad7",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/SUMMARY.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/SUMMARY.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-39e033c9",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/toc.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/toc.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-39e033c9",
+      "description": "文件错误: /root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/toc.md",
+      "file": "/root/.local/share/pnpm/global/5/.pnpm/openclaw@2026.3.24_@napi-rs+canvas@0.1.97/node_modules/openclaw/docs/toc.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-6c1f6b19",
+      "description": "文件错误: /root/.openclaw/memory/persona.md",
+      "file": "/root/.openclaw/memory/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-655bf402",
+      "description": "文件错误: /root/.openclaw/state/memory-tdai/.metadata/recall_checkpoint.json",
+      "file": "/root/.openclaw/state/memory-tdai/.metadata/recall_checkpoint.json",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-593282e9",
+      "description": "文件错误: /root/.openclaw/state/memory-tdai/.metadata/scene_index.json",
+      "file": "/root/.openclaw/state/memory-tdai/.metadata/scene_index.json",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-7039db90",
+      "description": "文件错误: /root/.openclaw/state/memory-tdai/persona.md",
+      "file": "/root/.openclaw/state/memory-tdai/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-5f9ad109",
+      "description": "文件错误: /root/.openclaw/workspace/persona.md",
+      "file": "/root/.openclaw/workspace/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-5f9ad109",
+      "description": "文件错误: /root/.openclaw/workspace/persona.md",
+      "file": "/root/.openclaw/workspace/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-6e70e667",
+      "description": "文件错误: /root/.openclaw/workspace/.restart-reason.json",
+      "file": "/root/.openclaw/workspace/.restart-reason.json",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-c89ff151",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/block.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/block.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-2ba05d02",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/2026-08-24.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/2026-08-24.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-29da9732",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/MEMORY.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/MEMORY.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-8fc797ed",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.memory/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.memory/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-96eabecb",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-8546e4a2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/.memory/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/.memory/scene_blocks.json",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-7c0ebf6f",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.json",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks.json",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-55a52c74",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/persona.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-722c9052",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/scene_0001.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/scene_blocks/scene_0001.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-0c7ebe90",
+      "description": "文件错误: /归档是否完成须验证上游(引用方路径已更新/可正常调用/行为一致)→本体(可读/可执行/可回溯/入口可达)→下游(产出物实际生效/依赖资源存在且路径正确)整条链路有效,任何一环断即未完成,已写入AGENTS.md+NAVIGATION.md维护纪律成为长期纪律。8/24全局导航docs/NAVIGATION.md",
+      "file": "/归档是否完成须验证上游(引用方路径已更新/可正常调用/行为一致)→本体(可读/可执行/可回溯/入口可达)→下游(产出物实际生效/依赖资源存在且路径正确)整条链路有效,任何一环断即未完成,已写入AGENTS.md+NAVIGATION.md维护纪律成为长期纪律。8/24全局导航docs/NAVIGATION.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-65283b06",
+      "description": "文件错误: /能力/项目/归档/仓库拓扑5维定位,任何资源≤2步可找到,AGENTS.md",
+      "file": "/能力/项目/归档/仓库拓扑5维定位,任何资源≤2步可找到,AGENTS.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260825-65283b06",
+      "description": "文件错误: /能力/项目/归档/仓库拓扑5维定位,任何资源≤2步可找到,AGENTS.md",
+      "file": "/能力/项目/归档/仓库拓扑5维定位,任何资源≤2步可找到,AGENTS.md",
+      "created_at": "2026-08-25T06:00:31+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260826-06772679",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/memory-tdai/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/memory-tdai/persona.md",
+      "created_at": "2026-08-26T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260826-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-26T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260827-f26335f0",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-08-26.md",
+      "file": "/root/.openclaw/workspace/memory/2026-08-26.md",
+      "created_at": "2026-08-27T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260827-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-27T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260828-c86dc79f",
+      "description": "文件错误: /26报3次),定性纯日志噪音无功能数据影响但健康检查仍报P1,推荐A2根治(插件层改clean-context-runner.ts",
+      "file": "/26报3次),定性纯日志噪音无功能数据影响但健康检查仍报P1,推荐A2根治(插件层改clean-context-runner.ts",
+      "created_at": "2026-08-28T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260828-b3c5b9ef",
+      "description": "文件错误: /27模型可用性管理新议题:429限流事件根因闭环修正(429由外部arkcode请求突发触发系统保护限流发出,非高频并发调用,系统侧3个放大因素=无fallback/LLM重试无退避空转20分钟/插件重复注册,致agent长时间卡住无回复),AI提出三层修复方案P0/P1/P2评估收官:①P0配置fallback备用模型(openclaw.json的model配置为{primary:'arkcode/deepseek-v4-flash',fallbacks:['arkcode/kimi-k2.7-code']},经评估确认OpenClaw原生支持、纯配置零代码不改核心可回退、429自动切kimi从根消除重试循环,需改openclaw.json",
+      "file": "/27模型可用性管理新议题:429限流事件根因闭环修正(429由外部arkcode请求突发触发系统保护限流发出,非高频并发调用,系统侧3个放大因素=无fallback/LLM重试无退避空转20分钟/插件重复注册,致agent长时间卡住无回复),AI提出三层修复方案P0/P1/P2评估收官:①P0配置fallback备用模型(openclaw.json的model配置为{primary:'arkcode/deepseek-v4-flash',fallbacks:['arkcode/kimi-k2.7-code']},经评估确认OpenClaw原生支持、纯配置零代码不改核心可回退、429自动切kimi从根消除重试循环,需改openclaw.json",
+      "created_at": "2026-08-28T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260828-584240f2",
+      "description": "文件错误: /tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "file": "/tmp/openclaw/memory-tdai-clean-workspace/persona.md",
+      "created_at": "2026-08-28T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260828-de277157",
+      "description": "文件错误: /上限经评估不可行(openclaw.json",
+      "file": "/上限经评估不可行(openclaw.json",
+      "created_at": "2026-08-28T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260828-6fcb4a88",
+      "description": "文件错误: /未配置错误/未丢数据;AI提出将models表已有arkcode/kimi-k2.7-code配置为fallback备用模型待思超确认。8/27两个P1待办根因查实+处理方案呈报--问题A(persona.md悬空引用ISSUE-584240f2)实证根因=clean-context-runner.ts:244-250把/tmp/openclaw/memory-tdai-clean-workspace(8/19后实测空目录)作AI临时工作区致习惯性读persona.md",
+      "file": "/未配置错误/未丢数据;AI提出将models表已有arkcode/kimi-k2.7-code配置为fallback备用模型待思超确认。8/27两个P1待办根因查实+处理方案呈报--问题A(persona.md悬空引用ISSUE-584240f2)实证根因=clean-context-runner.ts:244-250把/tmp/openclaw/memory-tdai-clean-workspace(8/19后实测空目录)作AI临时工作区致习惯性读persona.md",
+      "created_at": "2026-08-28T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260829-976e53a4",
+      "description": "文件错误: /12+esbuild通过,仅改mmr.ts/auto-recall.ts,备份.bak-mmr-qa-20260828_175659+index.ts",
+      "file": "/12+esbuild通过,仅改mmr.ts/auto-recall.ts,备份.bak-mmr-qa-20260828_175659+index.ts",
+      "created_at": "2026-08-29T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260829-9635fdd9",
+      "description": "文件错误: /28方案D并行双路落地Optimizer真实链路实现并验证通过(备份index.ts",
+      "file": "/28方案D并行双路落地Optimizer真实链路实现并验证通过(备份index.ts",
+      "created_at": "2026-08-29T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260831-3c5e6149",
+      "description": "文件错误: /18首次误写至/root/.openclaw/漏/workspace被拦属AI操作失误非bug+8/27二次误写至/root/.restart-reason.json",
+      "file": "/18首次误写至/root/.openclaw/漏/workspace被拦属AI操作失误非bug+8/27二次误写至/root/.restart-reason.json",
+      "created_at": "2026-08-31T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260901-dde6499f",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/prompts/l1-dedup.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/prompts/l1-dedup.ts",
+      "created_at": "2026-09-01T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260901-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-09-01T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260902-9e80483c",
+      "description": "文件错误: /2026-09-01.md",
+      "file": "/2026-09-01.md",
+      "created_at": "2026-09-02T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-312bb27f",
+      "description": "文件错误: /2plan模式工作流v1.3回归bug确诊+修复拍板闭环--思超'刚刚plan模式对话工作流有问题吗'实锤parseUserFeedback的CANCEL_KEYWORDS采用includes子串匹配,单字母'n'(本意no缩写)误匹配'plan'(含n)致状态机判cancelled意外切至qa模式(mode=qa,planState=rejected),CONFIRM_KEYWORDS单字母'y'同理隐患;AI提交三修复方向待拍板后思超拍板修复:从session-mode-plugin(/root/.openclaw/extensions/session-mode-plugin/index.ts)的CANCEL_KEYWORDS移除'cancel/no/n'三个英文关键词仅保留中文取消词'取消/不行/放弃/abort'避免消息含n(如'plan')被误判;AI已切回plan模式(planState=planning)并提交执行计划(备份index.ts.bak→改码→grep验证→git留痕,改完需重启gateway生效、重启单独请示)待思超回复「确认」后执行。9/2plan模式状态机死锁诊断闭环--确认当前plan工作流为session-mode-plugin(非遗留agent-dev-harness),4hook注册正常但状态机自8/14死锁冻结(111个mode_state.json",
+      "file": "/2plan模式工作流v1.3回归bug确诊+修复拍板闭环--思超'刚刚plan模式对话工作流有问题吗'实锤parseUserFeedback的CANCEL_KEYWORDS采用includes子串匹配,单字母'n'(本意no缩写)误匹配'plan'(含n)致状态机判cancelled意外切至qa模式(mode=qa,planState=rejected),CONFIRM_KEYWORDS单字母'y'同理隐患;AI提交三修复方向待拍板后思超拍板修复:从session-mode-plugin(/root/.openclaw/extensions/session-mode-plugin/index.ts)的CANCEL_KEYWORDS移除'cancel/no/n'三个英文关键词仅保留中文取消词'取消/不行/放弃/abort'避免消息含n(如'plan')被误判;AI已切回plan模式(planState=planning)并提交执行计划(备份index.ts.bak→改码→grep验证→git留痕,改完需重启gateway生效、重启单独请示)待思超回复「确认」后执行。9/2plan模式状态机死锁诊断闭环--确认当前plan工作流为session-mode-plugin(非遗留agent-dev-harness),4hook注册正常但状态机自8/14死锁冻结(111个mode_state.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-8f1ea795",
+      "description": "文件错误: /3工作台+专家团方案落盘+D1-D7决策点重组:思超「确认执行」后AI落盘两份设计文档(/root/workbench/docs/工作台-专家团-隔离设计总览.md",
+      "file": "/3工作台+专家团方案落盘+D1-D7决策点重组:思超「确认执行」后AI落盘两份设计文档(/root/workbench/docs/工作台-专家团-隔离设计总览.md",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-1a0b4bc2",
+      "description": "文件错误: /root/.openclaw/agents/main/agent/auth-profiles.json",
+      "file": "/root/.openclaw/agents/main/agent/auth-profiles.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-c5eee622",
+      "description": "文件错误: /root/.openclaw/extensions/session-mode-plugin/index.ts",
+      "file": "/root/.openclaw/extensions/session-mode-plugin/index.ts",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-4373dbbd",
+      "description": "文件错误: /root/.openclaw/extensions/session-mode-plugin/mode_state.json",
+      "file": "/root/.openclaw/extensions/session-mode-plugin/mode_state.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-f71a5b7d",
+      "description": "文件错误: /root/.openclaw/memory/2026-09-03.md",
+      "file": "/root/.openclaw/memory/2026-09-03.md",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-1bab6f57",
+      "description": "文件错误: /root/.openclaw/.openclaw/agents/main/agent/auth-profiles.json",
+      "file": "/root/.openclaw/.openclaw/agents/main/agent/auth-profiles.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-cfca82ee",
+      "description": "文件错误: /root/.openclaw/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/.openclaw/openclaw.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-0c74dfee",
+      "description": "文件错误: /root/.openclaw/sessions/ddingtalk/direct/132028256339857868/mode_state.json",
+      "file": "/root/.openclaw/sessions/ddingtalk/direct/132028256339857868/mode_state.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260904-1c6798b5",
+      "description": "文件错误: /root/.openclaw/sessions/ddingtalk:direct:132028256339857868/mode_state.json",
+      "file": "/root/.openclaw/sessions/ddingtalk:direct:132028256339857868/mode_state.json",
+      "created_at": "2026-09-04T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260905-4b2ce3d2",
+      "description": "文件错误: /4工作台专家团D1-D5重启待拍板确认(承接9/3落盘):思超请求重启D1-D5待确定项确认,AI梳理待拍板清单(D1记忆隔离选型-A采集/B读取/C存储,AI倾向B读取隔离起步+C存储隔离兜底且须先清268条空sessionKey旧记录;D2隔离的度是否保留记忆共享层;D3团的粒度-AI倾向空间=容器任务=临时组队;D4三种模式Leader决策规则;D5消息级协作协议-AI倾向status.md",
+      "file": "/4工作台专家团D1-D5重启待拍板确认(承接9/3落盘):思超请求重启D1-D5待确定项确认,AI梳理待拍板清单(D1记忆隔离选型-A采集/B读取/C存储,AI倾向B读取隔离起步+C存储隔离兜底且须先清268条空sessionKey旧记录;D2隔离的度是否保留记忆共享层;D3团的粒度-AI倾向空间=容器任务=临时组队;D4三种模式Leader决策规则;D5消息级协作协议-AI倾向status.md",
+      "created_at": "2026-09-05T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260905-1a0b4bc2",
+      "description": "文件错误: /root/.openclaw/agents/main/agent/auth-profiles.json",
+      "file": "/root/.openclaw/agents/main/agent/auth-profiles.json",
+      "created_at": "2026-09-05T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260905-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-09-05T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260905-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-09-05T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260905-33905e8a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-04.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-04.md",
+      "created_at": "2026-09-05T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260905-be418ea8",
+      "description": "文件错误: /空输出/过短中间态→钉钉告警+从思考提取补发杜绝静默成功,4用例自测全过,注册plugins.allow白名单,备份openclaw.json.bak-20260904-0926);唯一剩余=重启gateway使插件+jobs.json",
+      "file": "/空输出/过短中间态→钉钉告警+从思考提取补发杜绝静默成功,4用例自测全过,注册plugins.allow白名单,备份openclaw.json.bak-20260904-0926);唯一剩余=重启gateway使插件+jobs.json",
+      "created_at": "2026-09-05T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260906-1b511485",
+      "description": "文件错误: /root/.openclaw/logs/health-check-report-2026-09-05.json",
+      "file": "/root/.openclaw/logs/health-check-report-2026-09-05.json",
+      "created_at": "2026-09-06T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260906-fbd07fe5",
+      "description": "文件错误: /root/.openclaw/memory-tdai/health/latest-report.json",
+      "file": "/root/.openclaw/memory-tdai/health/latest-report.json",
+      "created_at": "2026-09-06T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260906-a3b05de1",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-05.md",
+      "created_at": "2026-09-06T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260906-e31f3c40",
+      "description": "文件错误: /tmp/openclaw/health-check/latest-report.json",
+      "file": "/tmp/openclaw/health-check/latest-report.json",
+      "created_at": "2026-09-06T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260907-db4da512",
+      "description": "文件错误: /root/.openclaw/cron/guard-audit/2026-09-05.json",
+      "file": "/root/.openclaw/cron/guard-audit/2026-09-05.json",
+      "created_at": "2026-09-07T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260907-771ef86f",
+      "description": "文件错误: /root/.openclaw/cron/guard-audit/2026-09-06.json",
+      "file": "/root/.openclaw/cron/guard-audit/2026-09-06.json",
+      "created_at": "2026-09-07T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260907-eb3f7a21",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-06.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-06.md",
+      "created_at": "2026-09-07T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260907-de5b9ccb",
+      "description": "文件错误: /root/.openclaw/workspace/plugins/cron-guard-plugin/index.ts",
+      "file": "/root/.openclaw/workspace/plugins/cron-guard-plugin/index.ts",
+      "created_at": "2026-09-07T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-63ae2016",
+      "description": "文件错误: /root/.openclaw/config.json",
+      "file": "/root/.openclaw/config.json",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-3ebb0219",
+      "description": "文件错误: /root/.openclaw/memory/2026-09-07.md",
+      "file": "/root/.openclaw/memory/2026-09-07.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-39f7347d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-07.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-07.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-e6bf2310",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/workspace/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/workspace/ChatPanel.ts",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-07edc9da",
+      "description": "文件错误: /root/workbench/logs/orchestration/run-2026-09-07T06-39-09-450Z-5b2f33.json",
+      "file": "/root/workbench/logs/orchestration/run-2026-09-07T06-39-09-450Z-5b2f33.json",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-2274ad4e",
+      "description": "文件错误: /root/workbench/spaces/e2e/README.md",
+      "file": "/root/workbench/spaces/e2e/README.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-416dc416",
+      "description": "文件错误: /root/workbench/spaces/e2e/space.json",
+      "file": "/root/workbench/spaces/e2e/space.json",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-4da85b5e",
+      "description": "文件错误: /root/workbench/spaces/e2e/tasks/TASK-20260907-RT3W/artifacts/test-case-designer.md",
+      "file": "/root/workbench/spaces/e2e/tasks/TASK-20260907-RT3W/artifacts/test-case-designer.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-e3a0fc56",
+      "description": "文件错误: /root/workbench/spaces/e2e/tasks/TASK-E2E-001/status.md",
+      "file": "/root/workbench/spaces/e2e/tasks/TASK-E2E-001/status.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-e82c1388",
+      "description": "文件错误: /root/workbench/spaces/e2e/tasks/TASK-E2E-001/交付.md",
+      "file": "/root/workbench/spaces/e2e/tasks/TASK-E2E-001/交付.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-279d63ca",
+      "description": "文件错误: /root/workbench/spaces/e2e/tasks/TASK-E2E-004/status.md",
+      "file": "/root/workbench/spaces/e2e/tasks/TASK-E2E-004/status.md",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260908-bb6449ed",
+      "description": "文件错误: /root/workbench/spaces/e2e/team.json",
+      "file": "/root/workbench/spaces/e2e/team.json",
+      "created_at": "2026-09-08T06:00:25+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-1a0b4bc2",
+      "description": "文件错误: /root/.openclaw/agents/main/agent/auth-profiles.json",
+      "file": "/root/.openclaw/agents/main/agent/auth-profiles.json",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-6ab8d157",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/package.json",
+      "file": "/root/.openclaw/workspace/harness-dashboard/package.json",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-7e637098",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/README.md",
+      "file": "/root/.openclaw/workspace/harness-dashboard/README.md",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-66eada51",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-08.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-08.md",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-790ba391",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "created_at": "2026-09-09T06:00:27+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-5c3a448a",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/ui/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/ui/ChatPanel.ts",
+      "created_at": "2026-09-09T06:00:28+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260909-0d8d4095",
+      "description": "文件错误: /root/workbench/memory/2026-09-08.md",
+      "file": "/root/workbench/memory/2026-09-08.md",
+      "created_at": "2026-09-09T06:00:28+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260910-eb1eb3ea",
+      "description": "文件错误: /root/memory/2026-09-09.md",
+      "file": "/root/memory/2026-09-09.md",
+      "created_at": "2026-09-10T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260910-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-09-10T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260910-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-09-10T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260913-d2528d86",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-12.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-12.md",
+      "created_at": "2026-09-13T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260914-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-09-14T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260914-62a375be",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-13.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-13.md",
+      "created_at": "2026-09-14T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-438506f5",
+      "description": "文件错误: /root/.openclaw/agents/main/AGENTS.md",
+      "file": "/root/.openclaw/agents/main/AGENTS.md",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-9dec3fa0",
+      "description": "文件错误: /root/.openclaw/agents/main/sessions/8fe48188-e3d3-4de1-baa8-b7dc5a8a178c.json",
+      "file": "/root/.openclaw/agents/main/sessions/8fe48188-e3d3-4de1-baa8-b7dc5a8a178c.json",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-0f802c5a",
+      "description": "文件错误: /root/.openclaw/AGENTS.md",
+      "file": "/root/.openclaw/AGENTS.md",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-d6606754",
+      "description": "文件错误: /root/.openclaw/cron/guard-audit/2026-09-13.json",
+      "file": "/root/.openclaw/cron/guard-audit/2026-09-13.json",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-53381337",
+      "description": "文件错误: /root/.openclaw/cron/guard-audit/2026-09-14.json",
+      "file": "/root/.openclaw/cron/guard-audit/2026-09-14.json",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-c5eee622",
+      "description": "文件错误: /root/.openclaw/extensions/session-mode-plugin/index.ts",
+      "file": "/root/.openclaw/extensions/session-mode-plugin/index.ts",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-4373dbbd",
+      "description": "文件错误: /root/.openclaw/extensions/session-mode-plugin/mode_state.json",
+      "file": "/root/.openclaw/extensions/session-mode-plugin/mode_state.json",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-1c6798b5",
+      "description": "文件错误: /root/.openclaw/sessions/ddingtalk:direct:132028256339857868/mode_state.json",
+      "file": "/root/.openclaw/sessions/ddingtalk:direct:132028256339857868/mode_state.json",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-62a375be",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-13.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-13.md",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260915-a8c68eca",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-14.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-14.md",
+      "created_at": "2026-09-15T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260916-ea054a6b",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-15.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-15.md",
+      "created_at": "2026-09-16T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-19c599be",
+      "description": "文件错误: /.openclaw/openclaw.json",
+      "file": "/.openclaw/openclaw.json",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-1a0b4bc2",
+      "description": "文件错误: /root/.openclaw/agents/main/agent/auth-profiles.json",
+      "file": "/root/.openclaw/agents/main/agent/auth-profiles.json",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-9174cfa1",
+      "description": "文件错误: /root/.openclaw/agents/main.json",
+      "file": "/root/.openclaw/agents/main.json",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260917-929612c8",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-16.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-16.md",
+      "created_at": "2026-09-17T06:07:01+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260918-993dd2fd",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/src/server/api.ts",
+      "file": "/root/.openclaw/workspace/harness-dashboard/src/server/api.ts",
+      "created_at": "2026-09-18T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260918-88520c82",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/workspaces.json",
+      "file": "/root/.openclaw/workspace/harness-dashboard/workspaces.json",
+      "created_at": "2026-09-18T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260920-495c03f7",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-19.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-19.md",
+      "created_at": "2026-09-20T06:00:11+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260922-9cdc3d8d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-21.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-21.md",
+      "created_at": "2026-09-22T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260923-c73058f8",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-22.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-22.md",
+      "created_at": "2026-09-23T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260926-e2df5524",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-25.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-25.md",
+      "created_at": "2026-09-26T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260927-8a3b3485",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-26.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-26.md",
+      "created_at": "2026-09-27T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260928-41a13f14",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-27.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-27.md",
+      "created_at": "2026-09-28T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260929-91d3189d",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-09-28.md",
+      "file": "/root/.openclaw/workspace/memory/2026-09-28.md",
+      "created_at": "2026-09-29T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-19c599be",
+      "description": "文件错误: /.openclaw/openclaw.json",
+      "file": "/.openclaw/openclaw.json",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-126ca572",
+      "description": "文件错误: /root/.openclaw/extensions/arkcode-media-understanding/README.md",
+      "file": "/root/.openclaw/extensions/arkcode-media-understanding/README.md",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-bfd89079",
+      "description": "文件错误: /root/.openclaw/skills/testcase-generator/references/analysis_template.md",
+      "file": "/root/.openclaw/skills/testcase-generator/references/analysis_template.md",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-28abc09a",
+      "description": "文件错误: /root/.openclaw/skills/testcase-generator/references/excel_format.md",
+      "file": "/root/.openclaw/skills/testcase-generator/references/excel_format.md",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-6ab8d157",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/package.json",
+      "file": "/root/.openclaw/workspace/harness-dashboard/package.json",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-38123054",
+      "description": "文件错误: /root/.openclaw/workspace/SKILLS.md",
+      "file": "/root/.openclaw/workspace/SKILLS.md",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20260930-023d4e16",
+      "description": "文件错误: /root/projects/harness-dashboard/src/hooks/useChatStore.ts",
+      "file": "/root/projects/harness-dashboard/src/hooks/useChatStore.ts",
+      "created_at": "2026-09-30T06:10:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261002-cbbdf603",
+      "description": "文件错误: /root/.openclaw/openclaw.json",
+      "file": "/root/.openclaw/openclaw.json",
+      "created_at": "2026-10-02T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261005-929e6ace",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-04.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-04.md",
+      "created_at": "2026-10-05T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261006-a71b3561",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-05.md",
+      "created_at": "2026-10-06T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261008-a83bfabf",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-07.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-07.md",
+      "created_at": "2026-10-08T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-9b88fb35",
+      "description": "文件错误: /14确认Dashboard会话默认QA模式(useChat.ts",
+      "file": "/14确认Dashboard会话默认QA模式(useChat.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-3ad21e21",
+      "description": "文件错误: /29迁移workspaces.json将test-A的sessionKey改为agent:main:workbench:test-A但gateway的sessions.json",
+      "file": "/29迁移workspaces.json将test-A的sessionKey改为agent:main:workbench:test-A但gateway的sessions.json",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-2d97e638",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai-optimizer/vector-store.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai-optimizer/vector-store.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-5a4ea83b",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/vector-store.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/vector-store.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-ad1e891c",
+      "description": "文件错误: /root/.openclaw/plugins/session-mode-plugin/index.ts",
+      "file": "/root/.openclaw/plugins/session-mode-plugin/index.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-1017c82c",
+      "description": "文件错误: /root/.openclaw/plugins/session-mode-plugin/package.json",
+      "file": "/root/.openclaw/plugins/session-mode-plugin/package.json",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-e966d4aa",
+      "description": "文件错误: /root/.openclaw/plugins/session-mode-plugin/src/index.ts",
+      "file": "/root/.openclaw/plugins/session-mode-plugin/src/index.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-95cb99fd",
+      "description": "文件错误: /root/.openclaw/sessions/agent:main:dashboard/state.json",
+      "file": "/root/.openclaw/sessions/agent:main:dashboard/state.json",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-7147b9ca",
+      "description": "文件错误: /root/.openclaw/sessions/agent:main:钉钉/mode_state.json",
+      "file": "/root/.openclaw/sessions/agent:main:钉钉/mode_state.json",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-bf341c0a",
+      "description": "文件错误: /root/.openclaw/sessions/mode_state.json",
+      "file": "/root/.openclaw/sessions/mode_state.json",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-7e637098",
+      "description": "文件错误: /root/.openclaw/workspace/harness-dashboard/README.md",
+      "file": "/root/.openclaw/workspace/harness-dashboard/README.md",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-d96cf483",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-08.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-08.md",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-b7a1a50a",
+      "description": "文件错误: /root/projects/harness-dashboard/src/chatStore.ts",
+      "file": "/root/projects/harness-dashboard/src/chatStore.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-0fc65467",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/InputBar.ts",
+      "file": "/root/projects/harness-dashboard/src/components/InputBar.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-a2f1d9cb",
+      "description": "文件错误: /root/projects/harness-dashboard/src/store/chatStore.ts",
+      "file": "/root/projects/harness-dashboard/src/store/chatStore.ts",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261009-cbae8f96",
+      "description": "文件错误: /切default只改前端state不通知后端状态脱节/dashboard与ddingtalk独立sessionKey各自mode_state.json",
+      "file": "/切default只改前端state不通知后端状态脱节/dashboard与ddingtalk独立sessionKey各自mode_state.json",
+      "created_at": "2026-10-09T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261011-aced5f96",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-10.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-10.md",
+      "created_at": "2026-10-11T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261013-3a872eba",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-12.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-12.md",
+      "created_at": "2026-10-13T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261014-a8d9c54b",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-13.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-13.md",
+      "created_at": "2026-10-14T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261016-da2a41c9",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-15.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-15.md",
+      "created_at": "2026-10-16T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-ac33aa66",
+      "description": "文件错误: /app/openclaw/package.json",
+      "file": "/app/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-4e27e7ae",
+      "description": "文件错误: /home/openclaw/package.json",
+      "file": "/home/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-f268a6bb",
+      "description": "文件错误: /opt/openclaw/package.json",
+      "file": "/opt/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-2f940c26",
+      "description": "文件错误: /root/.agents/skills/testcase-design/SKILL.md",
+      "file": "/root/.agents/skills/testcase-design/SKILL.md",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-380414b7",
+      "description": "文件错误: /root/.claw/skills/testcase-generator/SKILL.md",
+      "file": "/root/.claw/skills/testcase-generator/SKILL.md",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-2956f7f7",
+      "description": "文件错误: /root/.openclaw/dist/package.json",
+      "file": "/root/.openclaw/dist/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-76097d13",
+      "description": "文件错误: /root/openclaw-master/package.json",
+      "file": "/root/openclaw-master/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-fed69a6f",
+      "description": "文件错误: /root/.openclaw/package.json",
+      "file": "/root/.openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-1c73c781",
+      "description": "文件错误: /root/openclaw/package.json",
+      "file": "/root/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-a39e4be7",
+      "description": "文件错误: /root/.openclaw/skills/testcase-generator/SKILL.md",
+      "file": "/root/.openclaw/skills/testcase-generator/SKILL.md",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-2dd96a3f",
+      "description": "文件错误: /root/.openclaw/workspace/skills/testcase-design/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/testcase-design/SKILL.md",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-be9cdc93",
+      "description": "文件错误: /root/.openclaw/workspace/skills/testcase-generator/SKILL.md",
+      "file": "/root/.openclaw/workspace/skills/testcase-generator/SKILL.md",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-b697bbb8",
+      "description": "文件错误: /srv/openclaw/package.json",
+      "file": "/srv/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-22d6c47b",
+      "description": "文件错误: /usr/lib/node_modules/openclaw/package.json",
+      "file": "/usr/lib/node_modules/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-84a7bfe5",
+      "description": "文件错误: /usr/local/lib/node_modules/openclaw/package.json",
+      "file": "/usr/local/lib/node_modules/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261017-584e3417",
+      "description": "文件错误: /workspace/openclaw/package.json",
+      "file": "/workspace/openclaw/package.json",
+      "created_at": "2026-10-17T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261018-8929505c",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-17.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-17.md",
+      "created_at": "2026-10-18T06:00:12+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261019-1b32b0bc",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-18.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-18.md",
+      "created_at": "2026-10-19T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261020-71be0b80",
+      "description": "文件错误: /root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "file": "/root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "created_at": "2026-10-20T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261020-ba4ad5fc",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-19.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-19.md",
+      "created_at": "2026-10-20T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261021-b1f1e115",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-20.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-20.md",
+      "created_at": "2026-10-21T06:00:53+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261021-6e70e667",
+      "description": "文件错误: /root/.openclaw/workspace/.restart-reason.json",
+      "file": "/root/.openclaw/workspace/.restart-reason.json",
+      "created_at": "2026-10-21T06:00:53+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261022-e28518e0",
+      "description": "文件错误: /root/projects/../memory/2026-10-21.md",
+      "file": "/root/projects/../memory/2026-10-21.md",
+      "created_at": "2026-10-22T06:01:10+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261023-355d66d7",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-22.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-22.md",
+      "created_at": "2026-10-23T06:01:00+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261026-00887aaa",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-25.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-25.md",
+      "created_at": "2026-10-26T06:00:44+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261027-d4c3cee8",
+      "description": "文件错误: /root/harness-dashboard/package.json",
+      "file": "/root/harness-dashboard/package.json",
+      "created_at": "2026-10-27T06:00:44+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261027-9769a526",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-26.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-26.md",
+      "created_at": "2026-10-27T06:00:44+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261027-b8c00adc",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/chat/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/chat/ChatPanel.ts",
+      "created_at": "2026-10-27T06:00:44+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261027-790ba391",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "created_at": "2026-10-27T06:00:44+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261027-a2f1d9cb",
+      "description": "文件错误: /root/projects/harness-dashboard/src/store/chatStore.ts",
+      "file": "/root/projects/harness-dashboard/src/store/chatStore.ts",
+      "created_at": "2026-10-27T06:00:44+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-af9a3851",
+      "description": "文件错误: /186866并存)且占34秒回复的26%;AI备好待授权计划(备份openclaw.json",
+      "file": "/186866并存)且占34秒回复的26%;AI备好待授权计划(备份openclaw.json",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-ac089afb",
+      "description": "文件错误: /27增量:REA在openclaw.json",
+      "file": "/27增量:REA在openclaw.json",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-567cdac3",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/index.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/index.ts",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-0e1e9916",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/scene/scene-extractor.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/scene/scene-extractor.ts",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-00c71bdc",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/clean-context-runner.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/clean-context-runner.ts",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-9e810045",
+      "description": "文件错误: /root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "file": "/root/.openclaw/extensions/memory-tdai/src/utils/pipeline-manager.ts",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261028-a87c667d",
+      "description": "文件错误: /root/.openclaw/memory-tdai/conversations/2026-10-25.json",
+      "file": "/root/.openclaw/memory-tdai/conversations/2026-10-25.json",
+      "created_at": "2026-10-28T06:00:26+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261029-8777865f",
+      "description": "文件错误: /29空间体系三层断裂确诊:test11111属旧workspace空间(sessionKey前缀agent:main:workspace:ws_1787298387587_rx21ng)而专家团编排只服务agent:main:workbench:*,server.mjs对非workbench前缀回落'default',故任务实建在e2e空间;思超拍板方案B把4个旧空间全迁为workbench空间(五步+旧历史零删除),VS6Y探针已证中文空间名后端兼容(目录+team.json+任务目录/status.md",
+      "file": "/29空间体系三层断裂确诊:test11111属旧workspace空间(sessionKey前缀agent:main:workspace:ws_1787298387587_rx21ng)而专家团编排只服务agent:main:workbench:*,server.mjs对非workbench前缀回落'default',故任务实建在e2e空间;思超拍板方案B把4个旧空间全迁为workbench空间(五步+旧历史零删除),VS6Y探针已证中文空间名后端兼容(目录+team.json+任务目录/status.md",
+      "created_at": "2026-10-29T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261029-72674e83",
+      "description": "文件错误: /root/.openclaw/skills/dashboard/SKILL.md",
+      "file": "/root/.openclaw/skills/dashboard/SKILL.md",
+      "created_at": "2026-10-29T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261029-705abda4",
+      "description": "文件错误: /root/.openclaw/skills/ui-ux-pro-max/SKILL.md",
+      "file": "/root/.openclaw/skills/ui-ux-pro-max/SKILL.md",
+      "created_at": "2026-10-29T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261029-30637f57",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-28.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-28.md",
+      "created_at": "2026-10-29T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261029-b8c00adc",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/chat/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/chat/ChatPanel.ts",
+      "created_at": "2026-10-29T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261029-790ba391",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "created_at": "2026-10-29T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261030-0f6e4b6c",
+      "description": "文件错误: /root/.dsh/auth.json",
+      "file": "/root/.dsh/auth.json",
+      "created_at": "2026-10-30T06:00:42+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261030-cf5a093b",
+      "description": "文件错误: /root/.dsh/config.json",
+      "file": "/root/.dsh/config.json",
+      "created_at": "2026-10-30T06:00:42+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261030-f33d1f0b",
+      "description": "文件错误: /root/.dsh/dsh-pet/config.json",
+      "file": "/root/.dsh/dsh-pet/config.json",
+      "created_at": "2026-10-30T06:00:42+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261030-885ad2ff",
+      "description": "文件错误: /root/.dsh/profiles/web/config.json",
+      "file": "/root/.dsh/profiles/web/config.json",
+      "created_at": "2026-10-30T06:00:42+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261030-52abdb1b",
+      "description": "文件错误: /root/.dsh/settings.json",
+      "file": "/root/.dsh/settings.json",
+      "created_at": "2026-10-30T06:00:42+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261030-a98d254a",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-10-29.md",
+      "file": "/root/.openclaw/workspace/memory/2026-10-29.md",
+      "created_at": "2026-10-30T06:00:42+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261031-bb500e32",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/WorkbuddySidebar.ts",
+      "file": "/root/projects/harness-dashboard/src/components/WorkbuddySidebar.ts",
+      "created_at": "2026-10-31T06:00:43+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261104-f8367a3c",
+      "description": "文件错误: /root/.dsh/whale-soul/memory/BOOTSTRAP.md",
+      "file": "/root/.dsh/whale-soul/memory/BOOTSTRAP.md",
+      "created_at": "2026-11-04T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261104-e18e70c9",
+      "description": "文件错误: /root/.dsh/whale-soul/memory/owner/SOUL.md",
+      "file": "/root/.dsh/whale-soul/memory/owner/SOUL.md",
+      "created_at": "2026-11-04T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261104-9235c467",
+      "description": "文件错误: /root/.dsh/whale-soul/memory/SOUL.md",
+      "file": "/root/.dsh/whale-soul/memory/SOUL.md",
+      "created_at": "2026-11-04T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261104-893177c4",
+      "description": "文件错误: /root/.dsh/whale-soul/memory/user/profile.md",
+      "file": "/root/.dsh/whale-soul/memory/user/profile.md",
+      "created_at": "2026-11-04T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261104-71be0b80",
+      "description": "文件错误: /root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "file": "/root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "created_at": "2026-11-04T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261105-9a0a28f3",
+      "description": "文件错误: /root/.dsh/memory.json",
+      "file": "/root/.dsh/memory.json",
+      "created_at": "2026-11-05T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261105-68b3b381",
+      "description": "文件错误: /root/.openclaw/memory-tai/scene_blocks/技术研究-WebUI会话功能.md",
+      "file": "/root/.openclaw/memory-tai/scene_blocks/技术研究-WebUI会话功能.md",
+      "created_at": "2026-11-05T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261105-133d37a8",
+      "description": "文件错误: /root/.openclaw/models.json",
+      "file": "/root/.openclaw/models.json",
+      "created_at": "2026-11-05T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261106-3b146f0f",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-05.md",
+      "created_at": "2026-11-06T06:00:17+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261108-d860b397",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-06.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-06.md",
+      "created_at": "2026-11-08T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261109-8e5bb263",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-08.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-08.md",
+      "created_at": "2026-11-09T06:00:24+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261112-f648bb97",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-11.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-11.md",
+      "created_at": "2026-11-12T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261119-9b2c3e6e",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-18.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-18.md",
+      "created_at": "2026-11-19T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261121-91c1633c",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-20.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-20.md",
+      "created_at": "2026-11-21T06:00:22+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261124-71be0b80",
+      "description": "文件错误: /root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "file": "/root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "created_at": "2026-11-24T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261124-2a7b1397",
+      "description": "文件错误: /root/.openclaw/memory/2026-11-23.md",
+      "file": "/root/.openclaw/memory/2026-11-23.md",
+      "created_at": "2026-11-24T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261124-8cf219a9",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-23.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-23.md",
+      "created_at": "2026-11-24T06:00:21+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261127-fe607993",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-26.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-26.md",
+      "created_at": "2026-11-27T06:00:14+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261129-048ee1c4",
+      "description": "文件错误: /root/projects/harness-dashboard/src/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/ChatPanel.ts",
+      "created_at": "2026-11-29T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261129-790ba391",
+      "description": "文件错误: /root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/components/ChatPanel.ts",
+      "created_at": "2026-11-29T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261129-290122f6",
+      "description": "文件错误: /root/projects/harness-dashboard/src/pages/ChatPanel.ts",
+      "file": "/root/projects/harness-dashboard/src/pages/ChatPanel.ts",
+      "created_at": "2026-11-29T06:00:15+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261201-081ad463",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-11-30.md",
+      "file": "/root/.openclaw/workspace/memory/2026-11-30.md",
+      "created_at": "2026-12-01T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261202-01b49769",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-12-01.md",
+      "file": "/root/.openclaw/workspace/memory/2026-12-01.md",
+      "created_at": "2026-12-02T06:00:18+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261203-71be0b80",
+      "description": "文件错误: /root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "file": "/root/.openclaw/extensions/ddingtalk/src/channel.ts",
+      "created_at": "2026-12-03T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261203-dfd7077d",
+      "description": "文件错误: /root/.openclaw/workspace/skills/remote-api-test/_meta.json",
+      "file": "/root/.openclaw/workspace/skills/remote-api-test/_meta.json",
+      "created_at": "2026-12-03T06:00:20+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261205-0884ad95",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-12-04.md",
+      "file": "/root/.openclaw/workspace/memory/2026-12-04.md",
+      "created_at": "2026-12-05T06:00:16+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261206-4255b127",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-12-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-12-05.md",
+      "created_at": "2026-12-06T06:00:13+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261207-4255b127",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-12-05.md",
+      "file": "/root/.openclaw/workspace/memory/2026-12-05.md",
+      "created_at": "2026-12-07T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261207-77060c87",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-12-06.md",
+      "file": "/root/.openclaw/workspace/memory/2026-12-06.md",
+      "created_at": "2026-12-07T06:00:19+08:00",
+      "status": "NEW"
+    },
+    {
+      "id": "ISSUE-20261213-0a877e74",
+      "description": "文件错误: /root/.openclaw/workspace/memory/2026-12-12.md",
+      "file": "/root/.openclaw/workspace/memory/2026-12-12.md",
+      "created_at": "2026-12-13T06:00:13+08:00",
+      "status": "NEW"
+    }
+  ]
+}

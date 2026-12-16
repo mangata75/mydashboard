@@ -1,0 +1,7 @@
+# ===== OpenClaw 定时任务（2026-08-31 重构）=====
+# 说明：LLM课程(06:00)/健康检查(06:00)/新闻简报(09:00)/性格分析(20:00)
+#       已迁移至 OpenClaw 网关级 cron（agent 自动执行+自动投递+90s抖动），
+#       此处只保留无需网关的独立脚本任务。
+# GitHub Trending 错开整点到 14:03，避开钉钉整点 QPS 限流
+3 14 * * * cd /root/.openclaw/workspace && /bin/bash /root/.openclaw/workspace/scripts/github-trending.sh >> /tmp/task-runner.log 2>&1  # GitHub Trending
+PATH=/root/.nvm/versions/node/v22.22.2/bin:/root/.local/share/pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

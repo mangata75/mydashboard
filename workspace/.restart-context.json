@@ -1,0 +1,19 @@
+{
+  "task": null,
+  "status": "IDLE",
+  "progress": [
+    "- [x] gateway_start hook 注册，重启后自动发送钉钉消息",
+    "- [x] 直接调钉钉 API 发消息（不依赖 api.tools.message）",
+    "- [x] 重启通知消息携带当前任务上下文（读 SESSION-STATE.md）",
+    "- [ ] 验证重启通知功能完整闭环"
+  ],
+  "decisions": [
+    "- 使用钉钉 OTO API 直接发送消息，绕过插件 API 限制",
+    "- 上下文直接从 SESSION-STATE.md 读取，不依赖 gateway_stop 写中间文件",
+    "- 状态为 COMPLETED 或 IDLE 时不携带上下文（避免过期数据）",
+    "---",
+    "## Task History"
+  ],
+  "workingEntries": [],
+  "timestamp": "2026-07-09T11:29:31.291Z"
+}

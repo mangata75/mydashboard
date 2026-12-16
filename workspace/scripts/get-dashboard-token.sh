@@ -1,0 +1,1 @@
+utils/get-dashboard-token.sh

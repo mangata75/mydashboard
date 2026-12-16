@@ -1,0 +1,1 @@
+core/monitor_wal.sh

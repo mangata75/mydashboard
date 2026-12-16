@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "description": "Memory-TDAI 测试预期值配置",
+  
+  "coverage": {
+    "l0_vector": {
+      "min": 0,
+      "warning": 90,
+      "pass": 99,
+      "note": "L0 向量写入可能已禁用"
+    },
+    "l1_vector": {
+      "min": 0,
+      "warning": 90,
+      "pass": 99
+    },
+    "qa_vector": {
+      "min": 0,
+      "warning": 90,
+      "pass": 99
+    }
+  },
+  
+  "decay": {
+    "l1_lambda": 0.05,
+    "qa_lambda": 0.2,
+    "l2_lambda": 0.01,
+    "l3_lambda": 0,
+    "max_age_days": {
+      "l1": 365,
+      "qa": 7,
+      "l2": 365,
+      "l3": null
+    }
+  },
+  
+  "retrieve": {
+    "vector_threshold": 0.3,
+    "semantic_dedup_threshold": 0.85,
+    "rrf_k": 60,
+    "max_qa_inject": 4,
+    "max_l1_inject": 3
+  },
+  
+  "write": {
+    "l1_every_n": 5,
+    "l1_idle_timeout_ms": 300000,
+    "l1_warmup_enabled": true,
+    "l2_delay_seconds": 90
+  },
+  
+  "embedding": {
+    "model": "bge-small-zh-v1.5",
+    "dimension": 512,
+    "batch_sizes": [1, 5, 10, 20, 50]
+  },
+  
+  "health": {
+    "min_l0_count": 10,
+    "min_qa_count": 5,
+    "min_l1_count": 2,
+    "min_l2_count": 1,
+    "min_l3_exists": true
+  }
+}

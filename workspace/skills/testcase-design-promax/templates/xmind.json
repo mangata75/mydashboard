@@ -1,0 +1,151 @@
+[
+    {
+        "_comment": "_此节点仅用于说明，实际生成时请移除",
+        "_markers说明": {
+            "_模块(tag)": {
+                "_tag-green": "功能模块（默认）"
+            },
+            "_优先级(priority)": {
+                "priority-1": "1级-核心",
+                "priority-2": "2级-高优先级",
+                "priority-3": "3级-中等优先级",
+                "priority-4": "4级-低优先级"
+            },
+            "_前置条件(flag)": {
+                "flag-green": "前置条件（默认）"
+            },
+            "_步骤与结果(task)": {
+                "task-start": "操作步骤",
+                "task-done": "预期结果"
+            }
+        },
+        "_层级结构": "文件名称 → 模块名称(tag) → 用例名称(priority) → 前置条件(flag) → 操作步骤(task-start) → 预期结果(task-done)",
+        "_structure说明": "org.xmind.ui.logic.right 表示逻辑向右展开结构"
+    },
+    {
+          "title": "登录测试用例",
+          "topic": {
+              "title": "登录测试用例",
+              "topics": [
+                  {
+                      "title": "登录",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "正确的用户名密码登录成功",
+                              "markers": ["priority-1"],
+                              "topics": [
+                                  {
+                                      "title": "用户已注册且状态正常",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "输入正确的用户名",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "用户名输入成功", "markers": ["task-done"]}]
+                                          },
+                                          {
+                                              "title": "输入正确的密码",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "密码以密文显示", "markers": ["task-done"]}]
+                                          },
+                                          {
+                                              "title": "点击登录按钮",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录成功，跳转至系统首页，显示用户信息", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          },
+                          {
+                              "title": "用户名支持手机号登录",
+                              "markers": ["priority-1"],
+                              "topics": [
+                                  {
+                                      "title": "用户已绑定手机号",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "输入已绑定的手机号",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "手机号输入成功", "markers": ["task-done"]}]
+                                          },
+                                          {
+                                              "title": "输入正确密码并点击登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录成功，跳转至首页", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          },
+                                                    
+                          {
+                              "title": "SQL注入攻击防护",
+                              "markers": ["priority-1"],
+                              "topics": [
+                                  {
+                                      "title": "进入登录页面",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "用户名输入' or 1=1 --，输入任意密码，点击登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录失败，系统无异常", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          },
+                                                    
+                          {
+                              "title": "登录请求超时",
+                              "markers": ["priority-2"],
+                              "topics": [
+                                  {
+                                      "title": "进入登录页面",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "模拟网络延迟，输入账号密码登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "提示\"请求超时，请重试\"", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+                          
+                      ]
+                  },
+
+                  {
+                      "title": "成本组",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "香烟主体门店",
+                              "markers": ["priority-2"],
+                              "topics": [
+                                  {
+                                      "title": "未配置推送EBS/期末库存",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "新增成本组",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "自动配置推送EBS/期末库存", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+
+                      ]
+                  }
+              ]
+          },
+          "structure": "org.xmind.ui.logic.right"
+      }
+]

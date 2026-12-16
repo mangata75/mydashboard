@@ -1,0 +1,1 @@
+memory/openclaw-memory-hook.sh

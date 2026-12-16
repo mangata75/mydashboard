@@ -1,0 +1,15 @@
+WinRM 连通 OK: SMOKE:WH-CODE-PC0468
+TC_RATE_QUERY_001 | HTTP 200 | rsCode=00000000 | body=11 | PASS
+TC_RATE_QUERY_002 | HTTP 200 | rsCode=00000000 | body=11 | PASS
+TC_RATE_QUERY_003 | HTTP 200 | rsCode=00000000 | body=9 | PASS
+TC_RATE_QUERY_004 | HTTP 200 | rsCode=00000000 | body=9 | PASS
+TC_RATE_QUERY_005 | HTTP 200 | rsCode=00000000 | body=1 | PASS
+TC_RATE_QUERY_006 | HTTP 200 | rsCode=00000000 | body=3 | PASS
+TC_RATE_QUERY_007 | HTTP 200 | rsCode=00000000 | body=0 | PASS
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/testcase-design-promax-output/getdcrate-20261105/executor.py", line 155, in <module>
+    main()
+  File "/root/.openclaw/workspace/testcase-design-promax-output/getdcrate-20261105/executor.py", line 139, in main
+    n_body = len((parsed or {}).get("body", [])) if parsed else 0
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()

@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""
+Phase 1: 记忆自动化CLI
+"""
+
+import sys
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../memory_automation'))
+
+from integration import get_memory_automation
+
+
+def cmd_session(args):
+    """会话管理"""
+    if not args:
+        # 显示当前会话信息
+        auto = get_memory_automation()
+        info = auto.get_session_info()
+        
+        if info.get("active"):
+            print(f"\n🟢 当前会话: {info['session_id']}")
+            print(f"消息数: {info['message_count']}")
+            print(f"关键事实: {len(info.get('key_facts', []))}条")
+            print(f"\n摘要:\n{info['summary']}")
+        else:
+            print("🔴 无活动会话")
+            print("\n开始新会话: memory session start")
+        return
+    
+    action = args[0]
+    
+    if action == "start":
+        auto = get_memory_automation()
+        session_id = auto.start_session()
+        print(f"✅ 会话开始: {session_id}")
+    
+    elif action == "end":
+        auto = get_memory_automation()
+        result = auto.end_session()
+        print(f"✅ 会话结束: {result['session_id']}")
+        print(f"关键事实已保存: {result['key_facts_saved']}条")
+    
+    elif action == "captures":
+        auto = get_memory_automation()
+        pending = auto.get_pending_captures()
+        
+        if not pending:
+            print("📭 无待确认捕获")
+            return
+        
+        print(f"\n⏳ 待确认捕获 ({len(pending)}条):\n")
+        for i, p in enumerate(pending, 1):
+            print(f"{i}. [{p['capture_type']}] {p['extracted_value']}")
+            print(f"   ID: {p['id']}")
+            print(f"   确认: memory confirm {p['id']}")
+            print()
+    
+    else:
+        print(f"❌ 未知命令: {action}")
+
+
+def cmd_confirm(args):
+    """确认捕获"""
+    if not args:
+        print("❌ 用法: memory confirm <capture_id>")
+        return 1
+    
+    capture_id = args[0]
+    auto = get_memory_automation()
+    
+    if auto.confirm_capture(capture_id, confirmed=True):
+        print(f"✅ 已确认捕获: {capture_id}")
+    else:
+        print(f"❌ 确认失败: {capture_id}")
+
+
+def cmd_reject(args):
+    """拒绝捕获"""
+    if not args:
+        print("❌ 用法: memory reject <capture_id>")
+        return 1
+    
+    capture_id = args[0]
+    auto = get_memory_automation()
+    
+    if auto.confirm_capture(capture_id, confirmed=False):
+        print(f"✅ 已拒绝捕获: {capture_id}")
+    else:
+        print(f"❌ 拒绝失败: {capture_id}")
+
+
+def cmd_test(args):
+    """测试自动捕获"""
+    test_messages = [
+        "我喜欢简洁的回复风格",
+        "我叫黄思超",
+        "记得提醒我学习",
+        "我的目标是建立AI助手",
+    ]
+    
+    print("\n🧪 测试自动捕获:\n")
+    
+    auto = get_memory_automation()
+    session_id = auto.start_session()
+    
+    for msg in test_messages:
+        result = auto.process_message("user", msg)
+        print(f"输入: {msg}")
+        
+        if result["auto_saved_count"]:
+            for saved in result["auto_saved"]:
+                print(f"  ✅ 自动保存 → [{saved['capture_type']}] {saved['extracted_value']}")
+        
+        if result["pending_count"]:
+            for pending in result["pending_captures"]:
+                print(f"  ⏳ 待确认 → [{pending['capture_type']}] {pending['extracted_value']}")
+        
+        print()
+    
+    # 结束
+    auto.end_session()
+    print("✅ 测试完成")
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("""
+🤖 Phase 1: 记忆自动化 (L0 + 自动捕获)
+
+用法:
+  memory session           显示当前会话信息
+  memory session start     开始新会话
+  memory session end       结束会话
+  memory session captures  显示待确认捕获
+  memory confirm <id>      确认捕获
+  memory reject <id>       拒绝捕获
+  memory test              测试自动捕获
+
+自动规则:
+  ✅ 自动保存: "我喜欢...", "我叫...", "我的目标是..." → L2
+  ⏳ 待确认: "记得...", "提醒我..." → L1
+""")
+        return 0
+    
+    cmd = sys.argv[1]
+    args = sys.argv[2:]
+    
+    try:
+        if cmd == "session":
+            return cmd_session(args)
+        elif cmd == "confirm":
+            return cmd_confirm(args)
+        elif cmd == "reject":
+            return cmd_reject(args)
+        elif cmd == "test":
+            return cmd_test(args)
+        else:
+            print(f"❌ 未知命令: {cmd}")
+            return 1
+    except Exception as e:
+        print(f"❌ 错误: {e}")
+        import traceback
+        traceback.print_exc()
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

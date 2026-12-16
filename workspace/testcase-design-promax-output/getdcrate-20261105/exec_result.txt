@@ -1,0 +1,51 @@
+WinRM 连通 OK: SMOKE:WH-CODE-PC0468
+TC_RATE_QUERY_001 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_002 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_003 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_004 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_005 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_006 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_007 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_008 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_009 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_010 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_011 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_012 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_013 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_014 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_015 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_016 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_017 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_018 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_019 | HTTP 200 | rsCode=(no-rsCode) | body=0 | PASS
+TC_RATE_QUERY_020 | HTTP 200 | rsCode=(no-rsCode) | body=0 | PASS
+TC_RATE_QUERY_021 | HTTP 200 | rsCode=(no-rsCode) | body=0 | PASS
+TC_RATE_QUERY_022 | HTTP 200 | rsCode=(no-rsCode) | body=0 | PASS
+TC_RATE_QUERY_023 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_024 | HTTP 200 | rsCode=(no-rsCode) | body=0 | PASS
+TC_RATE_QUERY_025 | HTTP 200 | rsCode=(no-rsCode) | body=0 | PASS
+TC_RATE_QUERY_026 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+TC_RATE_QUERY_027 | HTTP 200 | rsCode=(no-rsCode) | body=0 | FAIL
+
+=== 汇总: 6/27 PASS ===
+  FAIL TC_RATE_QUERY_001: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_002: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_003: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_004: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_005: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_006: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_007: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_008: 期望 rsCode=999999999, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_009: 期望 rsCode=999999999, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_010: 期望 rsCode=020, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_011: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_012: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_013: 期望 rsCode=rtsupplier-out-api-990399, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_014: 期望 rsCode=rtsupplier-out-api-990399, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_015: 期望 rsCode=rtsupplier-out-api-990399, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_016: 期望 rsCode=rtsupplier-out-api-990399, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_017: 期望 rsCode=rtsupplier-out-api-990399, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_018: 期望 rsCode=rtsupplier-out-api-990399, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_023: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_026: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
+  FAIL TC_RATE_QUERY_027: 期望 rsCode=00000000, 实际=(no-rsCode) (body=200)
